@@ -119,7 +119,7 @@
 "$\\dfrac{\\P(A)}{\\P(B)}$"
 ],
 "r": 0,
-"e": "On restreint l'univers à $B$ et on renormalise par $\\P(B)>0$."
+"e": "On restreint l'univers à $B$ et on renormalise par $\\P(B)\\gt 0$."
 },
 {
 "id": "q1-02",
@@ -421,7 +421,7 @@
 "id": "q1-24",
 "ch": 1,
 "s": "1.7–1.8 Espérance conditionnelle",
-"q": "Si $\\E X^2<\\infty$, $\\E[X\\mid\\G]$ est :",
+"q": "Si $\\E X^2\\lt \\infty$, $\\E[X\\mid\\G]$ est :",
 "c": [
 "La projection orthogonale de $X$ sur les variables $\\G$-mesurables",
 "Le maximum de $X$ sur chaque bloc",
@@ -545,7 +545,7 @@
 "id": "q1-33",
 "ch": 1,
 "s": "1.7–1.8 Espérance conditionnelle",
-"q": "$B$ brownien, $t<s$. $\\E[B_t\\mid B_s]$ vaut :",
+"q": "$B$ brownien, $t\\lt s$. $\\E[B_t\\mid B_s]$ vaut :",
 "c": [
 "$\\frac tsB_s$",
 "$B_s$",
@@ -577,7 +577,7 @@
 "c": [
 "$M_n\\ge0$",
 "$M_n$ $\\F_n$-mesurable",
-"$\\E|M_n|<\\infty$",
+"$\\E|M_n|\\lt \\infty$",
 "$\\E[M_{n+1}\\mid\\F_n]=M_n$"
 ],
 "r": 0,
@@ -777,13 +777,13 @@
 "id": "q2-16",
 "ch": 2,
 "s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
-"q": "Si $T$ est un temps d'arrêt, $\\{T>n\\}\\in\\F_n$.",
+"q": "Si $T$ est un temps d'arrêt, $\\{T\\gt n\\}\\in\\F_n$.",
 "c": [
 "Vrai",
 "Faux"
 ],
 "r": 0,
-"e": "$\\{T>n\\}=\\{T\\le n\\}^c$ et $\\{T\\le n\\}=\\bigcup_{i\\le n}\\{T=i\\}\\in\\F_n$."
+"e": "$\\{T\\gt n\\}=\\{T\\le n\\}^c$ et $\\{T\\le n\\}=\\bigcup_{i\\le n}\\{T=i\\}\\in\\F_n$."
 },
 {
 "id": "q2-17",
@@ -834,12 +834,12 @@
 "q": "Doubler sa mise jusqu'au premier gain : $\\E X_T\\neq\\E X_0$. Quelle hypothèse manque ?",
 "c": [
 "La domination de $X_{n\\wedge T}$ par une variable intégrable",
-"$T<\\infty$ p.s.",
+"$T\\lt \\infty$ p.s.",
 "$X$ martingale",
 "$T$ temps d'arrêt"
 ],
 "r": 0,
-"e": "$T<\\infty$ p.s. et $X$ est une martingale, mais rien d'intégrable ne domine $X_{n\\wedge T}$."
+"e": "$T\\lt \\infty$ p.s. et $X$ est une martingale, mais rien d'intégrable ne domine $X_{n\\wedge T}$."
 },
 {
 "id": "q2-21",
@@ -1185,7 +1185,7 @@
 "id": "q3-16",
 "ch": 3,
 "s": "3.2 Définition et calculs",
-"q": "$\\big(W_{ct}/\\sqrt c\\big)_t$ pour $c>0$ est :",
+"q": "$\\big(W_{ct}/\\sqrt c\\big)_t$ pour $c\\gt 0$ est :",
 "c": [
 "Un brownien",
 "Un brownien de variance $c$",
@@ -1253,7 +1253,7 @@
 "id": "q3-21",
 "ch": 3,
 "s": "3.3 Donsker et propriétés",
-"q": "Pour tout $u>0$, $(W_{u+t}-W_u)_t$ est un brownien indépendant de $\\F_u$.",
+"q": "Pour tout $u\\gt 0$, $(W_{u+t}-W_u)_t$ est un brownien indépendant de $\\F_u$.",
 "c": [
 "Vrai",
 "Faux"
@@ -1307,7 +1307,7 @@
 "id": "q3-25",
 "ch": 3,
 "s": "3.4 Martingales browniennes",
-"q": "$s<t$. $\\E[W_t^2\\mid\\F_s]$ vaut :",
+"q": "$s\\lt t$. $\\E[W_t^2\\mid\\F_s]$ vaut :",
 "c": [
 "$W_s^2+t-s$",
 "$W_s^2$",
@@ -1321,7 +1321,7 @@
 "id": "q3-26",
 "ch": 3,
 "s": "3.4 Martingales browniennes",
-"q": "$s<t$. $\\E[W_t^3\\mid\\F_s]$ vaut :",
+"q": "$s\\lt t$. $\\E[W_t^3\\mid\\F_s]$ vaut :",
 "c": [
 "$W_s^3+3(t-s)W_s$",
 "$W_s^3$",
@@ -1473,7 +1473,7 @@
 "s": "4.4–4.5 Intégrale d'Itô",
 "q": "La classe $\\Hc$ est formée des $H$ :",
 "c": [
-"Adaptés avec $\\E\\int_0^TH_s^2\\,ds<\\infty$",
+"Adaptés avec $\\E\\int_0^TH_s^2\\,ds\\lt \\infty$",
 "Déterministes et bornés",
 "Continus",
 "Prévisibles et positifs"
@@ -1583,13 +1583,13 @@
 "id": "q4-17",
 "ch": 4,
 "s": "4.4–4.5 Intégrale d'Itô",
-"q": "Pour $H$ adapté avec seulement $\\int_0^TH^2ds<\\infty$ p.s., $\\int H\\,dW$ est toujours une vraie martingale.",
+"q": "Pour $H$ adapté avec seulement $\\int_0^TH^2ds\\lt \\infty$ p.s., $\\int H\\,dW$ est toujours une vraie martingale.",
 "c": [
 "Vrai",
 "Faux"
 ],
 "r": 1,
-"e": "En général seulement une martingale locale ; la condition $\\E\\int H^2<\\infty$ garantit la martingale."
+"e": "En général seulement une martingale locale ; la condition $\\E\\int H^2\\lt \\infty$ garantit la martingale."
 },
 {
 "id": "q4-18",
@@ -1615,7 +1615,7 @@
 "Faux"
 ],
 "r": 1,
-"e": "Il gagne $\\sum|\\Delta_i|$, d'espérance $>0$."
+"e": "Il gagne $\\sum|\\Delta_i|$, d'espérance $\\gt 0$."
 },
 {
 "id": "q4-20",
@@ -1821,7 +1821,7 @@
 "Faux"
 ],
 "r": 1,
-"e": "$S_t$ est log-normale, toujours $>0$."
+"e": "$S_t$ est log-normale, toujours $\\gt 0$."
 },
 {
 "id": "q5-15",
@@ -2005,7 +2005,7 @@
 "id": "q5-28",
 "ch": 5,
 "s": "5.3–5.4 Processus d'Itô",
-"q": "$dX=(\\alpha-\\beta X)\\,dt+\\sigma X\\,dW$, $\\beta>0$. Quand $t\\to\\infty$, $\\E X_t\\to$ :",
+"q": "$dX=(\\alpha-\\beta X)\\,dt+\\sigma X\\,dW$, $\\beta\\gt 0$. Quand $t\\to\\infty$, $\\E X_t\\to$ :",
 "c": [
 "$\\frac\\alpha\\beta$",
 "$0$",
@@ -2063,10 +2063,10 @@
 "s": "6.1 Modèle binomial",
 "q": "Une probabilité risque-neutre binomiale ($r=0$) existe si et seulement si :",
 "c": [
-"$d<1<u$",
-"$u>d$",
-"$u>1$",
-"$d>0$"
+"$d\\lt 1\\lt u$",
+"$u\\gt d$",
+"$u\\gt 1$",
+"$d\\gt 0$"
 ],
 "r": 0,
 "e": "Sinon il y a arbitrage."
@@ -2189,7 +2189,7 @@
 "c": [
 "$\\E L_T=1$ car $L$ est une martingale avec $L_0=1$",
 "$L_T=1$",
-"$L_T>0$",
+"$L_T\\gt 0$",
 "Par Fubini"
 ],
 "r": 0,
@@ -2201,7 +2201,7 @@
 "s": "6.2 Girsanov",
 "q": "Pourquoi $\\Pt$ et $\\P$ sont-elles équivalentes ?",
 "c": [
-"$L_T>0$ p.s.",
+"$L_T\\gt 0$ p.s.",
 "$\\E L_T=1$",
 "$L$ est continue",
 "$\\lambda$ est constant"
@@ -2283,7 +2283,7 @@
 "id": "q6-18",
 "ch": 6,
 "s": "6.2 Girsanov",
-"q": "Pour $\\lambda>0$, $L_T$ donne plus de poids aux trajectoires :",
+"q": "Pour $\\lambda\\gt 0$, $L_T$ donne plus de poids aux trajectoires :",
 "c": [
 "Qui finissent haut",
 "Qui finissent bas",

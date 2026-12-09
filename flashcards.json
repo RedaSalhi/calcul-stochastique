@@ -24,7 +24,7 @@
 "id": "c0-04",
 "ch": 0,
 "q": "Fubini–Tonelli dans le cours ?",
-"a": "$\\E\\int_0^tX_s\\,ds=\\int_0^t\\E X_s\\,ds$ : toujours si $X\\ge0$ (Tonelli), si $\\E\\int|X_s|ds<\\infty$ (Fubini).",
+"a": "$\\E\\int_0^tX_s\\,ds=\\int_0^t\\E X_s\\,ds$ : toujours si $X\\ge0$ (Tonelli), si $\\E\\int|X_s|ds\\lt \\infty$ (Fubini).",
 "s": "Prérequis"
 },
 {
@@ -80,7 +80,7 @@
 "id": "c1-01",
 "ch": 1,
 "q": "Définition de $\\P(A\\mid B)$ ?",
-"a": "Pour $\\P(B)>0$ : $\\P(A\\mid B)=\\dfrac{\\P(A\\cap B)}{\\P(B)}$. On restreint l'univers à $B$ et on renormalise.",
+"a": "Pour $\\P(B)\\gt 0$ : $\\P(A\\mid B)=\\dfrac{\\P(A\\cap B)}{\\P(B)}$. On restreint l'univers à $B$ et on renormalise.",
 "s": "1.1 Probabilité conditionnelle"
 },
 {
@@ -137,7 +137,7 @@
 "ch": 1,
 "s": "1.4 Sachant une variable à densité",
 "q": "Densité conditionnelle de $X$ sachant $Y=y$ ?",
-"a": "$f_X(x\\mid Y=y)=\\dfrac{f_{X,Y}(x,y)}{f_Y(y)}$ pour $f_Y(y)>0$, avec $f_Y(y)=\\int f_{X,Y}(x,y)\\,dx$."
+"a": "$f_X(x\\mid Y=y)=\\dfrac{f_{X,Y}(x,y)}{f_Y(y)}$ pour $f_Y(y)\\gt 0$, avec $f_Y(y)=\\int f_{X,Y}(x,y)\\,dx$."
 },
 {
 "id": "c1-19",
@@ -276,7 +276,7 @@
 "id": "c1-33",
 "ch": 1,
 "s": "1.7 Espérance conditionnelle sachant une tribu",
-"q": "$\\E[X\\mid\\G]$ quand $\\E X^2<\\infty$ : interprétation géométrique ?",
+"q": "$\\E[X\\mid\\G]$ quand $\\E X^2\\lt \\infty$ : interprétation géométrique ?",
 "a": "La <b>projection orthogonale</b> de $X$ sur les variables $\\G$-mesurables : elle minimise $\\E[(X-Y)^2]$. C'est la meilleure prévision."
 },
 {
@@ -352,7 +352,7 @@
 {
 "id": "c1-12",
 "ch": 1,
-"q": "$\\E[B_t\\mid B_s]$ pour $t<s$ ?",
+"q": "$\\E[B_t\\mid B_s]$ pour $t\\lt s$ ?",
 "a": "$\\frac ts B_s$. On cherche $a$ avec $\\Cov(B_t-aB_s,B_s)=0$, soit $a=t/s$ ; le couple est gaussien, donc $B_t-\\frac tsB_s\\indep B_s$.",
 "s": "1.8 Propriétés"
 },
@@ -360,7 +360,7 @@
 "id": "c2-01",
 "ch": 2,
 "q": "Les trois conditions d'une martingale ?",
-"a": "$M$ <b>adapté</b>, <b>intégrable</b> ($\\E|M_n|<\\infty$), et $\\E[M_{n+1}\\mid\\F_n]=M_n$.",
+"a": "$M$ <b>adapté</b>, <b>intégrable</b> ($\\E|M_n|\\lt \\infty$), et $\\E[M_{n+1}\\mid\\F_n]=M_n$.",
 "s": "2.1 Définitions"
 },
 {
@@ -451,7 +451,7 @@
 "id": "c2-19",
 "ch": 2,
 "s": "2.4 Temps d'arrêt",
-"q": "$T$ temps d'arrêt : $\\{T\\le n\\}$ et $\\{T>n\\}$ ?",
+"q": "$T$ temps d'arrêt : $\\{T\\le n\\}$ et $\\{T\\gt n\\}$ ?",
 "a": "Tous deux dans $\\F_n$ : $\\{T\\le n\\}=\\bigcup_{i\\le n}\\{T=i\\}$, puis passage au complémentaire."
 },
 {
@@ -466,20 +466,20 @@
 "ch": 2,
 "s": "2.4 Temps d'arrêt",
 "q": "Pourquoi $T=\\inf\\{n:X_n\\ge a\\}$ est-il un temps d'arrêt ?",
-"a": "$\\{T=n\\}=\\{X_1<a\\}\\cap\\dots\\cap\\{X_{n-1}<a\\}\\cap\\{X_n\\ge a\\}\\in\\F_n$."
+"a": "$\\{T=n\\}=\\{X_1\\lt a\\}\\cap\\dots\\cap\\{X_{n-1}\\lt a\\}\\cap\\{X_n\\ge a\\}\\in\\F_n$."
 },
 {
 "id": "c2-21",
 "ch": 2,
 "s": "2.5 Processus arrêté",
 "q": "Processus arrêté $X_{n\\wedge T}$ ?",
-"a": "Il vaut $X_n$ si $T>n$ et $X_T$ si $T\\le n$ : il suit $X$ jusqu'à $T$, puis reste figé."
+"a": "Il vaut $X_n$ si $T\\gt n$ et $X_T$ si $T\\le n$ : il suit $X$ jusqu'à $T$, puis reste figé."
 },
 {
 "id": "c2-07",
 "ch": 2,
 "q": "Théorème d'arrêt ?",
-"a": "Si $M$ est une martingale et $\\tau$ un temps d'arrêt <b>borné</b> (ou $M^\\tau$ bornée et $\\tau<\\infty$ p.s.) : $\\E M_\\tau=\\E M_0$.",
+"a": "Si $M$ est une martingale et $\\tau$ un temps d'arrêt <b>borné</b> (ou $M^\\tau$ bornée et $\\tau\\lt \\infty$ p.s.) : $\\E M_\\tau=\\E M_0$.",
 "s": "2.6 Théorème d'arrêt"
 },
 {
@@ -487,7 +487,7 @@
 "ch": 2,
 "s": "2.6 Théorème d'arrêt",
 "q": "Pourquoi les hypothèses du théorème d'arrêt sont-elles indispensables ?",
-"a": "Doubler la mise jusqu'au premier gain : $X_n=2^n\\ind_{\\{n\\text{ piles}\\}}$, $T<\\infty$ p.s., mais $X_T=0$ donc $\\E X_T=0\\neq1=\\E X_0$. Rien d'intégrable ne domine $X_{n\\wedge T}$."
+"a": "Doubler la mise jusqu'au premier gain : $X_n=2^n\\ind_{\\{n\\text{ piles}\\}}$, $T\\lt \\infty$ p.s., mais $X_T=0$ donc $\\E X_T=0\\neq1=\\E X_0$. Rien d'intégrable ne domine $X_{n\\wedge T}$."
 },
 {
 "id": "c2-23",
@@ -626,7 +626,7 @@
 "id": "c3-01",
 "ch": 3,
 "q": "Définition du mouvement brownien standard ?",
-"a": "$W_0=0$, trajectoires <b>continues</b>, accroissements <b>indépendants</b>, et $W_t-W_s\\sim\\N(0,t-s)$ pour $s<t$.",
+"a": "$W_0=0$, trajectoires <b>continues</b>, accroissements <b>indépendants</b>, et $W_t-W_s\\sim\\N(0,t-s)$ pour $s\\lt t$.",
 "s": "3.2 Définition et premiers calculs"
 },
 {
@@ -697,14 +697,14 @@
 "ch": 3,
 "s": "3.3 À quoi ressemble un brownien ?",
 "q": "Propriété de Markov du brownien ?",
-"a": "Pour $u>0$, $(W_{u+t}-W_u)_t$ est un brownien indépendant de $\\F_u$ : le brownien repart à neuf."
+"a": "Pour $u\\gt 0$, $(W_{u+t}-W_u)_t$ est un brownien indépendant de $\\F_u$ : le brownien repart à neuf."
 },
 {
 "id": "c3-23",
 "ch": 3,
 "s": "3.3 À quoi ressemble un brownien ?",
 "q": "Combien de fois $W$ s'annule-t-il sur $[0,\\epsilon)$ ?",
-"a": "Presque sûrement une <b>infinité</b> de fois, pour tout $\\epsilon>0$."
+"a": "Presque sûrement une <b>infinité</b> de fois, pour tout $\\epsilon\\gt 0$."
 },
 {
 "id": "c3-24",
@@ -737,7 +737,7 @@
 {
 "id": "c3-06",
 "ch": 3,
-"q": "Méthode pour $\\E[f(W_t)\\mid\\F_s]$, $s<t$ ?",
+"q": "Méthode pour $\\E[f(W_t)\\mid\\F_s]$, $s\\lt t$ ?",
 "a": "Écrire $W_t=W_s+(W_t-W_s)$ : $W_s$ connu, $W_t-W_s\\sim\\N(0,t-s)$ indépendant de $\\F_s$. Puis geler $W_s$.",
 "s": "3.4 Martingales browniennes"
 },
@@ -837,7 +837,7 @@
 "ch": 4,
 "s": "4.4 Processus élémentaires",
 "q": "Que se passe-t-il pour un initié, $\\xi_i=\\operatorname{signe}(\\Delta_i)$ ?",
-"a": "Il gagne $\\sum|\\Delta_i|$, d'espérance $>0$ : plus de martingale. D'où la condition d'adaptation."
+"a": "Il gagne $\\sum|\\Delta_i|$, d'espérance $\\gt 0$ : plus de martingale. D'où la condition d'adaptation."
 },
 {
 "id": "c4-19",
@@ -851,13 +851,13 @@
 "ch": 4,
 "s": "4.4 Processus élémentaires",
 "q": "Pourquoi les termes croisés disparaissent-ils dans l'isométrie ?",
-"a": "Pour $i<j$, $\\xi_i\\Delta_i\\xi_j$ est $\\F_{t_{j-1}}$-mesurable et $\\E[\\Delta_j\\mid\\F_{t_{j-1}}]=0$."
+"a": "Pour $i\\lt j$, $\\xi_i\\Delta_i\\xi_j$ est $\\F_{t_{j-1}}$-mesurable et $\\E[\\Delta_j\\mid\\F_{t_{j-1}}]=0$."
 },
 {
 "id": "c4-03",
 "ch": 4,
 "q": "Hypothèses de la classe $\\Hc$ ?",
-"a": "$H$ adapté (mesurable) et $\\E\\int_0^TH_s^2\\,ds<\\infty$.",
+"a": "$H$ adapté (mesurable) et $\\E\\int_0^TH_s^2\\,ds\\lt \\infty$.",
 "s": "4.5 Extension à $\\Hc$"
 },
 {
@@ -906,7 +906,7 @@
 "id": "c4-24",
 "ch": 4,
 "s": "4.5 Extension à $\\Hc$",
-"q": "$H$ adapté avec seulement $\\int_0^TH^2<\\infty$ p.s. ?",
+"q": "$H$ adapté avec seulement $\\int_0^TH^2\\lt \\infty$ p.s. ?",
 "a": "L'intégrale existe encore, mais n'est en général qu'une <b>martingale locale</b>."
 },
 {
@@ -984,7 +984,7 @@
 "ch": 5,
 "s": "5.2 Black–Scholes",
 "q": "Loi de $\\ln S_t$ (Black–Scholes) ?",
-"a": "$\\N\\big(\\ln S_0+(\\mu-\\frac{\\sigma^2}2)t,\\ \\sigma^2t\\big)$ : $S_t$ est log-normale, donc toujours $>0$."
+"a": "$\\N\\big(\\ln S_0+(\\mu-\\frac{\\sigma^2}2)t,\\ \\sigma^2t\\big)$ : $S_t$ est log-normale, donc toujours $\\gt 0$."
 },
 {
 "id": "c5-17",
@@ -1103,13 +1103,13 @@
 "ch": 6,
 "s": "6.1 Modèle binomial",
 "q": "Probabilité risque-neutre binomiale ($r=0$) ?",
-"a": "$p'=\\frac{1-d}{u-d}$, dans $]0,1[$ si et seulement si $d<1<u$."
+"a": "$p'=\\frac{1-d}{u-d}$, dans $]0,1[$ si et seulement si $d\\lt 1\\lt u$."
 },
 {
 "id": "c6-11",
 "ch": 6,
 "s": "6.1 Modèle binomial",
-"q": "Que se passe-t-il si $d<1<u$ est faux ?",
+"q": "Que se passe-t-il si $d\\lt 1\\lt u$ est faux ?",
 "a": "Il y a arbitrage : l'action ou le cash fait toujours au moins aussi bien que l'autre, et strictement mieux dans un état."
 },
 {
@@ -1158,14 +1158,14 @@
 "id": "c6-03",
 "ch": 6,
 "q": "Pourquoi $\\Pt$ est-elle une probabilité ?",
-"a": "$L_T>0$ et $\\E L_T=1$ car $L$ est la martingale exponentielle ($\\E L_T=\\E L_0=1$).",
+"a": "$L_T\\gt 0$ et $\\E L_T=1$ car $L$ est la martingale exponentielle ($\\E L_T=\\E L_0=1$).",
 "s": "6.2 Girsanov"
 },
 {
 "id": "c6-07",
 "ch": 6,
 "q": "Deux probabilités sont-elles équivalentes sous Girsanov ?",
-"a": "Oui : $L_T>0$, donc $\\P(A)=0\\iff\\Pt(A)=0$. Mêmes événements négligeables, lois différentes.",
+"a": "Oui : $L_T\\gt 0$, donc $\\P(A)=0\\iff\\Pt(A)=0$. Mêmes événements négligeables, lois différentes.",
 "s": "6.2 Girsanov"
 },
 {
@@ -1200,7 +1200,7 @@
 "id": "c6-20",
 "ch": 6,
 "s": "6.2 Girsanov",
-"q": "Intuition de Girsanov pour $\\lambda>0$ ?",
+"q": "Intuition de Girsanov pour $\\lambda\\gt 0$ ?",
 "a": "$L_T$ donne plus de poids aux trajectoires qui finissent haut : sous $\\Pt$, $B$ dérive vers le haut à vitesse $\\lambda$."
 },
 {

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calcul stochastique, révision</title>
+<meta name="claude:search" content="Site de révision de calcul stochastique pour la finance : cours expliqué en six chapitres, fiches, méthodes, exercices et annales corrigés pas à pas, flashcards et plan en sept jours. Menu latéral repliable, corrigés révélés étape par étape, photo et encadrés colorés par chapitre, formules mathématiques, suivi de progression. Thème clair et aéré, comme un manuel interactif.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE everyday study, calm and precise: a well-made maths workbook with a playful hand
+   IDEA the cahier de maths: white pages, generous margins, coloured tabs on each kind of box, numbered steps
+   PICTURE pen-coloured Brownian paths on the home page; each chapter opens on a large rounded photo with its caption
+   COLOUR white paper, ink #1f2233, encre bleue #3346d3 leads; pastel box colours: bleu (définition), menthe (méthode), jaune (intuition, à retenir), rose (piège), lavande (le cours derrière)
+   TYPE Lexend 600 for titles + Source Sans 3 19px for reading, KaTeX for formulas
+   LAYOUT top bar + left drawer (3-bar button); one 720px reading column with wide air; phone stacks title, photo, content */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f2233;--mute:#636781;--line:#e6e8f0;--soft:#f6f7fb;--blue:#3346d3;--bluesoft:#edf0ff;--mint:#0d8466;--mintsoft:#e7f6f0;--sun:#f5b700;--sunsoft:#fff7da;--rose:#d23b55;--rosesoft:#ffedf0;--lav:#6b4fd3;--lavsoft:#f2efff;--ok:#0d8466}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;font-weight:600;line-height:1.2;letter-spacing:-.015em;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mute{color:var(--mute)}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.burger{width:48px;height:48px;border:0;background:none;border-radius:14px;display:grid;place-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.burger:hover{background:var(--soft)}
+body.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.open .burger span:nth-child(2){opacity:0}
+body.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.brand{font:600 18px Lexend,sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font:600 16px Lexend;font-style:normal}
+.crumb{flex:1;color:var(--mute);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--sunsoft);color:#6b5000;white-space:nowrap;text-decoration:none;margin-left:auto}
+/* tiroir */
+.scrim{position:fixed;inset:0;background:rgba(20,22,40,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+body.open .scrim{opacity:1;pointer-events:auto}
+nav.side{position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(88vw,350px);background:#fff;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px)}
+body.open nav.side{transform:none;box-shadow:0 0 50px rgba(20,22,40,.18)}
+.sidehead{padding:22px 20px 8px}
+.sidehead b{font:600 20px Lexend;display:block}
+.sidehead small{color:var(--mute);font-size:14px}
+.prog{height:8px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:9px;width:0}
+.search{margin:10px 16px 6px}
+.search input{width:100%;font:16px "Source Sans 3",sans-serif;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+.search input:focus{border-color:var(--blue);background:#fff;outline:none}
+.navlist{overflow-y:auto;padding:4px 12px 36px;flex:1;-webkit-overflow-scrolling:touch}
+.navlist h5{font:600 13px Lexend;color:var(--mute);margin:20px 10px 6px}
+.nl{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35;min-height:46px}
+.nl:hover{background:var(--soft)}
+.nl.on{background:var(--bluesoft);color:var(--blue);font-weight:700}
+.nl .n{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font:600 14px Lexend;background:var(--soft);color:var(--blue)}
+.nl.on .n{background:var(--blue);color:#fff}
+.nl .chk{margin-left:auto;width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--line)}
+.nl .chk.done{background:var(--ok);border-color:var(--ok)}
+.sub{display:flex;gap:6px;margin:0 0 10px 52px;flex-wrap:wrap}
+.sub a{font-size:13.5px;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1.5}
+.sub a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sub a.done{border-color:var(--ok);color:var(--ok)}
+.results a{display:block;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.results a:hover{background:var(--soft)}
+.results a b{display:block;font-size:13.5px;color:var(--blue)}
+.results mark{background:var(--sunsoft);color:inherit;border-radius:3px}
+/* mise en page */
+main{min-height:70vh}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.read{max-width:740px;margin:0 auto}
+.loading{padding:100px 20px;text-align:center;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:700 16px "Source Sans 3",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.line:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sun{background:var(--sun);color:#2a2000}
+/* en-têtes de page */
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1120px;margin:0 auto}
+.ph.noimg{grid-template-columns:minmax(0,1fr);max-width:720px}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 15px Lexend;color:var(--blue);margin-bottom:14px}
+.kick b{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:19px}
+.ph h1{font-size:clamp(28px,3.6vw,40px)}
+.ph .intro{font-size:17px;color:var(--mute);margin:16px 0 0;max-width:34em}
+.ph figure{margin:0}
+.ph figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px}
+.ph figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+.tabs{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:8px max(4vw,12px)}
+.tabs a{padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--mute);font-weight:700;font-size:15.5px;white-space:nowrap}
+.tabs a:hover{background:var(--soft)}
+.tabs a.on{color:#fff;background:var(--blue)}
+.tabs a .d{color:var(--ok)}
+.tabs a.on .d{color:#fff}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.1}
+.hero p{font-size:18px;color:var(--mute);margin:20px 0 28px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.canvasbox{position:relative;aspect-ratio:5/4;max-height:520px;width:100%;border-radius:28px;background:var(--soft);overflow:hidden}
+.canvasbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.bmfig{margin:0}.bmfig figcaption{font-size:15px;color:var(--mute);line-height:1.55;margin-top:12px}.bmfig figcaption b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1120px;margin:clamp(36px,5vw,60px) auto 0}
+.stats div{background:var(--soft);border-radius:20px;padding:18px 20px}
+.stats b{display:block;font:600 34px Lexend;color:var(--blue);line-height:1.1}
+.stats span{font-size:15px;color:var(--mute)}
+.sec-h{max-width:1120px;margin:0 auto 28px}
+.sec-h h2{font-size:clamp(28px,3.6vw,38px)}
+.sec-h p{margin:10px 0 0;color:var(--mute);max-width:40em}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;max-width:1120px;margin:0 auto}
+.chap{border-radius:24px;overflow:hidden;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.chap:hover{transform:translateY(-3px);border-color:var(--blue)}
+.chap img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.chap .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chap .num{font:600 14px Lexend;color:var(--blue)}
+.chap h3{font-size:21px}
+.chap p{margin:0;color:var(--mute);font-size:16px;flex:1;line-height:1.6}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.barl{font-size:14px;color:var(--mute)}
+.softband{background:var(--soft)}
+.fil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
+.fil div{background:#fff;border-radius:20px;padding:18px}
+.fil>div>i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:12px;background:var(--bluesoft);color:var(--blue);font:600 17px Lexend;font-style:normal}
+.fil>div>b{display:block;font:600 17px Lexend}
+.fil>div>span{font-size:15px;color:var(--mute);line-height:1.5;display:block;margin-top:4px}
+.faces{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;max-width:1120px;margin:0 auto}
+.face{flex:0 0 220px;scroll-snap-align:start}
+.face img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.face em{display:block;font-style:normal;color:var(--blue);font-weight:700;font-size:14px;margin-top:12px}
+.face b{display:block;font:600 17px Lexend}
+.face p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.55}
+.twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1120px;margin:0 auto}
+.twocol img{border-radius:24px;width:100%}
+.twocol h2{font-size:clamp(28px,3.6vw,38px)}
+.twocol p{color:var(--mute);font-size:19px;max-width:30em}
+/* contenu converti */
+.doc>h2.part{font-size:26px;margin:56px 0 8px}
+.doc h3{font-size:22px;margin:52px 0 14px}
+.doc h3 .num{display:inline-block;font-size:16px;color:var(--blue);background:var(--bluesoft);border-radius:10px;padding:3px 10px;margin-right:8px;vertical-align:4px}
+.doc h4{font-size:18px;margin:32px 0 10px;color:var(--blue)}
+.doc p{margin:14px 0}
+.doc ul,.doc ol{padding-left:26px;margin:16px 0}
+.doc li{margin:10px 0;padding-left:4px}
+.doc li::marker{color:var(--blue);font-weight:700}
+.doc li>p{margin:6px 0}
+.doc .lead{color:var(--mute);margin:0 0 20px}
+.box{border-radius:18px;margin:30px 0;background:var(--soft)}
+.box .bh{padding:18px 22px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.box .bh b{font:600 13px Lexend;color:#fff;background:var(--mute);border-radius:99px;padding:4px 12px;white-space:nowrap;line-height:1.5}
+.box .bh span{font:600 16px Lexend;line-height:1.35}
+.box .bb{padding:8px 22px 18px}
+.box .bb>p:first-child{margin-top:8px}
+.box.defi{background:var(--bluesoft)}.box.defi .bh b{background:var(--blue)}
+.box.thm{background:#fff;border:2px solid var(--blue)}.box.thm .bh b{background:var(--blue)}
+.box.intuit{background:var(--sunsoft)}.box.intuit .bh b{background:#a87a00}
+.box.meth{background:var(--mintsoft)}.box.meth .bh b{background:var(--mint)}
+.box.piege{background:var(--rosesoft)}.box.piege .bh b{background:var(--rose)}
+.box.astuce{background:var(--mintsoft)}.box.astuce .bh b{background:var(--mint)}
+.box.exemple,.box.bloc,.box.rappel,.box.note{background:#fff;border:1.5px solid var(--line)}
+.box.exemple .bh b{background:var(--lav)}
+.box.retenir{background:var(--sunsoft)}
+.box.retenir .bb{padding-top:14px}
+.box.retenir b:first-child{color:#8a6400}
+.box.lecours{background:var(--lavsoft)}.box.lecours .bh b{background:var(--lav)}
+.box.essentiel{background:var(--soft)}.box.essentiel .bh b{background:var(--blue)}
+.proof{background:#fff;border:1.5px dashed #cfd3e3;border-radius:16px;padding:6px 20px;margin:20px 0;font-size:16px}
+.proof>b{color:var(--blue)}
+.lab{color:var(--lav)}
+.lab.warn{color:var(--rose);background:var(--rosesoft);padding:2px 8px;border-radius:8px}
+.idee{background:var(--bluesoft);border-radius:14px;padding:12px 16px}
+.idee b{color:var(--blue)}
+.notion{padding-left:14px;border-left:3px solid var(--line)}
+.notion b{color:var(--blue)}
+.filrouge b{color:var(--lav)}
+.pq{color:var(--mute);font-size:15.5px}
+.new{font-size:13px;font-weight:700;background:var(--rose);color:#fff;padding:2px 9px;border-radius:99px}
+.oui{color:var(--ok)}.non{color:var(--rose)}
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;font-size:15.5px;line-height:1.5}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+.reflexes{width:100%}
+.reflexes td:first-child{font-weight:700;width:40%}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:18px 0}
+/* exercices */
+.exo{font-size:16.5px;border:1.5px solid var(--line);border-radius:22px;margin:40px 0;background:#fff}
+.exo header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:20px 22px 0}
+.exo .exl{font:600 13px Lexend;color:#fff;background:var(--blue);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.qsep{display:block;height:.6em}.exo .qn{display:inline;color:var(--blue);font-weight:700;margin:0 .3em 0 0;font-size:inherit}.exo .qn.sub{color:var(--ink);margin-left:1.1em}.exo .qn+.qn.sub{margin-left:.2em}
+.exo .src{font-size:14px;color:var(--mute)}
+.exo header h3{font-size:19px;margin:4px 0 0;flex:1 1 100%;order:3}
+.exo .enonce{padding:4px 22px 10px}
+.done-btn{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--mute);min-height:38px}
+.done-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sol summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 22px;font-weight:700;color:var(--blue);min-height:54px;border-top:1.5px solid var(--line);border-radius:0 0 22px 22px}
+.sol summary:hover{background:var(--soft)}
+.sol[open] summary{border-radius:0}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.sol[open] summary::before{transform:rotate(45deg)}
+.sol .hide,.sol[open] .show{display:none}
+.sol[open] .hide{display:inline}
+.sol .corr{padding:6px 22px 8px;counter-reset:st}
+.st.hid{display:none}
+.st[data-step]{position:relative}
+.corr>.st[data-step]::before,.corr li.st[data-step]>.stn{content:attr(data-step)}
+.corr>.st[data-step]::before{display:block;font:600 13px Lexend;color:var(--blue);margin:26px 0 -10px}
+.corr>.box.st[data-step]::before,.corr>.idee.st::before,.corr>.scroll.st::before{margin:0 0 0;padding:14px 22px 0}
+.corr>.idee.st::before{padding:0 0 4px}
+.corr>.scroll.st::before{padding:0}
+.corr li .stn{display:block;font:600 13px Lexend;color:var(--blue)}
+.st.new-step{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stepbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 22px 22px}
+.stepbar .count{font-size:15px;color:var(--mute);margin-left:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 10px}
+/* pied */
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:56px}
+.pager a{display:block;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:76px;line-height:1.4}
+.pager a:hover{border-color:var(--blue)}
+.pager small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
+.pager b{font:600 16.5px Lexend}
+.pager .nx{text-align:right;grid-column:2}
+.readbtn{display:flex;justify-content:center;margin-top:48px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* flashcards */
+.fc-wrap{max-width:720px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-size:15px;font-weight:700;cursor:pointer;min-height:42px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{perspective:1400px;cursor:pointer;margin:0 0 18px}
+.card .in{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:28px;padding:44px 30px 36px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:20px;line-height:1.6}
+.card .f{background:var(--bluesoft);border:2px solid #d5dbff}
+.card .b{background:var(--sunsoft);border:2px solid #f6e29a;transform:rotateY(180deg)}
+.card small{position:absolute;top:18px;left:28px;font:600 14px Lexend;color:var(--blue)}
+.card .b small{color:#8a6400}
+.card .hint{position:absolute;bottom:16px;right:24px;top:auto;left:auto;color:var(--mute);font:14px "Source Sans 3"}
+.fc-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fc-ctl button{min-height:56px;border-radius:16px;border:0;font-weight:700;cursor:pointer;font-size:16px}
+.fc-ctl .no{background:var(--rosesoft);color:var(--rose)}
+.fc-ctl .fl{background:var(--soft)}
+.fc-ctl .yes{background:var(--mintsoft);color:var(--mint)}
+.fc-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--mute);margin-top:18px}
+.fc-meta button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:6px 0}
+/* plan */
+.days{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+.day{border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:18px;background:#fff}
+.day .d{font:600 32px/1 Lexend;color:var(--blue)}
+.day .d small{display:block;font:15px "Source Sans 3";color:var(--mute);margin-top:8px}
+.day h3{font-size:20px;margin-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot b{display:block;font:600 14px Lexend;color:var(--mute);margin-bottom:4px}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:6px 0;cursor:pointer;line-height:1.5}
+.task input{width:22px;height:22px;margin:0;accent-color:var(--ok);flex:none}
+.task.ok span{text-decoration:line-through;color:var(--mute)}
+.day.exam{background:var(--sunsoft);border-color:#f6e29a}
+.history{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border-radius:20px;padding:16px;margin:0 0 40px}
+.history img{width:110px;height:130px;object-fit:cover;border-radius:14px}
+.history b{font:600 17px Lexend}
+.history p{margin:4px 0 0;font-size:15px;color:var(--mute);line-height:1.6}
+.credits li{margin:10px 0;font-size:16px}
+@media(max-width:860px){
+ .ph,.hero,.twocol{grid-template-columns:minmax(0,1fr)}
+ .fil{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .slots{grid-template-columns:minmax(0,1fr)}
+ .day{grid-template-columns:minmax(0,1fr)}
+ .day .d{display:flex;align-items:baseline;gap:12px}.day .d small{margin:0}
+ .crumb{display:none}
+ .tabs{justify-content:flex-start}
+ .canvasbox{aspect-ratio:4/3}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .history{grid-template-columns:80px minmax(0,1fr)}.history img{width:80px;height:96px}
+ .card .in{min-height:360px}.card .f,.card .b{font-size:17px;padding:44px 22px 36px}
+ .doc h3{font-size:20px;margin-top:44px}
+ .pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}
+ table{font-size:15px}td,th{padding:8px 8px}
+ .box .bb,.box .bh{padding-left:16px;padding-right:16px}
+ .exo header,.exo .enonce,.sol .corr,.stepbar{padding-left:16px;padding-right:16px}
+ .sol summary{padding-left:16px}
+ .proof{padding:4px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side"><span></span><span></span><span></span></button>
+ <a class="brand" href="#accueil"><i>∫</i>Calcul sto</a>
+ <span class="crumb" id="crumb"></span>
+ <a class="pill" href="#flashcards">Flashcards</a>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="side" id="side" aria-label="Sommaire">
+ <div class="sidehead"><b>Calcul stochastique</b><small id="sideprog">Révision en 7 jours</small><div class="prog"><i id="sidebar-prog"></i></div></div>
+ <div class="search"><input id="q" type="search" placeholder="Chercher : Girsanov, tribu, isométrie…" autocomplete="off" aria-label="Rechercher dans le cours"></div>
+ <div class="navlist" id="navlist"></div>
+</nav>
+<main id="main"><div class="loading" id="loading">Chargement du cours…</div></main>
+<footer class="band" style="padding-block:32px"><div class="wrap"><span>Calcul stochastique pour la finance · révision d'après le poly, ses exercices et les annales.</span><a href="#credits">Crédits photos</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const CH=[null,
+ {t:"Information et espérance conditionnelle",c:"Information",d:"La meilleure prévision sachant ce qu'on sait : tribus, mesurabilité, $\\E[X\\mid\\G]$.",img:"ch1",leg:"Le parquet du Chicago Board of Trade : là où l'information devient un prix."},
+ {t:"Martingales en temps discret",c:"Martingales",d:"Le jeu équitable, les temps d'arrêt et le théorème d'arrêt.",img:"ch2",leg:"Le casino de Monte-Carlo : la « martingale » vient des stratégies de joueurs."},
+ {t:"Le mouvement brownien",c:"Brownien",d:"Le hasard continu : accroissements gaussiens indépendants, martingales browniennes.",img:"ch3",leg:"Grains de pollen au microscope : en 1827, Robert Brown les voit danser dans l'eau."},
+ {t:"L'intégrale stochastique",c:"Intégrale",d:"Les gains d'une stratégie : $\\int H\\,dW$, isométrie d'Itô.",img:"ch4",leg:"Écrans de cotation : les gains d'une stratégie s'accumulent au fil des cours."},
+ {t:"Le calcul d'Itô",c:"Itô",d:"Dériver une fonction du brownien : $(dW)^2=dt$, EDS, Black–Scholes.",img:"ch5",leg:"Planches de Galton : des billes qui rebondissent au hasard dessinent une gaussienne."},
+ {t:"Girsanov et évaluation",c:"Girsanov",d:"Changer de probabilité pour rendre les prix équitables : le monde risque-neutre.",img:"ch6",leg:"Le palais Brongniart, ancienne Bourse de Paris, où Bachelier observait les cours."}];
+const HIST={1:{img:"bayes",n:"Thomas Bayes et Andreï Kolmogorov",p:"Bayes (essai publié en 1763) apprend à renverser un conditionnement. Kolmogorov (1933) donne les axiomes des probabilités et la définition moderne de l'espérance conditionnelle."},
+ 2:{img:"doob",n:"Joseph Doob",p:"Le mot « martingale » entre en mathématiques avec Jean Ville en 1939. Paul Lévy les étudie, et Doob en fait la théorie générale dans Stochastic Processes (1953) : décomposition, théorèmes d'arrêt et de convergence."},
+ 3:{img:"brown",n:"De Brown à Wiener",p:"Robert Brown (ci-contre) observe le pollen en 1827, Einstein explique le phénomène en 1905, Jean Perrin le mesure en 1908, et Norbert Wiener construit l'objet mathématique en 1923."},
+ 4:{img:"ito",n:"Kiyosi Itô",p:"En 1944, Itô définit l'intégrale par rapport au brownien en n'autorisant que des stratégies qui ne voient pas le futur : c'est exactement la condition « $H$ adapté »."},
+ 5:{img:"ito",n:"Le lemme d'Itô",p:"En 1951, Itô publie la formule de changement de variable qui porte son nom. Le terme $\\tfrac12f''\\,dt$ qu'elle ajoute au calcul ordinaire est la trace de $(dW)^2=dt$."},
+ 6:{img:"scholes",n:"Bachelier, Black, Scholes et Merton",p:"Louis Bachelier modélise la Bourse de Paris par un brownien dès sa thèse de 1900. En 1973, Black, Scholes et Merton publient la formule d'évaluation des options ; Scholes et Merton reçoivent le prix Nobel d'économie en 1997."}};
+const FACES=[["brown","Robert Brown","1827","Botaniste écossais. Au microscope, il voit des grains issus du pollen s'agiter sans fin dans l'eau."],
+ ["bachelier","Louis Bachelier","1900","Sa thèse « Théorie de la spéculation » modélise les cours de la Bourse de Paris par un mouvement brownien, cinq ans avant Einstein."],
+ ["einstein","Albert Einstein","1905","Explique le mouvement brownien par les chocs des molécules d'eau : le déplacement quadratique moyen croît comme le temps."],
+ ["perrin","Jean Perrin","1908","Mesure ces trajectoires au microscope et confirme Einstein ; prix Nobel de physique en 1926."],
+ ["wiener","Norbert Wiener","1923","Construit rigoureusement le mouvement brownien : on l'appelle aussi processus de Wiener, d'où la lettre $W$."],
+ ["kolmogorov","Andreï Kolmogorov","1933","Pose les axiomes modernes des probabilités, tribus et espérance conditionnelle comprises."],
+ ["levy","Paul Lévy","1930–48","Étudie finement le brownien et les martingales ; sa caractérisation du brownien est un outil du chapitre 6."],
+ ["doob","Joseph Doob","1953","Fait des martingales une théorie complète : décomposition de Doob, théorèmes d'arrêt."],
+ ["ito","Kiyosi Itô","1944–51","Invente l'intégrale stochastique et la formule de changement de variable : le calcul d'Itô."],
+ ["scholes","Myron Scholes","1973","Co-auteur, avec Fischer Black et Robert Merton, de la formule d'évaluation des options ; Nobel 1997."]];
+const PLAN=[
+ {d:"Veille",t:"Les prérequis",m:[["prerequis","Relire la fiche des prérequis"]],a:[["flashcards","Flashcards : prérequis"]],s:[["plan","Préparer son espace de travail"]]},
+ ...[1,2,3,4,5,6].map(k=>({d:"J"+k,t:CH[k].t,m:[["cours-"+k,"Cours du chapitre "+k]],a:[["methodes-"+k,"Méthodes"],["exos-"+k,"Exercices corrigés"]],s:[["fiche-"+k,"Fiche, réécrite de mémoire"],["flashcards","Flashcards du chapitre "+k]]})),
+ {d:"J7",t:"Examen blanc et révision ciblée",exam:1,m:[["examen-2026","Examen 2026 en 3 h, corrigé caché"]],a:[["examen-2026","Corriger avec le corrigé détaillé"],["anciens","Anciens examens"]],s:[["formulaire","Formulaire"],["flashcards","Toutes les flashcards à revoir"]]}];
+const TYPES={cours:"Cours",fiche:"Fiche",methodes:"Méthodes",exos:"Exercices"};
+const MAC={"\\E":"\\mathbb E","\\P":"\\mathbb P","\\F":"\\mathcal F","\\G":"\\mathcal G","\\Hc":"\\mathcal H","\\N":"\\mathcal N","\\Pt":"\\widetilde{\\mathbb P}","\\Et":"\\widetilde{\\mathbb E}","\\Wt":"\\widetilde W","\\ind":"\\mathbf 1","\\indep":"\\perp\\!\\!\\!\\perp","\\eqdef":"\\mathrel{:=}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\cond":"\\,\\middle|\\,"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("sto-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sto-"+k,JSON.stringify(v))}catch(e){}}};
+let PAGES=[],BY={},CARDS=[],CRED=[],READ=new Set(store.get("read",[])),EXDONE=new Set(store.get("exdone",[])),TASKS=new Set(store.get("tasks",[])),KNOWN=new Set(store.get("known",[]));
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false,ignoredClasses:["corr"]})};
+const mathAll=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false})};
+const ORDER=()=>{const o=["accueil","plan","prerequis"];for(let k=1;k<=6;k++)o.push("cours-"+k,"fiche-"+k,"methodes-"+k,"exos-"+k);o.push("formulaire","anciens","examen-2026","flashcards");return o};
+const title=id=>{const p=BY[id];if(id==="accueil")return"Accueil";if(id==="plan")return"Le plan en 7 jours";if(id==="flashcards")return"Flashcards";if(id==="credits")return"Crédits photos";if(!p)return id;if(p.chap&&TYPES[p.type])return TYPES[p.type]+" · "+p.chap+". "+CH[p.chap].c;return p.titre};
+const chapDone=k=>["cours","fiche","methodes","exos"].filter(t=>READ.has(t+"-"+k)).length;
+
+/* ---------- tiroir ---------- */
+const body=document.body,burger=$("#burger");
+const openNav=o=>{body.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");if(o)setTimeout(()=>$("#side .nl.on, #side .sub a.on")?.scrollIntoView({block:"center"}),280)};
+burger.addEventListener("click",()=>openNav(!body.classList.contains("open")));
+$("#scrim").addEventListener("click",()=>openNav(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openNav(false)});
+$("#side").addEventListener("click",e=>{if(e.target.closest("a"))openNav(false)});
+
+function drawNav(cur){
+ const tot=ORDER().filter(i=>BY[i]).length,lu=[...READ].filter(i=>BY[i]).length;
+ $("#sidebar-prog").style.width=(100*lu/Math.max(tot,1))+"%";
+ $("#sideprog").textContent=lu+" pages lues sur "+tot+" · "+KNOWN.size+" flashcards sues";
+ const L=(id,txt,n)=>`<a class="nl${cur===id?" on":""}" href="#${id}">${n?`<span class="n">${n}</span>`:""}<span>${txt}</span>${BY[id]?`<span class="chk${READ.has(id)?" done":""}"></span>`:""}</a>`;
+ let h=`<h5>Commencer</h5>${L("accueil","Accueil","◆")}${L("plan","Le plan en 7 jours","7")}${L("flashcards","Flashcards","?")}${L("prerequis","Prérequis","0")}<h5>Les six chapitres</h5>`;
+ for(let k=1;k<=6;k++){const on=cur.endsWith("-"+k)&&TYPES[cur.split("-")[0]];
+  h+=`<a class="nl${on?" on":""}" href="#cours-${k}"><span class="n">${k}</span><span>${CH[k].t}</span><span class="mute" style="margin-left:auto;font-size:12px">${chapDone(k)}/4</span></a><div class="sub">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${cur===t+"-"+k?"on":""}${READ.has(t+"-"+k)?" done":""}">${t==="exos"?"Exos":l}${t==="exos"&&BY["exos-"+k]?" "+BY["exos-"+k].nb:""}</a>`).join("")}</div>`}
+ h+=`<h5>Synthèse et annales</h5>${L("formulaire","Formulaire","Σ")}${L("anciens","Anciens examens","A")}${L("examen-2026","Examen 2026","E")}${L("credits","Crédits photos","©")}`;
+ $("#navlist").innerHTML=h;
+}
+
+/* ---------- recherche ---------- */
+let IDX=[];
+function buildIndex(){const d=document.createElement("div");IDX=PAGES.map(p=>{d.innerHTML=p.html;return{id:p.id,t:title(p.id),x:(p.titre+" "+d.textContent).replace(/\s+/g," ")}})}
+$("#q").addEventListener("input",e=>{
+ const q=e.target.value.trim();if(q.length<2){drawNav(cur());return}
+ const n=q.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+ const res=[];for(const p of IDX){const x=p.x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();let i=x.indexOf(n),c=0;const first=i;while(i>=0&&c<50){c++;i=x.indexOf(n,i+1)}if(c)res.push({p,c,first})}
+ res.sort((a,b)=>b.c-a.c);
+ $("#navlist").innerHTML=`<div class="results"><h5>${res.length?res.length+" page(s)":"Aucun résultat"}</h5>${res.slice(0,14).map(r=>{const s=Math.max(0,r.first-50),sn=r.p.x.slice(s,r.first+90);return`<a href="#${r.p.id}" data-q="${esc(q)}"><b>${esc(r.p.t)} · ${r.c}×</b>…${esc(sn.slice(0,r.first-s))}<mark>${esc(sn.slice(r.first-s,r.first-s+q.length))}</mark>${esc(sn.slice(r.first-s+q.length))}…</a>`}).join("")}</div>`;
+});
+
+/* ---------- routeur ---------- */
+const cur=()=>(location.hash||"#accueil").slice(1)||"accueil";
+let raf=0;
+function go(){
+ cancelAnimationFrame(raf);
+ const id=cur(),m=$("#main");
+ const p=BY[id];
+ if(id==="accueil")home(m);else if(id==="plan")plan(m);else if(id==="flashcards")cards(m);else if(id==="credits")credits(m);
+ else if(p)page(m,p);else{location.hash="#accueil";return}
+ $("#crumb").textContent=id==="accueil"?"":title(id);
+ document.title=(id==="accueil"?"":title(id)+" · ")+"Calcul stochastique";
+ $("#q").value="";drawNav(id);
+ if(id!=="accueil"&&id!=="credits")store.set("last",id);
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",go);
+
+/* ---------- en-tête commun ---------- */
+const head=(kick,num,h1,intro,img,leg)=>`<section class="band" style="padding-bottom:clamp(28px,4vw,48px)"><div class="ph${img?"":" noimg"}"><div><div class="kick">${num!=null?`<b>${num}</b>`:""}${kick}</div><h1>${h1}</h1>${intro?`<p class="intro">${intro}</p>`:""}</div>${img?`<figure><img src="img/${img}.jpg" alt=""><figcaption>${esc(leg||"")}</figcaption></figure>`:""}</div></section>`;
+
+/* ---------- accueil ---------- */
+function home(m){
+ const last=store.get("last",null);
+ const nbEx=PAGES.filter(p=>p.nb).reduce((s,p)=>s+p.nb,0);
+ m.innerHTML=`<section class="band"><div class="hero"><div>
+  <div class="kick">Révision · calcul stochastique pour la finance</div>
+  <h1>Du conditionnement à Black–Scholes, sans sauter d'étape.</h1>
+  <p>Le cours en six chapitres, expliqué ligne à ligne. Des fiches, des méthodes, ${nbEx} exercices et questions d'annales corrigés étape par étape, des flashcards et un plan en sept jours.</p>
+  <div class="cta">${last&&last!=="accueil"?`<a class="btn blue" href="#${last}">Reprendre : ${esc(title(last))}</a><a class="btn line" href="#plan">Le plan en 7 jours</a>`:`<a class="btn blue" href="#plan">Commencer le plan en 7 jours</a><a class="btn line" href="#cours-1">Ouvrir le chapitre 1</a>`}</div>
+ </div><figure class="bmfig"><div class="canvasbox"><canvas id="bm" role="img" aria-label="Trajectoires de mouvements browniens dans l'enveloppe plus ou moins deux racine de t, et histogramme des points d'arrivée qui reproduit la loi normale"></canvas></div><figcaption><b>Le brownien en une image.</b> Chaque courbe part de 0 et s'écarte comme $\\sqrt t$ : environ 95&nbsp;% restent dans la zone bleue $\\pm2\\sqrt t$. À droite, les points d'arrivée s'empilent et dessinent la loi $\\N(0,T)$ (courbe rouge).</figcaption></figure></div>
+ <div class="stats"><div><b>6</b><span>chapitres</span></div><div><b>${nbEx}</b><span>exercices corrigés</span></div><div><b>${CARDS.length}</b><span>flashcards</span></div><div><b>${READ.size}</b><span>pages lues</span></div></div></section>
+ <section class="band softband"><div class="sec-h"><h2>Les six chapitres</h2><p>Chaque chapitre se travaille dans le même ordre : le cours, la fiche, les méthodes, puis les exercices.</p></div>
+ <div class="chaps">${[1,2,3,4,5,6].map(k=>{const d=chapDone(k);return`<a class="chap" href="#cours-${k}"><img src="img/${CH[k].img}.jpg" alt="" loading="lazy"><div class="tx"><span class="num">Chapitre ${k}</span><h3>${CH[k].t}</h3><p>${CH[k].d}</p><div class="bar"><i style="width:${d*25}%"></i></div><span class="barl">${d} étape${d>1?"s":""} sur 4 · ${BY["exos-"+k]?.nb||0} exercices</span></div></a>`}).join("")}</div></section>
+ <section class="band"><div class="sec-h"><h2>Le fil rouge</h2><p>Chaque chapitre sert au suivant : on part de l'information pour arriver au prix d'une option.</p></div>
+ <div class="fil">${[["Information","la meilleure prévision, $\\E[X\\mid\\G]$"],["Martingales","le jeu équitable"],["Brownien","le hasard continu"],["Intégrale","les gains d'une stratégie, $\\int H\\,dW$"],["Itô","dériver une fonction du brownien"],["Girsanov","le monde risque-neutre et le prix"]].map((x,i)=>`<div><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></section>
+ <section class="band softband"><div class="sec-h"><h2>Ceux qui ont apprivoisé le hasard</h2><p>Un siècle et demi, d'un grain de pollen à la formule de Black–Scholes. Fais défiler.</p></div>
+ <div class="faces">${FACES.map(f=>`<div class="face"><img src="img/${f[0]}.jpg" alt="${esc(f[1])}" loading="lazy"><em>${f[2]}</em><b>${f[1]}</b><p>${f[3]}</p></div>`).join("")}</div></section>
+ <section class="band"><div class="twocol"><div><h2>Tester sa mémoire en cinq minutes</h2><p>${CARDS.length} cartes : la question au recto, la réponse au verso. Celles que tu ne sais pas reviennent jusqu'à ce que tu les saches.</p><a class="btn sun" href="#flashcards">Lancer les flashcards</a></div><figure style="margin:0"><img src="img/perrin_plot.jpg" alt="Trajectoires de particules relevées au microscope par Jean Perrin" loading="lazy"><figcaption class="mute" style="font-size:14px;margin-top:10px">Trajectoires de grains relevées au microscope par Jean Perrin, vers 1909.</figcaption></figure></div></section>`;
+ math(m);brownian($("#bm"));
+}
+function brownian(c){
+ if(!c)return;const ctx=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+ const N=200,cols=["#3346d3","#d23b55","#0d8466","#e0a400","#6b4fd3"],NB=28;
+ let W=0,H=0,paths=[],old=[],ends=[],k=0,pause=0;
+ const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+ const batch=()=>{paths=cols.map(col=>{const y=[0];for(let i=1;i<=N;i++)y.push(y[i-1]+gauss()/Math.sqrt(N));return{y,col}});k=0};
+ function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap="round";ctx.lineJoin="round"}
+ function draw(){
+  const L=30,R=W*.24,x0=L,x1=W-R-10,top=26,bot=H-30,yc=(top+bot)/2,sc=(bot-top)/6;
+  const X=t=>x0+(x1-x0)*t,Y=w=>yc-Math.max(-3,Math.min(3,w))*sc;
+  ctx.clearRect(0,0,W,H);
+  // enveloppe ±2√t
+  ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60;ctx.lineTo(X(t),Y(2*Math.sqrt(t)))}for(let i=60;i>=0;i--){const t=i/60;ctx.lineTo(X(t),Y(-2*Math.sqrt(t)))}
+  ctx.fillStyle="rgba(51,70,211,.09)";ctx.fill();
+  ctx.setLineDash([5,5]);ctx.strokeStyle="rgba(51,70,211,.45)";ctx.lineWidth=1.2;
+  for(const sg of[1,-1]){ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60;ctx.lineTo(X(t),Y(sg*2*Math.sqrt(t)))}ctx.stroke()}
+  ctx.setLineDash([]);
+  // axes
+  ctx.strokeStyle="#c9cddd";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,yc);ctx.lineTo(x1,yc);ctx.moveTo(x0,top-8);ctx.lineTo(x0,bot+8);ctx.stroke();
+  ctx.fillStyle="#646a82";ctx.font="600 13px Lexend, sans-serif";ctx.textBaseline="middle";
+  ctx.fillText("0",x0-16,yc);ctx.fillText("Wₜ",x0+6,top-10);
+  ctx.textAlign="right";ctx.fillText("temps t →",x1,bot+18);ctx.fillText("T",x1,yc+14);
+  ctx.fillStyle="#3346d3";ctx.fillText("+2√t",x1-4,Y(2)-12);ctx.fillText("−2√t",x1-4,Y(-2)+12);ctx.textAlign="left";
+  // anciennes trajectoires
+  ctx.strokeStyle="rgba(31,34,51,.07)";ctx.lineWidth=1;
+  for(const p of old){ctx.beginPath();p.y.forEach((w,i)=>ctx.lineTo(X(i/N),Y(w)));ctx.stroke()}
+  // trajectoires en cours
+  for(const p of paths){ctx.strokeStyle=p.col;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=k;i++)ctx.lineTo(X(i/N),Y(p.y[i]));ctx.stroke();
+   ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(X(k/N),Y(p.y[k]),3.5,0,7);ctx.fill()}
+  // histogramme des W_T
+  const hx=x1+14,hw=W-hx-12,bw=6/NB,cnt=new Array(NB).fill(0);
+  for(const e of ends){const j=Math.floor((e+3)/bw);if(j>=0&&j<NB)cnt[j]++}
+  const n=ends.length,full=hw/.45;
+  ctx.fillStyle="rgba(51,70,211,.55)";
+  if(n)cnt.forEach((m,j)=>{const d=m/(n*bw);const y1=Y(-3+(j+1)*bw),h=Y(-3+j*bw)-y1;ctx.fillRect(hx,y1+.5,Math.min(hw,d*full),Math.max(1,h-1))});
+  ctx.strokeStyle="#d23b55";ctx.lineWidth=2;ctx.beginPath();
+  for(let i=0;i<=80;i++){const w=-3+6*i/80;ctx.lineTo(hx+Math.exp(-w*w/2)/Math.sqrt(2*Math.PI)*full,Y(w))}ctx.stroke();
+  ctx.strokeStyle="#c9cddd";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hx,top-8);ctx.lineTo(hx,bot+8);ctx.stroke();
+  ctx.fillStyle="#646a82";ctx.fillText("loi de W(T)",hx,top-10);ctx.fillText(n+" points",hx,bot+18);
+ }
+ size();batch();new ResizeObserver(()=>{size();draw()}).observe(c);
+ const finish=()=>{for(const p of paths){ends.push(p.y[N]);old.push(p)}if(old.length>70)old.splice(0,old.length-70);batch()};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(let i=0;i<60;i++)finish();k=N;draw();return}
+ for(let i=0;i<8;i++)finish();
+ const loop=()=>{if(!c.isConnected)return;if(k<N){k=Math.min(N,k+2)}else if(++pause>45){pause=0;finish()}draw();raf=requestAnimationFrame(loop)};loop();
+}
+
+/* ---------- corrigés étape par étape ---------- */
+function stepper(det){
+ const corr=det.querySelector(".corr");const st=[];
+ for(const el of corr.children){
+  const lis=el.matches("ol,ul")?[...el.children].filter(x=>x.tagName==="LI"):[];
+  if(lis.length>1){el.classList.add("stl");lis.forEach(li=>st.push(li))}else st.push(el);
+ }
+ st.forEach((el,i)=>{el.classList.add("st");
+  const lab=el.classList.contains("idee")?"Étape "+(i+1)+" · l'idée":el.classList.contains("lecours")?"Pour comprendre":el.classList.contains("retenir")?"À retenir":"Étape "+(i+1);
+  if(el.tagName==="LI"){const s=document.createElement("span");s.className="stn";s.textContent=lab;el.prepend(s)}else el.dataset.step=lab;
+  if(i>0)el.classList.add("hid")});
+ const bar=document.createElement("div");bar.className="stepbar";
+ bar.innerHTML=`<button class="btn blue nxt">Étape suivante</button><button class="btn line all">Tout afficher</button><span class="count"></span>`;
+ corr.after(bar);
+ let k=1;const upd=()=>{bar.querySelector(".count").textContent=k+" / "+st.length;if(k>=st.length)bar.querySelectorAll("button").forEach(b=>b.style.display="none")};
+ bar.querySelector(".nxt").addEventListener("click",()=>{const el=st[k];if(!el)return;el.classList.remove("hid");el.classList.add("new-step");k++;upd();el.scrollIntoView({block:"nearest",behavior:"smooth"})});
+ bar.querySelector(".all").addEventListener("click",()=>{st.forEach(e=>e.classList.remove("hid"));k=st.length;upd()});
+ upd();
+ det._all=()=>{st.forEach(e=>e.classList.remove("hid"));k=st.length;upd()};
+}
+
+/* ---------- pages de contenu ---------- */
+function page(m,p){
+ const k=p.chap,isCh=k&&TYPES[p.type];
+ const img=isCh?CH[k].img:p.type==="annales"?"ch6":p.type==="formulaire"?"ch5":"ch3";
+ const leg=isCh?CH[k].leg:p.type==="annales"?CH[6].leg:p.type==="formulaire"?CH[5].leg:CH[3].leg;
+ const kick=isCh?`Chapitre ${k} · ${TYPES[p.type]}${p.nb?" · "+p.nb+" exercices":""}`:p.type==="prerequis"?"Avant de commencer":p.type==="formulaire"?"Synthèse":"Annales"+(p.nb?" · "+p.nb+" questions":"");
+ const num=isCh?k:p.type==="prerequis"?0:p.type==="formulaire"?"Σ":"A";
+ let h=head(kick,num,isCh?CH[k].t:p.titre,p.intro,img,leg);
+ if(isCh)h+=`<nav class="tabs" aria-label="Étapes du chapitre">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${p.type===t?"on":""}">${l}${READ.has(t+"-"+k)?' <span class="d">✓</span>':""}</a>`).join("")}</nav>`;
+ h+=`<section class="band" style="padding-top:clamp(32px,4vw,56px)"><div class="read doc">`;
+ if(p.type==="cours"&&HIST[k])h+=`<div class="history"><img src="img/${HIST[k].img}.jpg" alt="" loading="lazy"><div><b>${HIST[k].n}</b><p>${HIST[k].p}</p></div></div>`;
+ if(p.nb)h+=`<div class="toolbar"><button class="btn line" id="openall">Ouvrir tous les corrigés</button><span class="mute" id="exstat"></span></div><p class="mute" style="font-size:16px">Cherche d'abord seul. Puis ouvre le corrigé : il se dévoile une étape à la fois, pour que tu puisses reprendre la main dès que tu as compris.</p>`;
+ h+=p.html;
+ const o=ORDER(),i=o.indexOf(p.id),pv=o[i-1],nx=o[i+1];
+ h+=`<div class="readbtn"><button class="btn ${READ.has(p.id)?"line":"blue"}" id="markread">${READ.has(p.id)?"Lu ✓ · marquer comme non lu":"J'ai fini cette page"}</button></div>`;
+ h+=`<div class="pager">${pv?`<a href="#${pv}"><small>Précédent</small><b>${esc(title(pv))}</b></a>`:""}${nx?`<a class="nx" href="#${nx}"><small>Suivant</small><b>${esc(title(nx))}</b></a>`:""}</div></div></section>`;
+ m.innerHTML=h;
+ math(m);
+ m.querySelectorAll(".exo").forEach(ex=>{
+  const b=document.createElement("button");b.className="done-btn"+(EXDONE.has(ex.id)?" on":"");b.textContent=EXDONE.has(ex.id)?"Réussi ✓":"Réussi ?";
+  b.addEventListener("click",()=>{EXDONE.has(ex.id)?EXDONE.delete(ex.id):EXDONE.add(ex.id);store.set("exdone",[...EXDONE]);b.classList.toggle("on");b.textContent=EXDONE.has(ex.id)?"Réussi ✓":"Réussi ?";exstat()});
+  ex.querySelector("header").appendChild(b);
+  const d=ex.querySelector("details");d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.r){d.dataset.r=1;mathAll(d.querySelector(".corr"));stepper(d)}});
+ });
+ const exstat=()=>{const s=$("#exstat");if(s){const all=m.querySelectorAll(".exo");s.textContent=[...all].filter(e=>EXDONE.has(e.id)).length+" sur "+all.length+" réussis"}};exstat();
+ $("#openall")?.addEventListener("click",e=>{const ds=m.querySelectorAll(".sol"),open=![...ds].every(d=>d.open);ds.forEach(d=>{d.open=open;if(open){if(!d.dataset.r){d.dataset.r=1;mathAll(d.querySelector(".corr"));stepper(d)}d._all()}});e.target.textContent=open?"Fermer tous les corrigés":"Ouvrir tous les corrigés"});
+ $("#markread").addEventListener("click",()=>{READ.has(p.id)?READ.delete(p.id):(READ.add(p.id));store.set("read",[...READ]);if(READ.has(p.id)&&nx){location.hash="#"+nx}else go()});
+}
+
+/* ---------- plan ---------- */
+function plan(m){
+ const T=(x,dk)=>{const key=dk+":"+x[0]+":"+x[1];return`<label class="task${TASKS.has(key)?" ok":""}"><input type="checkbox" data-k="${esc(key)}"${TASKS.has(key)?" checked":""}><span><a href="#${x[0]}">${x[1]}</a></span></label>`};
+ const tot=PLAN.reduce((s,d)=>s+d.m.length+d.a.length+d.s.length,0);
+ m.innerHTML=head("Avant de commencer",7,"Le plan en 7 jours","Chaque jour un chapitre : le cours le matin, les méthodes puis les exercices l'après-midi, la fiche réécrite de mémoire le soir. Le septième jour, l'examen blanc. Tes cases cochées restent sur cet appareil.",null)+
+ `<section class="band" style="padding-top:0"><div class="days"><div><div class="prog" style="max-width:480px;height:10px"><i id="planprog"></i></div><p class="mute" id="planlbl" style="font-size:15px;margin:8px 0 0"></p></div>${PLAN.map(d=>`<div class="day${d.exam?" exam":""}"><div class="d">${d.d}<small>${d.exam?"tout le livre":d.d==="Veille"?"une heure":"une journée"}</small></div><div><h3>${d.t}</h3><div class="slots"><div class="slot"><b>Matin</b>${d.m.map(x=>T(x,d.d)).join("")}</div><div class="slot"><b>Après-midi</b>${d.a.map(x=>T(x,d.d)).join("")}</div><div class="slot"><b>Soir</b>${d.s.map(x=>T(x,d.d)).join("")}</div></div></div></div>`).join("")}</div></section>`;
+ const upd=()=>{$("#planprog").style.width=(100*TASKS.size/tot)+"%";$("#planlbl").textContent=TASKS.size+" tâches faites sur "+tot};upd();
+ m.querySelectorAll(".task input").forEach(c=>c.addEventListener("change",()=>{c.checked?TASKS.add(c.dataset.k):TASKS.delete(c.dataset.k);c.closest(".task").classList.toggle("ok",c.checked);store.set("tasks",[...TASKS]);upd()}));
+}
+
+/* ---------- flashcards ---------- */
+let FC={ch:store.get("fc-ch","all"),only:false,order:[],i:0};
+function cards(m){
+ m.innerHTML=head("S'entraîner","?","Flashcards","Lis la question, réponds dans ta tête, puis retourne la carte. « Je savais » la range ; « À revoir » la remet un peu plus loin dans le paquet.",null)+`
+ <section class="band" style="padding-top:0"><div class="fc-wrap"><div class="chips" id="chips"></div><div class="card" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="in"><div class="f"></div><div class="b"></div></div></div>
+ <div class="fc-ctl"><button class="no" id="no">À revoir</button><button class="fl" id="fl">Retourner</button><button class="yes" id="yes">Je savais</button></div>
+ <div class="fc-meta"><span id="fcpos"></span><span><button id="shuf">Mélanger</button> · <button id="onlyb"></button> · <button id="reset">Tout remettre à revoir</button></span></div></div></section>`;
+ const chips=$("#chips");
+ const opts=[["all","Toutes"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])];
+ const deck=()=>CARDS.filter(c=>(FC.ch==="all"||String(c.ch)===FC.ch)&&(!FC.only||!KNOWN.has(c.id)));
+ const build=(shuffle)=>{FC.order=deck().map(c=>c.id);if(shuffle)for(let i=FC.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[FC.order[i],FC.order[j]]=[FC.order[j],FC.order[i]]}FC.i=0;show()};
+ const drawChips=()=>{chips.innerHTML=opts.map(([v,l])=>{const n=CARDS.filter(c=>v==="all"||String(c.ch)===v),k=n.filter(c=>KNOWN.has(c.id)).length;return`<button class="chip${FC.ch===v?" on":""}" data-v="${v}">${l} <span style="opacity:.7">${k}/${n.length}</span></button>`}).join("");$("#onlyb").textContent=FC.only?"Montrer toutes les cartes":"Seulement celles à revoir"};
+ const card=$("#card");
+ const show=()=>{drawChips();card.classList.remove("flip");const id=FC.order[FC.i],c=CARDS.find(x=>x.id===id);
+  if(!c){card.querySelector(".f").innerHTML=`<small>Paquet terminé</small><div>Bravo : plus aucune carte dans ce paquet.<br><br><span style="font-size:15px;opacity:.85">Change de chapitre, ou remets les cartes à revoir.</span></div>`;card.querySelector(".b").innerHTML="";$("#fcpos").textContent="";return}
+  card.querySelector(".f").innerHTML=`<small>${c.ch?"Chapitre "+c.ch+" · "+CH[c.ch].c:"Prérequis"}</small><div>${c.q}</div><small class="hint">Touche pour retourner</small>`;
+  card.querySelector(".b").innerHTML=`<small>Réponse${KNOWN.has(c.id)?" · déjà sue":""}</small><div>${c.a}</div>`;
+  mathAll(card);$("#fcpos").textContent=`Carte ${FC.i+1} sur ${FC.order.length} · ${KNOWN.size} sues au total`};
+ const flip=()=>card.classList.toggle("flip");
+ const next=known=>{const id=FC.order[FC.i];if(!id)return;
+  if(known){KNOWN.add(id);if(FC.only)FC.order.splice(FC.i,1);else FC.i++}
+  else{KNOWN.delete(id);FC.order.splice(FC.i,1);FC.order.splice(Math.min(FC.order.length,FC.i+3),0,id)}
+  store.set("known",[...KNOWN]);show()};
+ card.addEventListener("click",flip);
+ card.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+ $("#fl").addEventListener("click",flip);$("#yes").addEventListener("click",()=>next(true));$("#no").addEventListener("click",()=>next(false));
+ $("#shuf").addEventListener("click",()=>build(true));
+ $("#onlyb").addEventListener("click",()=>{FC.only=!FC.only;build(true)});
+ $("#reset").addEventListener("click",()=>{CARDS.filter(c=>FC.ch==="all"||String(c.ch)===FC.ch).forEach(c=>KNOWN.delete(c.id));store.set("known",[...KNOWN]);build(true)});
+ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;FC.ch=b.dataset.v;store.set("fc-ch",FC.ch);build(true)});
+ document.onkeydown=e=>{if(cur()!=="flashcards"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")next(true);if(e.key==="ArrowLeft")next(false)};
+ build(true);
+}
+
+/* ---------- crédits ---------- */
+function credits(m){
+ m.innerHTML=head("Merci","©","Crédits photos","",null)+`<section class="band" style="padding-top:0"><div class="read"><p>Toutes les images viennent de Wikimedia Commons, sous licence libre ou dans le domaine public.</p><ul class="credits">${CRED.map(c=>`<li><b>${esc(c.legende)}</b> · ${esc(c.auteur)} · ${esc(c.licence)} · <a href="${esc(c.source)}">source</a></li>`).join("")}</ul><p class="mute">Contenu mathématique : d'après le poly « Calcul stochastique pour la finance », ses exercices corrigés et les annales.</p></div></section>`;
+}
+
+/* ---------- chargement ---------- */
+async function getJSON(url,label){
+ const r=await fetch(url);if(!r.ok)throw new Error(url);
+ if(!r.body||!r.body.getReader)return r.json();
+ const rd=r.body.getReader();let n=0,parts=[];
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(label)$("#loading").textContent=`Chargement du cours… ${Math.round(n/1024)} Ko`}
+ const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length}
+ return JSON.parse(new TextDecoder().decode(b));
+}
+Promise.all([getJSON("contenu.json",1),getJSON("flashcards.json"),getJSON("credits.json").catch(()=>[])]).then(([p,c,cr])=>{
+ PAGES=p;CARDS=c;CRED=cr;PAGES.forEach(x=>BY[x.id]=x);buildIndex();
+ const wait=()=>window.renderMathInElement?go():setTimeout(wait,60);wait();
+}).catch(e=>{$("#loading").textContent="Le cours n'a pas pu se charger. Recharge la page."});
+}
+</script>
+</body>
+</html>

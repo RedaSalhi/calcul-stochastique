@@ -1,0 +1,146 @@
+[
+ {
+  "key": "ch1",
+  "file": "ch1.png",
+  "legende": "Le parquet du Chicago Board of Trade",
+  "auteur": "Fixedsun",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Trading_Floor_in_the_Chicago_Board_of_Trade_Building.png"
+ },
+ {
+  "key": "ch2",
+  "file": "ch2.jpg",
+  "legende": "Le casino de Monte-Carlo",
+  "auteur": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Casino_de_Montecarlo,_M%C3%B3naco,_2016-06-23,_DD_06.jpg"
+ },
+ {
+  "key": "ch3",
+  "file": "ch3.jpg",
+  "legende": "Grains de pollen au microscope électronique",
+  "auteur": "Dartmouth Electron Microscope Facility, Dartmouth College",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Misc_pollen_colorized.jpg"
+ },
+ {
+  "key": "ch4",
+  "file": "ch4.jpg",
+  "legende": "Écrans de cotation, Chicago",
+  "auteur": "Lars Plougmann from United States",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chicago_Board_of_Trade_electronic_displays.jpg"
+ },
+ {
+  "key": "ch5",
+  "file": "ch5.jpg",
+  "legende": "Planches de Galton",
+  "auteur": "Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg"
+ },
+ {
+  "key": "ch6",
+  "file": "ch6.jpg",
+  "legende": "Le palais Brongniart, ancienne Bourse de Paris",
+  "auteur": "Chabe01",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Palais_Brongniart_Paris_5.jpg"
+ },
+ {
+  "key": "perrin_plot",
+  "file": "perrin_plot.jpg",
+  "legende": "Trajectoires relevées par Jean Perrin",
+  "auteur": "Bernard H. Lavenda",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Brownian_motion_gamboge.jpg"
+ },
+ {
+  "key": "brown",
+  "file": "brown.jpg",
+  "legende": "Robert Brown",
+  "auteur": "Rudolph Hoffmann",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Brown.jpg"
+ },
+ {
+  "key": "einstein",
+  "file": "einstein.jpg",
+  "legende": "Albert Einstein",
+  "auteur": "Lucien Chavan [1] (1868 - 1942), a friend of Einstein's when he was living in Be",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg"
+ },
+ {
+  "key": "bachelier",
+  "file": "bachelier.jpg",
+  "legende": "Louis Bachelier",
+  "auteur": "Louis_jeune_.gif",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:LouisBachelier.jpg"
+ },
+ {
+  "key": "perrin",
+  "file": "perrin.jpg",
+  "legende": "Jean Perrin",
+  "auteur": "Unknown (Mondadori Publishers)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jean_Perrin_1908.jpg"
+ },
+ {
+  "key": "wiener",
+  "file": "wiener.png",
+  "legende": "Norbert Wiener",
+  "auteur": "Garry Olsh",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Norbert_Wiener.png"
+ },
+ {
+  "key": "ito",
+  "file": "ito.jpg",
+  "legende": "Kiyosi Itô",
+  "auteur": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Kiyosi_Ito.jpg"
+ },
+ {
+  "key": "kolmogorov",
+  "file": "kolmogorov.jpg",
+  "legende": "Andreï Kolmogorov",
+  "auteur": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Andrej_Nikolajewitsch_Kolmogorov.jpg"
+ },
+ {
+  "key": "doob",
+  "file": "doob.jpg",
+  "legende": "Joseph Doob",
+  "auteur": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph_Doob.jpg"
+ },
+ {
+  "key": "levy",
+  "file": "levy.jpg",
+  "legende": "Paul Lévy",
+  "auteur": "Konrad Jacobs, Erlangen",
+  "licence": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Pierre_Levy_1886-1971.jpg"
+ },
+ {
+  "key": "bayes",
+  "file": "bayes.gif",
+  "legende": "Thomas Bayes (portrait attribué)",
+  "auteur": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Thomas_Bayes.gif"
+ },
+ {
+  "key": "scholes",
+  "file": "scholes.png",
+  "legende": "Myron Scholes",
+  "auteur": "The original uploader was Nobellaureatesphotographer at English Wikipedia.",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Myron_Scholes_2008_in_Lindau.png"
+ }
+]

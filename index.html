@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calcul stochastique, révision</title>
-<meta name="claude:search" content="Site de révision de calcul stochastique pour la finance : cours expliqué en six chapitres, fiches, méthodes, exercices et annales corrigés pas à pas, flashcards et plan en sept jours. Menu latéral repliable, corrigés révélés étape par étape, photo et encadrés colorés par chapitre, formules mathématiques, suivi de progression. Thème clair et aéré, comme un manuel interactif.">
+<meta name="claude:search" content="Site de révision de calcul stochastique pour la finance : cours expliqué en six chapitres, fiches, méthodes, exercices et annales corrigés pas à pas, flashcards et quiz sur tout le cours, plan en sept jours. Menu latéral repliable, corrigés révélés étape par étape, photo et encadrés colorés par chapitre, formules mathématiques, suivi de progression. Thème clair et aéré, comme un manuel interactif.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light only">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -239,7 +239,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .card .in{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
 .card.flip .in{transform:rotateY(180deg)}
 .card .f,.card .b{position:absolute;inset:0;border-radius:28px;padding:44px 30px 36px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:20px;line-height:1.6}
-.card .f{background:var(--bluesoft);border:2px solid #d5dbff}
+.card .f,.card .b{transition:visibility 0s .22s}
+.card.flip .f,.card:not(.flip) .b{visibility:hidden}
+.card .f{background:var(--bluesoft);border:2px solid #d5dbff;transform:rotateY(0deg)}
 .card .b{background:var(--sunsoft);border:2px solid #f6e29a;transform:rotateY(180deg)}
 .card small{position:absolute;top:18px;left:28px;font:600 14px Lexend;color:var(--blue)}
 .card .b small{color:#8a6400}
@@ -251,6 +253,40 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .fc-ctl .yes{background:var(--mintsoft);color:var(--mint)}
 .fc-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--mute);margin-top:18px}
 .fc-meta button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:6px 0}
+/* quiz */
+.qmodes{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 20px}
+.qmodes button{border:0;background:none;color:var(--mute);font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:15px;min-height:40px}
+.qmodes button.on{background:var(--bluesoft);color:var(--blue)}
+.qbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s}
+.qcard{border:1.5px solid var(--line);border-radius:24px;padding:22px 22px 20px;background:#fff}
+.qcard>small{font:600 13.5px Lexend;color:var(--blue);display:block;margin-bottom:10px;line-height:1.5}
+.qq{font-size:19px;line-height:1.6;margin-bottom:18px}
+.qch{display:grid;gap:10px}
+.qch.vf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qch button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:11px 14px;min-height:54px;font:inherit;font-size:17px;line-height:1.45;color:var(--ink);cursor:pointer;overflow-x:auto}
+.qch button:hover:not(:disabled){border-color:var(--blue)}
+.qch button:disabled{cursor:default;opacity:1}
+.qch button i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);font:600 14px Lexend;font-style:normal;color:var(--mute)}
+.qch button.ok{border-color:var(--mint);background:var(--mintsoft)}.qch button.ok i{background:var(--mint);color:#fff}
+.qch button.ko{border-color:var(--rose);background:var(--rosesoft)}.qch button.ko i{background:var(--rose);color:#fff}
+.qch button.dim{opacity:.55}
+.qexp{margin-top:16px;border-radius:16px;padding:14px 18px;font-size:16.5px;line-height:1.6}
+.qexp.good{background:var(--mintsoft)}.qexp.bad{background:var(--rosesoft)}
+.qexp b{display:block;font:600 15px Lexend;margin-bottom:4px}
+.qexp.good b{color:var(--mint)}.qexp.bad b{color:var(--rose)}
+.qnext{margin-top:16px;display:flex;justify-content:flex-end}
+.qend{text-align:center;padding:12px 6px}.qend .big{font:600 52px/1.1 Lexend;color:var(--blue);margin:6px 0}
+.qend .cta{justify-content:center;margin-top:18px}
+.qhome{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;max-width:1120px;margin:0 auto}
+.qhome a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.qhome a:hover{border-color:var(--blue)}
+.qhome b{display:block;font:600 16px Lexend}
+.qhome span{font-size:14px;color:var(--mute)}
+.qhome .bar{margin-top:8px}
+.testbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--bluesoft);border-radius:18px;padding:16px 18px;margin-top:48px}
+.testbox b{font:600 16px Lexend;flex:1 1 100%}
+.testbox .btn{min-height:44px;font-size:15px}
 /* plan */
 .days{display:grid;gap:18px;max-width:1000px;margin:0 auto}
 .day{border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:18px;background:#fff}
@@ -282,6 +318,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:600px){
  body{font-size:16px}
  .history{grid-template-columns:80px minmax(0,1fr)}.history img{width:80px;height:96px}
+ .chips,.qmodes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:2px 20px}.chips::-webkit-scrollbar,.qmodes::-webkit-scrollbar{display:none}.chip,.qmodes button{flex:none;white-space:nowrap}
+ .qcard{padding:18px 16px}.qq{font-size:17.5px}.qch button{font-size:16px}
  .card .in{min-height:360px}.card .f,.card .b{font-size:17px;padding:44px 22px 36px}
  .doc h3{font-size:20px;margin-top:44px}
  .pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}
@@ -338,19 +376,19 @@ const FACES=[["brown","Robert Brown","1827","Botaniste écossais. Au microscope,
  ["ito","Kiyosi Itô","1944–51","Invente l'intégrale stochastique et la formule de changement de variable : le calcul d'Itô."],
  ["scholes","Myron Scholes","1973","Co-auteur, avec Fischer Black et Robert Merton, de la formule d'évaluation des options ; Nobel 1997."]];
 const PLAN=[
- {d:"Veille",t:"Les prérequis",m:[["prerequis","Relire la fiche des prérequis"]],a:[["flashcards","Flashcards : prérequis"]],s:[["plan","Préparer son espace de travail"]]},
- ...[1,2,3,4,5,6].map(k=>({d:"J"+k,t:CH[k].t,m:[["cours-"+k,"Cours du chapitre "+k]],a:[["methodes-"+k,"Méthodes"],["exos-"+k,"Exercices corrigés"]],s:[["fiche-"+k,"Fiche, réécrite de mémoire"],["flashcards","Flashcards du chapitre "+k]]})),
- {d:"J7",t:"Examen blanc et révision ciblée",exam:1,m:[["examen-2026","Examen 2026 en 3 h, corrigé caché"]],a:[["examen-2026","Corriger avec le corrigé détaillé"],["anciens","Anciens examens"]],s:[["formulaire","Formulaire"],["flashcards","Toutes les flashcards à revoir"]]}];
+ {d:"Veille",t:"Les prérequis",m:[["prerequis","Relire la fiche des prérequis"]],a:[["flashcards-0","Flashcards : prérequis"],["quiz-0","Quiz : prérequis"]],s:[["plan","Préparer son espace de travail"]]},
+ ...[1,2,3,4,5,6].map(k=>({d:"J"+k,t:CH[k].t,m:[["cours-"+k,"Cours du chapitre "+k]],a:[["methodes-"+k,"Méthodes"],["exos-"+k,"Exercices corrigés"]],s:[["fiche-"+k,"Fiche, réécrite de mémoire"],["flashcards-"+k,"Flashcards du chapitre "+k],["quiz-"+k,"Quiz du chapitre "+k]]})),
+ {d:"J7",t:"Examen blanc et révision ciblée",exam:1,m:[["examen-2026","Examen 2026 en 3 h, corrigé caché"]],a:[["examen-2026","Corriger avec le corrigé détaillé"],["anciens","Anciens examens"]],s:[["formulaire","Formulaire"],["flashcards","Toutes les flashcards à revoir"],["quiz","Quiz sur tout le cours : mes erreurs"]]}];
 const TYPES={cours:"Cours",fiche:"Fiche",methodes:"Méthodes",exos:"Exercices"};
 const MAC={"\\E":"\\mathbb E","\\P":"\\mathbb P","\\F":"\\mathcal F","\\G":"\\mathcal G","\\Hc":"\\mathcal H","\\N":"\\mathcal N","\\Pt":"\\widetilde{\\mathbb P}","\\Et":"\\widetilde{\\mathbb E}","\\Wt":"\\widetilde W","\\ind":"\\mathbf 1","\\indep":"\\perp\\!\\!\\!\\perp","\\eqdef":"\\mathrel{:=}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\cond":"\\,\\middle|\\,"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("sto-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sto-"+k,JSON.stringify(v))}catch(e){}}};
-let PAGES=[],BY={},CARDS=[],CRED=[],READ=new Set(store.get("read",[])),EXDONE=new Set(store.get("exdone",[])),TASKS=new Set(store.get("tasks",[])),KNOWN=new Set(store.get("known",[]));
+let PAGES=[],BY={},CARDS=[],CRED=[],READ=new Set(store.get("read",[])),EXDONE=new Set(store.get("exdone",[])),TASKS=new Set(store.get("tasks",[])),KNOWN=new Set(store.get("known",[])),QUIZ=[],QRES=store.get("quiz",{});
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false,ignoredClasses:["corr"]})};
 const mathAll=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false})};
-const ORDER=()=>{const o=["accueil","plan","prerequis"];for(let k=1;k<=6;k++)o.push("cours-"+k,"fiche-"+k,"methodes-"+k,"exos-"+k);o.push("formulaire","anciens","examen-2026","flashcards");return o};
-const title=id=>{const p=BY[id];if(id==="accueil")return"Accueil";if(id==="plan")return"Le plan en 7 jours";if(id==="flashcards")return"Flashcards";if(id==="credits")return"Crédits photos";if(!p)return id;if(p.chap&&TYPES[p.type])return TYPES[p.type]+" · "+p.chap+". "+CH[p.chap].c;return p.titre};
+const ORDER=()=>{const o=["accueil","plan","prerequis"];for(let k=1;k<=6;k++)o.push("cours-"+k,"fiche-"+k,"methodes-"+k,"exos-"+k);o.push("formulaire","anciens","examen-2026","flashcards","quiz");return o};
+const title=id=>{const p=BY[id];if(id==="accueil")return"Accueil";if(id==="plan")return"Le plan en 7 jours";const tm=id.match(/^(flashcards|quiz)(?:-(\d))?$/);if(tm)return(tm[1]==="quiz"?"Quiz":"Flashcards")+(tm[2]!=null?" · "+(tm[2]==="0"?"Prérequis":"Chapitre "+tm[2]):"");if(id==="credits")return"Crédits photos";if(!p)return id;if(p.chap&&TYPES[p.type])return TYPES[p.type]+" · "+p.chap+". "+CH[p.chap].c;return p.titre};
 const chapDone=k=>["cours","fiche","methodes","exos"].filter(t=>READ.has(t+"-"+k)).length;
 
 /* ---------- tiroir ---------- */
@@ -364,9 +402,9 @@ $("#side").addEventListener("click",e=>{if(e.target.closest("a"))openNav(false)}
 function drawNav(cur){
  const tot=ORDER().filter(i=>BY[i]).length,lu=[...READ].filter(i=>BY[i]).length;
  $("#sidebar-prog").style.width=(100*lu/Math.max(tot,1))+"%";
- $("#sideprog").textContent=lu+" pages lues sur "+tot+" · "+KNOWN.size+" flashcards sues";
- const L=(id,txt,n)=>`<a class="nl${cur===id?" on":""}" href="#${id}">${n?`<span class="n">${n}</span>`:""}<span>${txt}</span>${BY[id]?`<span class="chk${READ.has(id)?" done":""}"></span>`:""}</a>`;
- let h=`<h5>Commencer</h5>${L("accueil","Accueil","◆")}${L("plan","Le plan en 7 jours","7")}${L("flashcards","Flashcards","?")}${L("prerequis","Prérequis","0")}<h5>Les six chapitres</h5>`;
+ $("#sideprog").textContent=lu+" pages lues sur "+tot+" · "+KNOWN.size+" flashcards sues · "+Object.values(QRES).filter(v=>v===1).length+" questions réussies";
+ const L=(id,txt,n)=>`<a class="nl${cur===id||((id==="quiz"||id==="flashcards")&&cur.startsWith(id+"-"))?" on":""}" href="#${id}">${n?`<span class="n">${n}</span>`:""}<span>${txt}</span>${BY[id]?`<span class="chk${READ.has(id)?" done":""}"></span>`:""}</a>`;
+ let h=`<h5>Commencer</h5>${L("accueil","Accueil","◆")}${L("plan","Le plan en 7 jours","7")}${L("flashcards","Flashcards","?")}${L("quiz","Quiz","✓")}${L("prerequis","Prérequis","0")}<h5>Les six chapitres</h5>`;
  for(let k=1;k<=6;k++){const on=cur.endsWith("-"+k)&&TYPES[cur.split("-")[0]];
   h+=`<a class="nl${on?" on":""}" href="#cours-${k}"><span class="n">${k}</span><span>${CH[k].t}</span><span class="mute" style="margin-left:auto;font-size:12px">${chapDone(k)}/4</span></a><div class="sub">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${cur===t+"-"+k?"on":""}${READ.has(t+"-"+k)?" done":""}">${t==="exos"?"Exos":l}${t==="exos"&&BY["exos-"+k]?" "+BY["exos-"+k].nb:""}</a>`).join("")}</div>`}
  h+=`<h5>Synthèse et annales</h5>${L("formulaire","Formulaire","Σ")}${L("anciens","Anciens examens","A")}${L("examen-2026","Examen 2026","E")}${L("credits","Crédits photos","©")}`;
@@ -391,7 +429,7 @@ function go(){
  cancelAnimationFrame(raf);
  const id=cur(),m=$("#main");
  const p=BY[id];
- if(id==="accueil")home(m);else if(id==="plan")plan(m);else if(id==="flashcards")cards(m);else if(id==="credits")credits(m);
+ if(id==="accueil")home(m);else if(id==="plan")plan(m);else if(/^(flashcards|quiz)(-\d)?$/.test(id)){const[t,c]=id.split("-");if(c!=null){if(t==="quiz"){QZ.ch=c;store.set("qz-ch",c)}else{FC.ch=c;store.set("fc-ch",c)}}t==="quiz"?quiz(m):cards(m)}else if(id==="credits")credits(m);
  else if(p)page(m,p);else{location.hash="#accueil";return}
  $("#crumb").textContent=id==="accueil"?"":title(id);
  document.title=(id==="accueil"?"":title(id)+" · ")+"Calcul stochastique";
@@ -414,14 +452,16 @@ function home(m){
   <p>Le cours en six chapitres, expliqué ligne à ligne. Des fiches, des méthodes, ${nbEx} exercices et questions d'annales corrigés étape par étape, des flashcards et un plan en sept jours.</p>
   <div class="cta">${last&&last!=="accueil"?`<a class="btn blue" href="#${last}">Reprendre : ${esc(title(last))}</a><a class="btn line" href="#plan">Le plan en 7 jours</a>`:`<a class="btn blue" href="#plan">Commencer le plan en 7 jours</a><a class="btn line" href="#cours-1">Ouvrir le chapitre 1</a>`}</div>
  </div><figure class="bmfig"><div class="canvasbox"><canvas id="bm" role="img" aria-label="Trajectoires de mouvements browniens dans l'enveloppe plus ou moins deux racine de t, et histogramme des points d'arrivée qui reproduit la loi normale"></canvas></div><figcaption><b>Le brownien en une image.</b> Chaque courbe part de 0 et s'écarte comme $\\sqrt t$ : environ 95&nbsp;% restent dans la zone bleue $\\pm2\\sqrt t$. À droite, les points d'arrivée s'empilent et dessinent la loi $\\N(0,T)$ (courbe rouge).</figcaption></figure></div>
- <div class="stats"><div><b>6</b><span>chapitres</span></div><div><b>${nbEx}</b><span>exercices corrigés</span></div><div><b>${CARDS.length}</b><span>flashcards</span></div><div><b>${READ.size}</b><span>pages lues</span></div></div></section>
+ <div class="stats"><div><b>${QUIZ.length}</b><span>questions de quiz</span></div><div><b>${nbEx}</b><span>exercices corrigés</span></div><div><b>${CARDS.length}</b><span>flashcards</span></div><div><b>${READ.size}</b><span>pages lues</span></div></div></section>
  <section class="band softband"><div class="sec-h"><h2>Les six chapitres</h2><p>Chaque chapitre se travaille dans le même ordre : le cours, la fiche, les méthodes, puis les exercices.</p></div>
  <div class="chaps">${[1,2,3,4,5,6].map(k=>{const d=chapDone(k);return`<a class="chap" href="#cours-${k}"><img src="img/${CH[k].img}.jpg" alt="" loading="lazy"><div class="tx"><span class="num">Chapitre ${k}</span><h3>${CH[k].t}</h3><p>${CH[k].d}</p><div class="bar"><i style="width:${d*25}%"></i></div><span class="barl">${d} étape${d>1?"s":""} sur 4 · ${BY["exos-"+k]?.nb||0} exercices</span></div></a>`}).join("")}</div></section>
  <section class="band"><div class="sec-h"><h2>Le fil rouge</h2><p>Chaque chapitre sert au suivant : on part de l'information pour arriver au prix d'une option.</p></div>
  <div class="fil">${[["Information","la meilleure prévision, $\\E[X\\mid\\G]$"],["Martingales","le jeu équitable"],["Brownien","le hasard continu"],["Intégrale","les gains d'une stratégie, $\\int H\\,dW$"],["Itô","dériver une fonction du brownien"],["Girsanov","le monde risque-neutre et le prix"]].map((x,i)=>`<div><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></section>
  <section class="band softband"><div class="sec-h"><h2>Ceux qui ont apprivoisé le hasard</h2><p>Un siècle et demi, d'un grain de pollen à la formule de Black–Scholes. Fais défiler.</p></div>
  <div class="faces">${FACES.map(f=>`<div class="face"><img src="img/${f[0]}.jpg" alt="${esc(f[1])}" loading="lazy"><em>${f[2]}</em><b>${f[1]}</b><p>${f[3]}</p></div>`).join("")}</div></section>
- <section class="band"><div class="twocol"><div><h2>Tester sa mémoire en cinq minutes</h2><p>${CARDS.length} cartes : la question au recto, la réponse au verso. Celles que tu ne sais pas reviennent jusqu'à ce que tu les saches.</p><a class="btn sun" href="#flashcards">Lancer les flashcards</a></div><figure style="margin:0"><img src="img/perrin_plot.jpg" alt="Trajectoires de particules relevées au microscope par Jean Perrin" loading="lazy"><figcaption class="mute" style="font-size:14px;margin-top:10px">Trajectoires de grains relevées au microscope par Jean Perrin, vers 1909.</figcaption></figure></div></section>`;
+ <section class="band"><div class="twocol"><div><h2>Tester sa mémoire en cinq minutes</h2><p>${CARDS.length} cartes qui suivent tout le cours, section par section : la question au recto, la réponse au verso. Celles que tu ne sais pas reviennent jusqu'à ce que tu les saches.</p><a class="btn sun" href="#flashcards">Lancer les flashcards</a></div><figure style="margin:0"><img src="img/perrin_plot.jpg" alt="Trajectoires de particules relevées au microscope par Jean Perrin" loading="lazy"><figcaption class="mute" style="font-size:14px;margin-top:10px">Trajectoires de grains relevées au microscope par Jean Perrin, vers 1909.</figcaption></figure></div></section>
+ <section class="band softband"><div class="sec-h"><h2>Le quiz : ${QUIZ.length} questions</h2><p>Des QCM et des vrai/faux sur chaque notion du cours, avec la correction expliquée. Choisis un chapitre ou fais tout d'un coup.</p></div>
+ <div class="qhome">${[["","Tout le cours"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])].map(([v,l])=>{const P=QUIZ.filter(q=>v===""||String(q.ch)===v),ok=P.filter(q=>QRES[q.id]===1).length;return`<a href="#quiz${v===""?"":"-"+v}"><b>${l}</b><span>${ok} réussies sur ${P.length}</span><div class="bar"><i style="width:${P.length?100*ok/P.length:0}%"></i></div></a>`}).join("")}</div></section>`;
  math(m);brownian($("#bm"));
 }
 function brownian(c){
@@ -505,6 +545,7 @@ function page(m,p){
  if(p.type==="cours"&&HIST[k])h+=`<div class="history"><img src="img/${HIST[k].img}.jpg" alt="" loading="lazy"><div><b>${HIST[k].n}</b><p>${HIST[k].p}</p></div></div>`;
  if(p.nb)h+=`<div class="toolbar"><button class="btn line" id="openall">Ouvrir tous les corrigés</button><span class="mute" id="exstat"></span></div><p class="mute" style="font-size:16px">Cherche d'abord seul. Puis ouvre le corrigé : il se dévoile une étape à la fois, pour que tu puisses reprendre la main dès que tu as compris.</p>`;
  h+=p.html;
+ if(isCh){const nc=CARDS.filter(c=>c.ch===k).length,nq=QUIZ.filter(q=>q.ch===k).length;h+=`<div class="testbox"><b>Tester le chapitre ${k}</b><a class="btn sun" href="#flashcards-${k}">${nc} flashcards</a><a class="btn blue" href="#quiz-${k}">Quiz · ${nq} questions</a></div>`}
  const o=ORDER(),i=o.indexOf(p.id),pv=o[i-1],nx=o[i+1];
  h+=`<div class="readbtn"><button class="btn ${READ.has(p.id)?"line":"blue"}" id="markread">${READ.has(p.id)?"Lu ✓ · marquer comme non lu":"J'ai fini cette page"}</button></div>`;
  h+=`<div class="pager">${pv?`<a href="#${pv}"><small>Précédent</small><b>${esc(title(pv))}</b></a>`:""}${nx?`<a class="nx" href="#${nx}"><small>Suivant</small><b>${esc(title(nx))}</b></a>`:""}</div></div></section>`;
@@ -523,7 +564,7 @@ function page(m,p){
 
 /* ---------- plan ---------- */
 function plan(m){
- const T=(x,dk)=>{const key=dk+":"+x[0]+":"+x[1];return`<label class="task${TASKS.has(key)?" ok":""}"><input type="checkbox" data-k="${esc(key)}"${TASKS.has(key)?" checked":""}><span><a href="#${x[0]}">${x[1]}</a></span></label>`};
+ const T=(x,dk)=>{const key=dk+":"+x[0].replace(/^flashcards-\d$/,"flashcards")+":"+x[1];return`<label class="task${TASKS.has(key)?" ok":""}"><input type="checkbox" data-k="${esc(key)}"${TASKS.has(key)?" checked":""}><span><a href="#${x[0]}">${x[1]}</a></span></label>`};
  const tot=PLAN.reduce((s,d)=>s+d.m.length+d.a.length+d.s.length,0);
  m.innerHTML=head("Avant de commencer",7,"Le plan en 7 jours","Chaque jour un chapitre : le cours le matin, les méthodes puis les exercices l'après-midi, la fiche réécrite de mémoire le soir. Le septième jour, l'examen blanc. Tes cases cochées restent sur cet appareil.",null)+
  `<section class="band" style="padding-top:0"><div class="days"><div><div class="prog" style="max-width:480px;height:10px"><i id="planprog"></i></div><p class="mute" id="planlbl" style="font-size:15px;margin:8px 0 0"></p></div>${PLAN.map(d=>`<div class="day${d.exam?" exam":""}"><div class="d">${d.d}<small>${d.exam?"tout le livre":d.d==="Veille"?"une heure":"une journée"}</small></div><div><h3>${d.t}</h3><div class="slots"><div class="slot"><b>Matin</b>${d.m.map(x=>T(x,d.d)).join("")}</div><div class="slot"><b>Après-midi</b>${d.a.map(x=>T(x,d.d)).join("")}</div><div class="slot"><b>Soir</b>${d.s.map(x=>T(x,d.d)).join("")}</div></div></div></div>`).join("")}</div></section>`;
@@ -532,21 +573,21 @@ function plan(m){
 }
 
 /* ---------- flashcards ---------- */
-let FC={ch:store.get("fc-ch","all"),only:false,order:[],i:0};
+let FC={ch:store.get("fc-ch","all"),only:false,shuf:false,order:[],i:0};
 function cards(m){
- m.innerHTML=head("S'entraîner","?","Flashcards","Lis la question, réponds dans ta tête, puis retourne la carte. « Je savais » la range ; « À revoir » la remet un peu plus loin dans le paquet.",null)+`
+ m.innerHTML=head("S'entraîner","?","Flashcards",`${CARDS.length} cartes qui suivent le cours section par section. Lis la question, réponds dans ta tête, puis retourne la carte. « Je savais » la range ; « À revoir » la remet un peu plus loin dans le paquet.`,null)+`
  <section class="band" style="padding-top:0"><div class="fc-wrap"><div class="chips" id="chips"></div><div class="card" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="in"><div class="f"></div><div class="b"></div></div></div>
  <div class="fc-ctl"><button class="no" id="no">À revoir</button><button class="fl" id="fl">Retourner</button><button class="yes" id="yes">Je savais</button></div>
- <div class="fc-meta"><span id="fcpos"></span><span><button id="shuf">Mélanger</button> · <button id="onlyb"></button> · <button id="reset">Tout remettre à revoir</button></span></div></div></section>`;
+ <div class="fc-meta"><span id="fcpos"></span><span><button id="shuf"></button> · <button id="onlyb"></button> · <button id="reset">Tout remettre à revoir</button></span></div></div></section>`;
  const chips=$("#chips");
  const opts=[["all","Toutes"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])];
  const deck=()=>CARDS.filter(c=>(FC.ch==="all"||String(c.ch)===FC.ch)&&(!FC.only||!KNOWN.has(c.id)));
- const build=(shuffle)=>{FC.order=deck().map(c=>c.id);if(shuffle)for(let i=FC.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[FC.order[i],FC.order[j]]=[FC.order[j],FC.order[i]]}FC.i=0;show()};
+ const build=()=>{const shuffle=FC.shuf;$("#shuf").textContent=FC.shuf?"Remettre dans l'ordre du cours":"Mélanger";FC.order=deck().map(c=>c.id);if(shuffle)for(let i=FC.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[FC.order[i],FC.order[j]]=[FC.order[j],FC.order[i]]}FC.i=0;show()};
  const drawChips=()=>{chips.innerHTML=opts.map(([v,l])=>{const n=CARDS.filter(c=>v==="all"||String(c.ch)===v),k=n.filter(c=>KNOWN.has(c.id)).length;return`<button class="chip${FC.ch===v?" on":""}" data-v="${v}">${l} <span style="opacity:.7">${k}/${n.length}</span></button>`}).join("");$("#onlyb").textContent=FC.only?"Montrer toutes les cartes":"Seulement celles à revoir"};
  const card=$("#card");
  const show=()=>{drawChips();card.classList.remove("flip");const id=FC.order[FC.i],c=CARDS.find(x=>x.id===id);
   if(!c){card.querySelector(".f").innerHTML=`<small>Paquet terminé</small><div>Bravo : plus aucune carte dans ce paquet.<br><br><span style="font-size:15px;opacity:.85">Change de chapitre, ou remets les cartes à revoir.</span></div>`;card.querySelector(".b").innerHTML="";$("#fcpos").textContent="";return}
-  card.querySelector(".f").innerHTML=`<small>${c.ch?"Chapitre "+c.ch+" · "+CH[c.ch].c:"Prérequis"}</small><div>${c.q}</div><small class="hint">Touche pour retourner</small>`;
+  card.querySelector(".f").innerHTML=`<small>${c.ch?"Chapitre "+c.ch+" · "+(c.s||CH[c.ch].c):"Prérequis"}</small><div>${c.q}</div><small class="hint">Touche pour retourner</small>`;
   card.querySelector(".b").innerHTML=`<small>Réponse${KNOWN.has(c.id)?" · déjà sue":""}</small><div>${c.a}</div>`;
   mathAll(card);$("#fcpos").textContent=`Carte ${FC.i+1} sur ${FC.order.length} · ${KNOWN.size} sues au total`};
  const flip=()=>card.classList.toggle("flip");
@@ -557,12 +598,63 @@ function cards(m){
  card.addEventListener("click",flip);
  card.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
  $("#fl").addEventListener("click",flip);$("#yes").addEventListener("click",()=>next(true));$("#no").addEventListener("click",()=>next(false));
- $("#shuf").addEventListener("click",()=>build(true));
- $("#onlyb").addEventListener("click",()=>{FC.only=!FC.only;build(true)});
- $("#reset").addEventListener("click",()=>{CARDS.filter(c=>FC.ch==="all"||String(c.ch)===FC.ch).forEach(c=>KNOWN.delete(c.id));store.set("known",[...KNOWN]);build(true)});
- chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;FC.ch=b.dataset.v;store.set("fc-ch",FC.ch);build(true)});
+ $("#shuf").addEventListener("click",()=>{FC.shuf=!FC.shuf;build()});
+ $("#onlyb").addEventListener("click",()=>{FC.only=!FC.only;build()});
+ $("#reset").addEventListener("click",()=>{CARDS.filter(c=>FC.ch==="all"||String(c.ch)===FC.ch).forEach(c=>KNOWN.delete(c.id));store.set("known",[...KNOWN]);build()});
+ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;FC.ch=b.dataset.v;store.set("fc-ch",FC.ch);build()});
  document.onkeydown=e=>{if(cur()!=="flashcards"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")next(true);if(e.key==="ArrowLeft")next(false)};
- build(true);
+ build();
+}
+
+/* ---------- quiz ---------- */
+let QZ={ch:store.get("qz-ch","all"),mode:"ordre",order:[],i:0,ok:0,done:0};
+function quiz(m){
+ m.innerHTML=head("S'entraîner","✓","Quiz",`${QUIZ.length} questions sur tout le cours, du conditionnement à Black–Scholes. Choisis une réponse : la correction s'affiche aussitôt, avec l'explication.`,null)+`
+ <section class="band" style="padding-top:0"><div class="fc-wrap"><div class="chips" id="qchips"></div><div class="qmodes" id="qmodes"></div>
+ <div class="qbar"><i id="qbar"></i></div><div id="qz"></div>
+ <div class="fc-meta"><span id="qzpos"></span><span><button id="qreset">Effacer mes résultats</button></span></div></div></section>`;
+ const opts=[["all","Tout le cours"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])];
+ const pool=()=>QUIZ.filter(q=>QZ.ch==="all"||String(q.ch)===QZ.ch);
+ const MODES=[["ordre","Dans l'ordre du cours"],["hasard","Au hasard"],["nouvelles","Jamais faites"],["erreurs","Mes erreurs"]];
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const draw=()=>{
+  $("#qchips").innerHTML=opts.map(([v,l])=>{const P=QUIZ.filter(q=>v==="all"||String(q.ch)===v),ok=P.filter(q=>QRES[q.id]===1).length;return`<button class="chip${QZ.ch===v?" on":""}" data-v="${v}">${l} <span style="opacity:.7">${ok}/${P.length}</span></button>`}).join("");
+  const P=pool(),err=P.filter(q=>QRES[q.id]===0).length,neu=P.filter(q=>!(q.id in QRES)).length;
+  $("#qmodes").innerHTML=MODES.map(([v,l])=>`<button class="${QZ.mode===v?"on":""}" data-m="${v}">${l}${v==="erreurs"?" ("+err+")":v==="nouvelles"?" ("+neu+")":""}</button>`).join("");
+  $("#qzpos").textContent=QZ.order.length?`Question ${Math.min(QZ.i+1,QZ.order.length)} sur ${QZ.order.length} · série : ${QZ.ok} bonne${QZ.ok>1?"s":""} sur ${QZ.done}`:"";
+  $("#qbar").style.width=(QZ.order.length?100*QZ.done/QZ.order.length:0)+"%";
+ };
+ const build=()=>{let P=pool();if(QZ.mode==="erreurs")P=P.filter(q=>QRES[q.id]===0);if(QZ.mode==="nouvelles")P=P.filter(q=>!(q.id in QRES));QZ.order=P.map(q=>q.id);if(QZ.mode==="hasard")shuffle(QZ.order);QZ.i=0;QZ.ok=0;QZ.done=0;show()};
+ const show=()=>{
+  const box=$("#qz"),id=QZ.order[QZ.i],q=QUIZ.find(x=>x.id===id);
+  if(!q){const pc=QZ.done?Math.round(100*QZ.ok/QZ.done):0;
+   box.innerHTML=`<div class="qcard qend">${QZ.done?`<small>Série terminée</small><div class="big">${QZ.ok} / ${QZ.done}</div><p>${pc>=80?"Excellent : c'est acquis.":pc>=50?"Bien : revois les erreurs, puis refais la série.":"Relis la fiche du chapitre, puis retente les erreurs."}</p>`:`<small>Rien à faire ici</small><p>${QZ.mode==="erreurs"?"Aucune erreur enregistrée dans cette sélection : bravo.":"Aucune question dans cette sélection."}</p>`}
+   <div class="cta"><button class="btn blue" id="qagain">Recommencer</button>${QUIZ.some(x=>QRES[x.id]===0&&(QZ.ch==="all"||String(x.ch)===QZ.ch))?`<button class="btn line" id="qerr">Revoir mes erreurs</button>`:""}</div></div>`;
+   $("#qagain").onclick=()=>{if(QZ.mode==="erreurs"||QZ.mode==="nouvelles")QZ.mode="ordre";build()};
+   if($("#qerr"))$("#qerr").onclick=()=>{QZ.mode="erreurs";build()};
+   draw();return}
+  const vf=q.c.length===2&&q.c[0]==="Vrai",perm=vf?[0,1]:shuffle(q.c.map((_,i)=>i));
+  box.innerHTML=`<div class="qcard"><small>${q.ch?"Chapitre "+q.ch+" · "+(q.s||CH[q.ch].c):"Prérequis"}${q.id in QRES?(QRES[q.id]?" · déjà réussie":" · ratée la dernière fois"):""}</small>
+   <div class="qq">${q.q}</div><div class="qch${vf?" vf":""}">${perm.map((j,n)=>`<button data-j="${j}"><i>${vf?(j?"F":"V"):"ABCD"[n]}</i><span>${q.c[j]}</span></button>`).join("")}</div>
+   <div class="qexp" hidden></div><div class="qnext" hidden><button class="btn blue" id="qnx">${QZ.i+1<QZ.order.length?"Question suivante →":"Voir mon score"}</button></div></div>`;
+  mathAll(box);draw();
+  box.querySelectorAll(".qch button").forEach(b=>b.addEventListener("click",()=>answer(q,+b.dataset.j)));
+ };
+ const answer=(q,j)=>{
+  const box=$("#qz");if(box.querySelector(".qch button:disabled"))return;
+  const good=j===q.r;
+  box.querySelectorAll(".qch button").forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q.r)b.classList.add("ok");else if(k===j)b.classList.add("ko");else b.classList.add("dim")});
+  QRES[q.id]=good?1:0;store.set("quiz",QRES);QZ.done++;if(good)QZ.ok++;
+  const ex=box.querySelector(".qexp");ex.hidden=false;ex.className="qexp "+(good?"good":"bad");
+  ex.innerHTML=`<b>${good?"Bonne réponse":"Pas tout à fait"}</b>${good?"":"La bonne réponse : <strong>"+q.c[q.r]+"</strong>. "}${q.e}`;mathAll(ex);
+  box.querySelector(".qnext").hidden=false;$("#qnx").onclick=()=>{QZ.i++;show();$("#qz").scrollIntoView({block:"nearest"})};$("#qnx").focus({preventScroll:true});
+  draw();
+ };
+ $("#qchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;QZ.ch=b.dataset.v;store.set("qz-ch",QZ.ch);build()});
+ $("#qmodes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;QZ.mode=b.dataset.m;build()});
+ $("#qreset").addEventListener("click",()=>{if(!confirm("Effacer tes résultats de quiz pour cette sélection ?"))return;pool().forEach(q=>delete QRES[q.id]);store.set("quiz",QRES);build()});
+ document.onkeydown=e=>{if(!cur().startsWith("quiz")||e.target.tagName==="INPUT")return;const bs=[...document.querySelectorAll("#qz .qch button")];const n="1234".indexOf(e.key);if(n>=0&&bs[n]&&!bs[n].disabled){bs[n].click();return}if(e.key==="Enter"&&$("#qnx")&&!document.querySelector("#qz .qnext").hidden){e.preventDefault();$("#qnx").click()}};
+ build();
 }
 
 /* ---------- crédits ---------- */
@@ -579,8 +671,8 @@ async function getJSON(url,label){
  const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length}
  return JSON.parse(new TextDecoder().decode(b));
 }
-Promise.all([getJSON("contenu.json",1),getJSON("flashcards.json"),getJSON("credits.json").catch(()=>[])]).then(([p,c,cr])=>{
- PAGES=p;CARDS=c;CRED=cr;PAGES.forEach(x=>BY[x.id]=x);buildIndex();
+Promise.all([getJSON("contenu.json",1),getJSON("flashcards.json"),getJSON("credits.json").catch(()=>[]),getJSON("quiz.json").catch(()=>[])]).then(([p,c,cr,qz])=>{
+ PAGES=p;CARDS=c;CRED=cr;QUIZ=qz;PAGES.forEach(x=>BY[x.id]=x);buildIndex();
  const wait=()=>window.renderMathInElement?go():setTimeout(wait,60);wait();
 }).catch(e=>{$("#loading").textContent="Le cours n'a pas pu se charger. Recharge la page."});
 }

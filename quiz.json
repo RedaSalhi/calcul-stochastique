@@ -1,0 +1,2432 @@
+[
+{
+"id": "q0-01",
+"ch": 0,
+"s": "Prérequis",
+"q": "$X\\sim\\N(0,1)$ et $Y=X^2$. $\\Cov(X,Y)$ vaut :",
+"c": [
+"$0$",
+"$1$",
+"$2$",
+"$-1$"
+],
+"r": 0,
+"e": "$\\Cov(X,X^2)=\\E X^3-\\E X\\,\\E X^2=0$. Pourtant $X$ et $X^2$ ne sont pas indépendantes."
+},
+{
+"id": "q0-02",
+"ch": 0,
+"s": "Prérequis",
+"q": "Deux variables de covariance nulle sont toujours indépendantes.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Contre-exemple : $X$ et $X^2$ avec $X\\sim\\N(0,1)$. C'est vrai seulement pour un vecteur gaussien."
+},
+{
+"id": "q0-03",
+"ch": 0,
+"s": "Prérequis",
+"q": "Si $(X,Y)$ est un vecteur gaussien et $\\Cov(X,Y)=0$, alors $X\\indep Y$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Pour un vecteur gaussien, non-corrélation et indépendance sont équivalentes."
+},
+{
+"id": "q0-04",
+"ch": 0,
+"s": "Prérequis",
+"q": "$\\Var(3X+2)$ vaut :",
+"c": [
+"$9\\Var X$",
+"$3\\Var X$",
+"$9\\Var X+2$",
+"$3\\Var X+2$"
+],
+"r": 0,
+"e": "$\\Var(aX+b)=a^2\\Var X$."
+},
+{
+"id": "q0-05",
+"ch": 0,
+"s": "Prérequis",
+"q": "Quel théorème permet d'échanger $\\E$ et $\\int_0^t\\cdot\\,ds$ pour $\\E\\int_0^tW_s^2\\,ds$ ?",
+"c": [
+"Fubini–Tonelli",
+"Convergence dominée",
+"Jensen",
+"Le théorème d'arrêt"
+],
+"r": 0,
+"e": "L'intégrande est positive : Tonelli s'applique sans condition, et $\\E\\int_0^tW_s^2ds=\\int_0^ts\\,ds=\\frac{t^2}2$."
+},
+{
+"id": "q0-06",
+"ch": 0,
+"s": "Prérequis",
+"q": "$Y\\ge0$ et $\\E Y=0$. Alors :",
+"c": [
+"$Y=0$ p.s.",
+"$Y$ est constante non nulle",
+"On ne peut rien dire",
+"$\\Var Y=1$"
+],
+"r": 0,
+"e": "Une variable positive d'espérance nulle est nulle presque sûrement."
+},
+{
+"id": "q0-07",
+"ch": 0,
+"s": "Prérequis",
+"q": "Inégalité de Jensen conditionnelle, pour $\\varphi$ convexe :",
+"c": [
+"$\\E[\\varphi(X)\\mid\\G]\\ge\\varphi(\\E[X\\mid\\G])$",
+"$\\E[\\varphi(X)\\mid\\G]\\le\\varphi(\\E[X\\mid\\G])$",
+"$\\E[\\varphi(X)\\mid\\G]=\\varphi(\\E[X\\mid\\G])$",
+"$\\varphi(\\E X)\\ge\\E\\varphi(X)$"
+],
+"r": 0,
+"e": "Convexe : l'image de la moyenne est sous la moyenne des images."
+},
+{
+"id": "q0-08",
+"ch": 0,
+"s": "Prérequis",
+"q": "Pour passer à la limite dans $\\E[X_n]$ quand $X_n\\to X$ p.s. et $|X_n|\\le Y$ intégrable, on utilise :",
+"c": [
+"La convergence dominée",
+"Fubini",
+"La loi des grands nombres",
+"Le lemme de gel"
+],
+"r": 0,
+"e": "C'est exactement l'énoncé de la convergence dominée."
+},
+{
+"id": "q1-01",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "$\\P(A\\mid B)$ est défini par :",
+"c": [
+"$\\dfrac{\\P(A\\cap B)}{\\P(B)}$",
+"$\\dfrac{\\P(A\\cap B)}{\\P(A)}$",
+"$\\P(A)\\P(B)$",
+"$\\dfrac{\\P(A)}{\\P(B)}$"
+],
+"r": 0,
+"e": "On restreint l'univers à $B$ et on renormalise par $\\P(B)>0$."
+},
+{
+"id": "q1-02",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "2 % des emprunteurs font défaut ; le modèle en signale 90 %, et 10 % des bons payeurs. $\\P(\\text{défaut}\\mid\\text{signalé})$ vaut environ :",
+"c": [
+"$0{,}155$",
+"$0{,}9$",
+"$0{,}02$",
+"$0{,}5$"
+],
+"r": 0,
+"e": "Bayes : $\\frac{0{,}9\\times0{,}02}{0{,}9\\times0{,}02+0{,}1\\times0{,}98}=\\frac{0{,}018}{0{,}116}\\approx0{,}155$. Le faible taux de base domine."
+},
+{
+"id": "q1-03",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "$\\P(\\cdot\\mid B)$ est une probabilité sur $\\Omega$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Elle est positive, donne la masse 1 à $\\Omega$ (et à $B$), et est $\\sigma$-additive."
+},
+{
+"id": "q1-04",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "$\\E(X\\mid B)$ (sachant un <b>événement</b>) est :",
+"c": [
+"Un nombre réel",
+"Une variable aléatoire",
+"Une tribu",
+"Un événement"
+],
+"r": 0,
+"e": "$\\E(X\\mid B)=\\E[X\\ind_B]/\\P(B)$ est un nombre."
+},
+{
+"id": "q1-05",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "$\\E(X\\mid Z)$ (sachant une <b>variable</b>) est :",
+"c": [
+"Une variable aléatoire, fonction de $Z$",
+"Un nombre réel",
+"Toujours égale à $\\E X$",
+"Une fonction de $X$"
+],
+"r": 0,
+"e": "$\\E(X\\mid Z)=h(Z)$ avec $h(z)=\\E(X\\mid Z=z)$."
+},
+{
+"id": "q1-06",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "On lance un dé, $X$ le résultat, $B=\\{X\\text{ pair}\\}$. $\\E(X\\mid B)$ vaut :",
+"c": [
+"$4$",
+"$3{,}5$",
+"$3$",
+"$6$"
+],
+"r": 0,
+"e": "Moyenne de $2,4,6$ : $\\frac{2+4+6}3=4$."
+},
+{
+"id": "q1-07",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "Si $(X,Y)$ a une densité, $f_X(x\\mid Y=y)$ vaut :",
+"c": [
+"$\\dfrac{f_{X,Y}(x,y)}{f_Y(y)}$",
+"$\\dfrac{f_{X,Y}(x,y)}{f_X(x)}$",
+"$f_X(x)f_Y(y)$",
+"$\\dfrac{f_X(x)}{f_Y(y)}$"
+],
+"r": 0,
+"e": "On divise la densité jointe par la densité marginale de la variable conditionnante."
+},
+{
+"id": "q1-08",
+"ch": 1,
+"s": "1.1–1.4 Conditionnement élémentaire",
+"q": "Si $Y$ a une densité, on peut définir $\\E(X\\mid Y=y)$ par $\\E[X\\ind_{\\{Y=y\\}}]/\\P(Y=y)$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$\\P(Y=y)=0$ : on remplace les probabilités par des densités."
+},
+{
+"id": "q1-09",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Laquelle n'est <b>pas</b> un axiome de tribu ?",
+"c": [
+"$A,B\\in\\F\\Rightarrow A\\setminus B=\\varnothing$",
+"$\\Omega\\in\\F$",
+"$A\\in\\F\\Rightarrow A^c\\in\\F$",
+"Stabilité par union dénombrable"
+],
+"r": 0,
+"e": "Les trois axiomes : $\\Omega\\in\\F$, complémentaire, union dénombrable."
+},
+{
+"id": "q1-10",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Sur $\\Omega$ fini, une tribu engendrée par $k$ blocs a combien d'éléments ?",
+"c": [
+"$2^k$",
+"$k$",
+"$k^2$",
+"$k!$"
+],
+"r": 0,
+"e": "Chaque élément est une union de blocs : on choisit, pour chaque bloc, de le prendre ou non."
+},
+{
+"id": "q1-11",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Sur $\\Omega$ fini, $X$ est $\\F$-mesurable si et seulement si :",
+"c": [
+"$X$ est constante sur chaque bloc de $\\F$",
+"$X$ prend des valeurs distinctes sur chaque état",
+"$X$ est indépendante de $\\F$",
+"$X$ est positive"
+],
+"r": 0,
+"e": "L'information $\\F$ ne distingue pas les états d'un même bloc : $X$ doit y être constante."
+},
+{
+"id": "q1-12",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "$Z$ prend 3 valeurs distinctes. $\\sigma(Z)$ a :",
+"c": [
+"8 éléments",
+"3 éléments",
+"6 éléments",
+"9 éléments"
+],
+"r": 0,
+"e": "3 blocs $\\{Z=z\\}$, donc $2^3=8$ éléments."
+},
+{
+"id": "q1-13",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Les variables mesurables par rapport à $\\{\\varnothing,\\Omega\\}$ sont :",
+"c": [
+"Les constantes",
+"Toutes les variables",
+"Les indicatrices",
+"Les variables positives"
+],
+"r": 0,
+"e": "La tribu triviale n'apporte aucune information."
+},
+{
+"id": "q1-14",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Si $Z^2$ est $\\F$-mesurable, alors $Z$ est $\\F$-mesurable.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$Z^2$ ne connaît pas le signe de $Z$ : une fonction peut perdre de l'information."
+},
+{
+"id": "q1-15",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Si $\\F_1\\subset\\F_2$ et $X$ est $\\F_1$-mesurable, alors $X$ est $\\F_2$-mesurable.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "$\\{X\\in B\\}\\in\\F_1\\subset\\F_2$."
+},
+{
+"id": "q1-16",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Si $X$ est $\\F$-mesurable et $h$ continue, $h(X)$ est $\\F$-mesurable.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "$\\{h(X)\\in B\\}=\\{X\\in h^{-1}(B)\\}$ et $h^{-1}(B)$ est borélien."
+},
+{
+"id": "q1-17",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Lemme de Doob–Dynkin : $Y$ est $\\sigma(Z)$-mesurable si et seulement si :",
+"c": [
+"$Y=h(Z)$ pour une $h$ borélienne",
+"$Y$ est indépendante de $Z$",
+"$\\E[Y\\mid Z]=\\E Y$",
+"$Y$ et $Z$ ont la même loi"
+],
+"r": 0,
+"e": "Être mesurable par rapport à $Z$, c'est se calculer à partir de $Z$."
+},
+{
+"id": "q1-18",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "$\\Omega=\\{1,2,3,4\\}$, $X_1=(0,0,1,1)$, $X_2=(p,q,p,q)$ avec $p\\neq q$. $\\sigma(X_1,X_2)$ a :",
+"c": [
+"16 éléments",
+"4 éléments",
+"8 éléments",
+"2 éléments"
+],
+"r": 0,
+"e": "Les quatre couples $(X_1,X_2)$ sont distincts : 4 blocs singletons, donc $2^4=16$ parties."
+},
+{
+"id": "q1-19",
+"ch": 1,
+"s": "1.5 Tribus et mesurabilité",
+"q": "Les blocs de $\\sigma(Z_1,Z_2)$ sont :",
+"c": [
+"Les ensembles où $(Z_1,Z_2)$ est constant",
+"Les ensembles où $Z_1$ est constant",
+"Les ensembles où $Z_1+Z_2$ est constant",
+"Les singletons"
+],
+"r": 0,
+"e": "$\\{Z_1=z_1\\}\\cap\\{Z_2=z_2\\}$ : connaître les deux, c'est plus que connaître chacune."
+},
+{
+"id": "q1-20",
+"ch": 1,
+"s": "1.6 Filtrations",
+"q": "Une filtration est :",
+"c": [
+"Une suite croissante de tribus",
+"Une suite décroissante de tribus",
+"Une suite de variables indépendantes",
+"Une partition de $\\Omega$"
+],
+"r": 0,
+"e": "$\\F_0\\subseteq\\F_1\\subseteq\\cdots$ : l'information ne se perd pas."
+},
+{
+"id": "q1-21",
+"ch": 1,
+"s": "1.6 Filtrations",
+"q": "Un processus $(X_n)$ est adapté si :",
+"c": [
+"$X_n$ est $\\F_n$-mesurable pour tout $n$",
+"$X_n$ est $\\F_{n-1}$-mesurable",
+"$X_n$ est indépendant de $\\F_n$",
+"$X_n$ est constant"
+],
+"r": 0,
+"e": "$X_n$ est connu à la date $n$."
+},
+{
+"id": "q1-22",
+"ch": 1,
+"s": "1.6 Filtrations",
+"q": "Une stratégie réalisable en date $n$ peut dépendre de $Z_{n+1}$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Elle doit être $\\F_n$-mesurable : elle ne regarde pas le futur."
+},
+{
+"id": "q1-23",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "La définition générale de $Y=\\E[X\\mid\\G]$ exige :",
+"c": [
+"$Y$ $\\G$-mesurable et $\\E[X\\ind_A]=\\E[Y\\ind_A]$ pour tout $A\\in\\G$",
+"$Y$ indépendante de $\\G$",
+"$\\E Y=\\E X$ seulement",
+"$Y=X$ p.s."
+],
+"r": 0,
+"e": "Conditions (i) et (ii), unicité p.s."
+},
+{
+"id": "q1-24",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "Si $\\E X^2<\\infty$, $\\E[X\\mid\\G]$ est :",
+"c": [
+"La projection orthogonale de $X$ sur les variables $\\G$-mesurables",
+"Le maximum de $X$ sur chaque bloc",
+"La médiane conditionnelle",
+"$X$ lui-même"
+],
+"r": 0,
+"e": "Elle minimise $\\E[(X-Y)^2]$ parmi les $Y$ $\\G$-mesurables."
+},
+{
+"id": "q1-25",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$\\G$ engendrée par une partition $B_1,\\dots,B_k$. Sur $B_j$, $\\E[X\\mid\\G]$ vaut :",
+"c": [
+"$\\E[X\\ind_{B_j}]/\\P(B_j)$",
+"$\\E X$",
+"$\\E[X\\ind_{B_j}]$",
+"$\\P(B_j)$"
+],
+"r": 0,
+"e": "Une moyenne par bloc."
+},
+{
+"id": "q1-26",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$\\E\\big[\\E[X\\mid\\F_n]\\big]$ vaut :",
+"c": [
+"$\\E X$",
+"$X$",
+"$\\E[X\\mid\\F_n]$",
+"$0$"
+],
+"r": 0,
+"e": "Espérance totale."
+},
+{
+"id": "q1-27",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$Y$ est $\\F_n$-mesurable. $\\E[YX\\mid\\F_n]$ vaut :",
+"c": [
+"$Y\\,\\E[X\\mid\\F_n]$",
+"$\\E Y\\,\\E X$",
+"$\\E[Y]\\,\\E[X\\mid\\F_n]$",
+"$YX$"
+],
+"r": 0,
+"e": "On sort ce qui est connu."
+},
+{
+"id": "q1-28",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$X$ indépendante de $\\F_n$. $\\E[X\\mid\\F_n]$ vaut :",
+"c": [
+"$\\E X$",
+"$X$",
+"$0$",
+"On ne peut pas savoir"
+],
+"r": 0,
+"e": "L'information ne sert à rien pour prévoir $X$."
+},
+{
+"id": "q1-29",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "Tour : pour $p\\ge0$, $\\E\\big[\\E[X\\mid\\F_{n+p}]\\mid\\F_n\\big]$ vaut :",
+"c": [
+"$\\E[X\\mid\\F_n]$",
+"$\\E[X\\mid\\F_{n+p}]$",
+"$X$",
+"$\\E X$"
+],
+"r": 0,
+"e": "La plus petite tribu gagne."
+},
+{
+"id": "q1-30",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$\\E\\big[\\E[X\\mid\\F_n]\\mid\\F_{n+p}\\big]=\\E[X\\mid\\F_{n+p}]$ en général.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$\\E[X\\mid\\F_n]$ est $\\F_n\\subset\\F_{n+p}$-mesurable, donc ce terme vaut $\\E[X\\mid\\F_n]$."
+},
+{
+"id": "q1-31",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$X\\indep Y$, $\\E[XY+Y^2\\mid Y]$ vaut :",
+"c": [
+"$Y\\,\\E X+Y^2$",
+"$\\E X\\,\\E Y+\\E Y^2$",
+"$XY+Y^2$",
+"$Y^2$"
+],
+"r": 0,
+"e": "Sortir $Y$ et $Y^2$ (connus) ; $\\E[X\\mid Y]=\\E X$ par indépendance."
+},
+{
+"id": "q1-32",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "Lemme de gel : $Y$ $\\G$-mesurable, $X\\indep\\G$. $\\E[\\varphi(X,Y)\\mid\\G]$ vaut :",
+"c": [
+"$\\Phi(Y)$ avec $\\Phi(y)=\\E[\\varphi(X,y)]$",
+"$\\E[\\varphi(X,Y)]$",
+"$\\varphi(\\E X,\\E Y)$",
+"$\\varphi(X,Y)$"
+],
+"r": 0,
+"e": "On gèle la variable connue, on intègre en la nouvelle."
+},
+{
+"id": "q1-33",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "$B$ brownien, $t<s$. $\\E[B_t\\mid B_s]$ vaut :",
+"c": [
+"$\\frac tsB_s$",
+"$B_s$",
+"$0$",
+"$B_t$"
+],
+"r": 0,
+"e": "$B_t-\\frac tsB_s$ est indépendant de $B_s$ (vecteur gaussien, covariance nulle), centré."
+},
+{
+"id": "q1-34",
+"ch": 1,
+"s": "1.7–1.8 Espérance conditionnelle",
+"q": "Première étape de la recette de calcul d'une espérance conditionnelle :",
+"c": [
+"Découper en un morceau connu et un morceau indépendant du passé",
+"Calculer la densité jointe",
+"Appliquer Itô",
+"Appliquer le théorème d'arrêt"
+],
+"r": 0,
+"e": "Puis sortir le connu, et remplacer le nouveau par son espérance."
+},
+{
+"id": "q2-01",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "Laquelle n'est <b>pas</b> une condition de la définition d'une martingale ?",
+"c": [
+"$M_n\\ge0$",
+"$M_n$ $\\F_n$-mesurable",
+"$\\E|M_n|<\\infty$",
+"$\\E[M_{n+1}\\mid\\F_n]=M_n$"
+],
+"r": 0,
+"e": "Une martingale peut être négative."
+},
+{
+"id": "q2-02",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "La fortune d'un joueur au casino (jeu défavorable) est :",
+"c": [
+"Une surmartingale",
+"Une sous-martingale",
+"Une martingale",
+"Un temps d'arrêt"
+],
+"r": 0,
+"e": "$\\E[M_{n+1}\\mid\\F_n]\\le M_n$ : défavorable."
+},
+{
+"id": "q2-03",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$M$ martingale. $\\E[M_{10}\\mid\\F_3]$ vaut :",
+"c": [
+"$M_3$",
+"$M_{10}$",
+"$\\E M_0$",
+"$M_9$"
+],
+"r": 0,
+"e": "Par récurrence et la tour, $\\E[M_n\\mid\\F_m]=M_m$."
+},
+{
+"id": "q2-04",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$M$ martingale, $M_0=5$. $\\E M_{100}$ vaut :",
+"c": [
+"$5$",
+"$0$",
+"$500$",
+"On ne peut pas savoir"
+],
+"r": 0,
+"e": "Une martingale a une espérance constante."
+},
+{
+"id": "q2-05",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "Un processus d'espérance constante est forcément une martingale.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Ex. : $M_n=nY$ avec $Y=\\pm1$ symétrique, $\\E M_n=0$, mais $\\E[M_{n+1}\\mid\\F_n]=\\frac{n+1}nM_n$."
+},
+{
+"id": "q2-06",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$X$ intégrable, $X_n=\\E[X\\mid\\F_n]$. Le processus $(X_n)$ est :",
+"c": [
+"Une martingale",
+"Une surmartingale stricte",
+"Prévisible",
+"Constant"
+],
+"r": 0,
+"e": "Martingale de prévisions, par la tour."
+},
+{
+"id": "q2-07",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$Y_i$ i.i.d. d'espérance $r$, $S_n=Y_1+\\dots+Y_n-nr$. $(S_n)$ est :",
+"c": [
+"Une martingale",
+"Une sous-martingale stricte",
+"Une surmartingale stricte",
+"Pas adapté"
+],
+"r": 0,
+"e": "$\\E[S_{n+1}-S_n\\mid\\F_n]=\\E Y_{n+1}-r=0$."
+},
+{
+"id": "q2-08",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$M$ martingale de carré intégrable. $M^2$ est :",
+"c": [
+"Une sous-martingale",
+"Une martingale",
+"Une surmartingale",
+"Prévisible"
+],
+"r": 0,
+"e": "$\\E[M_t^2\\mid\\F_s]=M_s^2+\\E[(M_t-M_s)^2\\mid\\F_s]\\ge M_s^2$."
+},
+{
+"id": "q2-09",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "Marche symétrique $\\pm1$, $X_n=\\sum_{i\\le n}Y_i$. Quelle est une martingale ?",
+"c": [
+"$X_n^2-n$",
+"$X_n^2$",
+"$X_n^2+n$",
+"$X_n-n$"
+],
+"r": 0,
+"e": "$\\E[X_{n+1}^2\\mid\\F_n]=X_n^2+1$ : on retire le compensateur $n$."
+},
+{
+"id": "q2-10",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "Pour la martingale exponentielle discrète $e^{\\theta S_n}/\\varphi(\\theta)^n$, $\\varphi(\\theta)$ est :",
+"c": [
+"$\\E[e^{\\theta Y_1}]$",
+"$e^{\\theta}$",
+"$\\E Y_1$",
+"$\\theta^2/2$"
+],
+"r": 0,
+"e": "On divise par la FGM d'un pas pour compenser la croissance moyenne."
+},
+{
+"id": "q2-11",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$M$ est une martingale si et seulement si $\\E[M_{n+1}-M_n\\mid\\F_n]=0$ (adaptée, intégrable).",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "$\\E[M_{n+1}\\mid\\F_n]=M_n+\\E[\\Delta_{n+1}\\mid\\F_n]$."
+},
+{
+"id": "q2-12",
+"ch": 2,
+"s": "2.1–2.3 Martingales",
+"q": "$M$ martingale $L^2$, $s\\le t$. $\\E[(M_t-M_s)^2\\mid\\F_s]$ vaut :",
+"c": [
+"$\\E[M_t^2-M_s^2\\mid\\F_s]$",
+"$\\E[M_t^2\\mid\\F_s]+M_s^2$",
+"$0$",
+"$M_t^2-M_s^2$"
+],
+"r": 0,
+"e": "Orthogonalité des accroissements : le terme croisé donne $-2M_s^2$."
+},
+{
+"id": "q2-13",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "$T$ est un temps d'arrêt si :",
+"c": [
+"$\\{T=n\\}\\in\\F_n$ pour tout $n$",
+"$\\{T=n\\}\\in\\F_{n+1}$",
+"$T$ est borné",
+"$T$ est indépendant de $\\F$"
+],
+"r": 0,
+"e": "À la date $n$, on sait décider si l'on s'arrête."
+},
+{
+"id": "q2-14",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Lequel n'est <b>pas</b> un temps d'arrêt ?",
+"c": [
+"L'instant du maximum annuel d'un cours",
+"Le premier passage au-dessus de 100",
+"Une date fixe $n_0$",
+"Le premier instant où le cours double"
+],
+"r": 0,
+"e": "Pour savoir que le maximum est atteint, il faut connaître la suite."
+},
+{
+"id": "q2-15",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Le <b>dernier</b> passage en $a$ avant la date $N$ est un temps d'arrêt.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Il faut connaître l'avenir pour savoir qu'on ne repassera plus par $a$."
+},
+{
+"id": "q2-16",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Si $T$ est un temps d'arrêt, $\\{T>n\\}\\in\\F_n$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "$\\{T>n\\}=\\{T\\le n\\}^c$ et $\\{T\\le n\\}=\\bigcup_{i\\le n}\\{T=i\\}\\in\\F_n$."
+},
+{
+"id": "q2-17",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Le processus arrêté $X_{n\\wedge T}$ vaut, si $T(\\omega)\\le n$ :",
+"c": [
+"$X_{T(\\omega)}(\\omega)$",
+"$X_n(\\omega)$",
+"$0$",
+"$X_0(\\omega)$"
+],
+"r": 0,
+"e": "Il suit $X$ jusqu'à $T$, puis reste figé."
+},
+{
+"id": "q2-18",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "$X$ martingale et $T$ temps d'arrêt. $(X_{n\\wedge T})$ est :",
+"c": [
+"Toujours une martingale",
+"Une martingale seulement si $T$ est borné",
+"Une sous-martingale",
+"Jamais une martingale"
+],
+"r": 0,
+"e": "Point 1 du théorème d'arrêt, sans hypothèse sur $T$."
+},
+{
+"id": "q2-19",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "$T\\le N$ temps d'arrêt, $X$ martingale. Alors :",
+"c": [
+"$\\E X_T=\\E X_0$",
+"$\\E X_T=\\E X_N$ seulement si $T=N$",
+"$\\E X_T\\ge\\E X_0$",
+"$X_T=X_0$"
+],
+"r": 0,
+"e": "Point 2 : $T$ borné."
+},
+{
+"id": "q2-20",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Doubler sa mise jusqu'au premier gain : $\\E X_T\\neq\\E X_0$. Quelle hypothèse manque ?",
+"c": [
+"La domination de $X_{n\\wedge T}$ par une variable intégrable",
+"$T<\\infty$ p.s.",
+"$X$ martingale",
+"$T$ temps d'arrêt"
+],
+"r": 0,
+"e": "$T<\\infty$ p.s. et $X$ est une martingale, mais rien d'intégrable ne domine $X_{n\\wedge T}$."
+},
+{
+"id": "q2-21",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Marche symétrique partant de 0, sortie de $]-a,b[$. $\\P(\\text{toucher }b\\text{ d'abord})$ vaut :",
+"c": [
+"$\\dfrac a{a+b}$",
+"$\\dfrac b{a+b}$",
+"$\\dfrac12$",
+"$\\dfrac{ab}{a+b}$"
+],
+"r": 0,
+"e": "Arrêt sur $S_n$ : $b\\,p-a(1-p)=0$, donc $p=\\frac a{a+b}$."
+},
+{
+"id": "q2-22",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Même marche, même sortie. $\\E T$ vaut :",
+"c": [
+"$ab$",
+"$a+b$",
+"$(a+b)^2$",
+"$\\infty$"
+],
+"r": 0,
+"e": "Arrêt sur $S_n^2-n$ : $\\E T=\\E S_T^2=b^2\\frac a{a+b}+a^2\\frac b{a+b}=ab$."
+},
+{
+"id": "q2-23",
+"ch": 2,
+"s": "2.4–2.6 Temps d'arrêt et théorème d'arrêt",
+"q": "Pour appliquer l'arrêt à un $T$ non borné, la bonne méthode est :",
+"c": [
+"Arrêter à $n\\wedge T$, puis faire $n\\to\\infty$ en justifiant",
+"Écrire directement $\\E X_T=\\E X_0$",
+"Supposer $T$ borné",
+"Utiliser Itô"
+],
+"r": 0,
+"e": "$n\\wedge T$ est borné ; le passage à la limite demande convergence dominée ou monotone."
+},
+{
+"id": "q2-24",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "$(A_n)$ est prévisible si :",
+"c": [
+"$A_n$ est $\\F_{n-1}$-mesurable",
+"$A_n$ est $\\F_n$-mesurable",
+"$A_n$ est déterministe",
+"$A_n$ est croissant"
+],
+"r": 0,
+"e": "Sa valeur est connue dès la veille."
+},
+{
+"id": "q2-25",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "Décomposition de Doob d'une sous-martingale : $X=M+A$ avec :",
+"c": [
+"$M$ martingale, $A$ prévisible croissant nul en 0",
+"$M$ prévisible, $A$ martingale",
+"$M$ et $A$ martingales",
+"$A$ décroissant"
+],
+"r": 0,
+"e": "Bruit imprévisible + tendance prévisible croissante."
+},
+{
+"id": "q2-26",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "Dans la décomposition de Doob, $A_{n}-A_{n-1}$ vaut :",
+"c": [
+"$\\E[X_n\\mid\\F_{n-1}]-X_{n-1}$",
+"$X_n-X_{n-1}$",
+"$X_n-\\E[X_n\\mid\\F_{n-1}]$",
+"$\\E X_n-\\E X_{n-1}$"
+],
+"r": 0,
+"e": "L'accroissement prévu, positif pour une sous-martingale."
+},
+{
+"id": "q2-27",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "La décomposition de Doob est unique.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Parmi les décompositions avec $A$ prévisible nul en 0."
+},
+{
+"id": "q2-28",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "Pour une martingale $L^2$, $M^2-[M]$ est une martingale, avec $[M]_n=$ :",
+"c": [
+"$\\sum_{k\\le n}(M_k-M_{k-1})^2$",
+"$\\sum_{k\\le n}(M_k^2-M_{k-1}^2)$",
+"$M_n^2$",
+"$n$"
+],
+"r": 0,
+"e": "Variation quadratique discrète."
+},
+{
+"id": "q2-29",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "Entre $[M]$ et $\\langle M\\rangle$, lequel est prévisible ?",
+"c": [
+"$\\langle M\\rangle$",
+"$[M]$",
+"Les deux",
+"Aucun"
+],
+"r": 0,
+"e": "$\\langle M\\rangle_n=\\sum_k\\E[(\\Delta M_k)^2\\mid\\F_{k-1}]$."
+},
+{
+"id": "q2-30",
+"ch": 2,
+"s": "2.7–2.8 Doob et variation quadratique",
+"q": "Pour le brownien, $[W]_t$ vaut :",
+"c": [
+"$t$",
+"$W_t^2$",
+"$0$",
+"$t^2$"
+],
+"r": 0,
+"e": "$W_t^2-t$ est une martingale, et $[W]_t=t$."
+},
+{
+"id": "q3-01",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$X\\sim\\N(m,t)$. $\\E[e^{zX}]$ vaut :",
+"c": [
+"$e^{mz+tz^2/2}$",
+"$e^{mz+tz^2}$",
+"$e^{mz}$",
+"$e^{tz^2/2}$"
+],
+"r": 0,
+"e": "FGM de la loi normale."
+},
+{
+"id": "q3-02",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$X\\sim\\N(0,1)$. $\\E X^4$ vaut :",
+"c": [
+"$3$",
+"$1$",
+"$4$",
+"$0$"
+],
+"r": 0,
+"e": "Dérivée quatrième de $e^{z^2/2}$ en 0."
+},
+{
+"id": "q3-03",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$W_t\\sim\\N(0,t)$. $\\E W_t^4$ vaut :",
+"c": [
+"$3t^2$",
+"$t^2$",
+"$3t$",
+"$t^4$"
+],
+"r": 0,
+"e": "$W_t=\\sqrt t\\,Z$ : $\\E W_t^4=t^2\\E Z^4=3t^2$."
+},
+{
+"id": "q3-04",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$Y\\sim\\N(0,s)$. $\\Var(Y^2)$ vaut :",
+"c": [
+"$2s^2$",
+"$s^2$",
+"$3s^2$",
+"$2s$"
+],
+"r": 0,
+"e": "$3s^2-s^2$."
+},
+{
+"id": "q3-05",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$X\\sim\\N(1,4)$. La loi de $3-2X$ est :",
+"c": [
+"$\\N(1,16)$",
+"$\\N(1,8)$",
+"$\\N(-1,16)$",
+"$\\N(3,4)$"
+],
+"r": 0,
+"e": "Moyenne $3-2\\times1=1$, variance $(-2)^2\\times4=16$."
+},
+{
+"id": "q3-06",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "La somme de deux gaussiennes est toujours gaussienne.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$Y=\\varepsilon X$ : $X+Y=(1+\\varepsilon)X$ vaut 0 avec probabilité $\\frac12$. Il faut l'indépendance (ou un vecteur gaussien)."
+},
+{
+"id": "q3-07",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "$X\\sim\\N(a,t)$, $Y\\sim\\N(b,s)$ indépendantes. $X+Y\\sim$ :",
+"c": [
+"$\\N(a+b,t+s)$",
+"$\\N(a+b,\\sqrt{t+s})$",
+"$\\N(a+b,ts)$",
+"$\\N(ab,t+s)$"
+],
+"r": 0,
+"e": "Produit des FGM."
+},
+{
+"id": "q3-08",
+"ch": 3,
+"s": "3.1 Loi normale et FGM",
+"q": "Comment calcule-t-on $\\E X^n$ avec la FGM ?",
+"c": [
+"$\\varphi_X^{(n)}(0)$",
+"$\\varphi_X(n)$",
+"$\\varphi_X(0)^n$",
+"$\\ln\\varphi_X(n)$"
+],
+"r": 0,
+"e": "Dérivée $n$-ième en 0."
+},
+{
+"id": "q3-09",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "Lequel ne fait <b>pas</b> partie de la définition du brownien ?",
+"c": [
+"Trajectoires dérivables",
+"$W_0=0$",
+"Trajectoires continues",
+"$W_{t+s}-W_t\\sim\\N(0,s)$ indépendant de $\\F_t$"
+],
+"r": 0,
+"e": "Les trajectoires ne sont dérivables nulle part."
+},
+{
+"id": "q3-10",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$\\Cov(W_2,W_5)$ vaut :",
+"c": [
+"$2$",
+"$5$",
+"$10$",
+"$3$"
+],
+"r": 0,
+"e": "$\\Cov(W_s,W_t)=s\\wedge t$."
+},
+{
+"id": "q3-11",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$\\Var(W_5-W_2)$ vaut :",
+"c": [
+"$3$",
+"$7$",
+"$5$",
+"$\\sqrt3$"
+],
+"r": 0,
+"e": "$W_5-W_2\\sim\\N(0,3)$."
+},
+{
+"id": "q3-12",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$\\Var(W_1+W_2)$ vaut :",
+"c": [
+"$5$",
+"$3$",
+"$4$",
+"$2$"
+],
+"r": 0,
+"e": "$1+2+2\\Cov(W_1,W_2)=3+2=5$. Ou $2W_1+(W_2-W_1)$ : $4+1$."
+},
+{
+"id": "q3-13",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$X_t=\\sqrt t\\,N$, $N\\sim\\N(0,1)$, est un mouvement brownien.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Bonnes marginales, mais accroissements non indépendants."
+},
+{
+"id": "q3-14",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$2W_t$ est un mouvement brownien.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$\\Var(2W_1)=4\\neq1$."
+},
+{
+"id": "q3-15",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$-W_t$ est un mouvement brownien.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Symétrie : $\\alpha W$ est un brownien pour $\\alpha=\\pm1$."
+},
+{
+"id": "q3-16",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$\\big(W_{ct}/\\sqrt c\\big)_t$ pour $c>0$ est :",
+"c": [
+"Un brownien",
+"Un brownien de variance $c$",
+"Pas un brownien",
+"Un brownien seulement si $c=1$"
+],
+"r": 0,
+"e": "Changement d'échelle : $\\Var(W_{ct}/\\sqrt c)=t$."
+},
+{
+"id": "q3-17",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "$W_t^2-t$ est un mouvement brownien.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "C'est une martingale, mais $W_t^2-t\\ge-t$ n'est pas gaussienne."
+},
+{
+"id": "q3-18",
+"ch": 3,
+"s": "3.2 Définition et calculs",
+"q": "Pourquoi le brownien n'est-il pas dérivable ?",
+"c": [
+"Il bouge d'environ $\\sqrt h$ en un temps $h$",
+"Il saute",
+"Il est borné",
+"Il est à variation finie"
+],
+"r": 0,
+"e": "$\\frac{\\sqrt h}h=\\frac1{\\sqrt h}\\to\\infty$."
+},
+{
+"id": "q3-19",
+"ch": 3,
+"s": "3.3 Donsker et propriétés",
+"q": "Dans Donsker, on normalise $S_{\\lfloor nt\\rfloor}$ par :",
+"c": [
+"$\\sqrt n$",
+"$n$",
+"$n^2$",
+"$\\ln n$"
+],
+"r": 0,
+"e": "Pour garder une variance égale à $t$."
+},
+{
+"id": "q3-20",
+"ch": 3,
+"s": "3.3 Donsker et propriétés",
+"q": "En normalisant par $n$ au lieu de $\\sqrt n$, on obtiendrait :",
+"c": [
+"$0$ (loi des grands nombres)",
+"Un brownien",
+"$+\\infty$",
+"Une loi de Poisson"
+],
+"r": 0,
+"e": "$S_n/n\\to0$ pour des pas centrés."
+},
+{
+"id": "q3-21",
+"ch": 3,
+"s": "3.3 Donsker et propriétés",
+"q": "Pour tout $u>0$, $(W_{u+t}-W_u)_t$ est un brownien indépendant de $\\F_u$.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Propriété de Markov : le brownien repart à neuf."
+},
+{
+"id": "q3-22",
+"ch": 3,
+"s": "3.3 Donsker et propriétés",
+"q": "Sur $[0,\\epsilon)$, $W$ s'annule p.s. :",
+"c": [
+"Une infinité de fois",
+"Une seule fois",
+"Jamais après 0",
+"Un nombre fini de fois"
+],
+"r": 0,
+"e": "Propriété de visites du brownien."
+},
+{
+"id": "q3-23",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "Laquelle n'est <b>pas</b> une martingale ?",
+"c": [
+"$W_t^2$",
+"$W_t$",
+"$W_t^2-t$",
+"$e^{\\sigma W_t-\\sigma^2t/2}$"
+],
+"r": 0,
+"e": "$W_t^2$ est une sous-martingale : $\\E W_t^2=t$ croît."
+},
+{
+"id": "q3-24",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "Pour quel $c$ le processus $e^{2W_t-ct}$ est-il une martingale ?",
+"c": [
+"$c=2$",
+"$c=4$",
+"$c=1$",
+"$c=0$"
+],
+"r": 0,
+"e": "$\\sigma=2$, $\\frac{\\sigma^2}2=2$."
+},
+{
+"id": "q3-25",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "$s<t$. $\\E[W_t^2\\mid\\F_s]$ vaut :",
+"c": [
+"$W_s^2+t-s$",
+"$W_s^2$",
+"$t$",
+"$W_s^2+t$"
+],
+"r": 0,
+"e": "$W_t=W_s+D$ : $W_s^2+2W_s\\E D+\\E D^2$."
+},
+{
+"id": "q3-26",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "$s<t$. $\\E[W_t^3\\mid\\F_s]$ vaut :",
+"c": [
+"$W_s^3+3(t-s)W_s$",
+"$W_s^3$",
+"$W_s^3+3(t-s)$",
+"$0$"
+],
+"r": 0,
+"e": "$(W_s+D)^3$ : $\\E D=\\E D^3=0$, $\\E D^2=t-s$."
+},
+{
+"id": "q3-27",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "$\\E[e^{\\sigma W_t}]$ vaut :",
+"c": [
+"$e^{\\sigma^2t/2}$",
+"$1$",
+"$e^{\\sigma t}$",
+"$e^{\\sigma^2t}$"
+],
+"r": 0,
+"e": "FGM de $\\N(0,t)$ en $\\sigma$."
+},
+{
+"id": "q3-28",
+"ch": 3,
+"s": "3.4 Martingales browniennes",
+"q": "La martingale exponentielle servira de :",
+"c": [
+"Densité de Girsanov",
+"Temps d'arrêt",
+"Variation quadratique",
+"Prix d'un call"
+],
+"r": 0,
+"e": "$L_t=e^{\\lambda B_t-\\lambda^2t/2}$."
+},
+{
+"id": "q4-01",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "En temps discret, le gain d'une stratégie est :",
+"c": [
+"$\\sum_jH_j(S_j-S_{j-1})$, $H_j$ prévisible",
+"$\\sum_jH_jS_j$",
+"$\\sum_jS_j(H_j-H_{j-1})$",
+"$H_nS_n$"
+],
+"r": 0,
+"e": "Position $H_j$ entre $j-1$ et $j$, choisie en $j-1$."
+},
+{
+"id": "q4-02",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "Si $S$ est une martingale et $H$ prévisible borné, le gain $G$ est une martingale.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "On ne bat pas un jeu équitable."
+},
+{
+"id": "q4-03",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "La variation totale du brownien sur $[0,t]$ est p.s. :",
+"c": [
+"$+\\infty$",
+"$t$",
+"$0$",
+"$\\sqrt t$"
+],
+"r": 0,
+"e": "D'où l'échec de Stieltjes."
+},
+{
+"id": "q4-04",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "La variation quadratique du brownien sur $[0,t]$ vaut :",
+"c": [
+"$t$",
+"$0$",
+"$+\\infty$",
+"$t^2$"
+],
+"r": 0,
+"e": "$\\sum(\\Delta W)^2\\to t$ dans $L^2$."
+},
+{
+"id": "q4-05",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "La variation quadratique d'une fonction $C^1$ vaut :",
+"c": [
+"$0$",
+"Sa variation totale",
+"$+\\infty$",
+"La longueur de l'intervalle"
+],
+"r": 0,
+"e": "Termes d'ordre $(\\Delta x)^2$."
+},
+{
+"id": "q4-06",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "$Q_n=\\sum_k(\\Delta W_k)^2$. $\\Var Q_n$ vaut :",
+"c": [
+"$2\\sum_k(t_k-t_{k-1})^2$",
+"$\\sum_k(t_k-t_{k-1})$",
+"$t^2$",
+"$0$"
+],
+"r": 0,
+"e": "$\\Var(\\Delta_k^2)=2(\\Delta t_k)^2$, puis indépendance."
+},
+{
+"id": "q4-07",
+"ch": 4,
+"s": "4.1–4.3 Motivation et variation",
+"q": "La variation quadratique est définie comme un sup sur les subdivisions.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "C'est une limite quand le pas tend vers 0 ; la variation totale, elle, est un sup."
+},
+{
+"id": "q4-08",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Dans un processus élémentaire, $\\xi_i$ doit être :",
+"c": [
+"$\\F_{t_{i-1}}$-mesurable et bornée",
+"$\\F_{t_i}$-mesurable",
+"Indépendante de tout",
+"Déterministe"
+],
+"r": 0,
+"e": "Position choisie avant le mouvement du prix."
+},
+{
+"id": "q4-09",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "La classe $\\Hc$ est formée des $H$ :",
+"c": [
+"Adaptés avec $\\E\\int_0^TH_s^2\\,ds<\\infty$",
+"Déterministes et bornés",
+"Continus",
+"Prévisibles et positifs"
+],
+"r": 0,
+"e": "C'est la condition à citer."
+},
+{
+"id": "q4-10",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Pour $H\\in\\Hc$, $\\E\\big[\\int_0^tH\\,dW\\big]$ vaut :",
+"c": [
+"$0$",
+"$\\int_0^t\\E H_s\\,ds$",
+"$\\E\\int_0^tH_s^2ds$",
+"$H_tW_t$"
+],
+"r": 0,
+"e": "C'est une martingale nulle en 0."
+},
+{
+"id": "q4-11",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Isométrie d'Itô : $\\E\\big[(\\int_0^tH\\,dW)^2\\big]$ vaut :",
+"c": [
+"$\\E\\int_0^tH_s^2\\,ds$",
+"$\\big(\\E\\int_0^tH_s\\,ds\\big)^2$",
+"$\\int_0^t(\\E H_s)^2ds$",
+"$t\\,\\E H_t^2$"
+],
+"r": 0,
+"e": "L'espérance du carré est l'espérance de l'intégrale du carré."
+},
+{
+"id": "q4-12",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "$\\Var\\big(\\int_0^1s\\,dW_s\\big)$ vaut :",
+"c": [
+"$\\frac13$",
+"$\\frac12$",
+"$1$",
+"$\\frac14$"
+],
+"r": 0,
+"e": "$\\int_0^1s^2ds=\\frac13$."
+},
+{
+"id": "q4-13",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Loi de $\\int_0^te^{s}\\,dW_s$ :",
+"c": [
+"$\\N\\big(0,\\frac{e^{2t}-1}2\\big)$",
+"$\\N(0,e^{t}-1)$",
+"$\\N(0,t)$",
+"Pas gaussienne"
+],
+"r": 0,
+"e": "Intégrande déterministe : gaussienne centrée, variance $\\int_0^te^{2s}ds$."
+},
+{
+"id": "q4-14",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "$\\E\\big[(\\int_0^tW_s\\,dW_s)^2\\big]$ vaut :",
+"c": [
+"$\\frac{t^2}2$",
+"$t^2$",
+"$\\frac t2$",
+"$\\frac{t^3}3$"
+],
+"r": 0,
+"e": "Isométrie : $\\int_0^t\\E W_s^2ds=\\int_0^ts\\,ds$."
+},
+{
+"id": "q4-15",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "$\\int_0^TB_t\\,dB_t$ vaut :",
+"c": [
+"$\\frac12B_T^2-\\frac12T$",
+"$\\frac12B_T^2$",
+"$\\frac12B_T^2+\\frac12T$",
+"$B_T^2-T$"
+],
+"r": 0,
+"e": "Le $-\\frac T2$ est la signature de la variation quadratique."
+},
+{
+"id": "q4-16",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Avec les points <b>droits</b>, $\\sum B_{t_j}(B_{t_j}-B_{t_{j-1}})$ tend vers :",
+"c": [
+"$\\frac12B_T^2+\\frac12T$",
+"$\\frac12B_T^2-\\frac12T$",
+"$\\frac12B_T^2$",
+"$0$"
+],
+"r": 0,
+"e": "Le point d'évaluation compte, contrairement à Stieltjes."
+},
+{
+"id": "q4-17",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Pour $H$ adapté avec seulement $\\int_0^TH^2ds<\\infty$ p.s., $\\int H\\,dW$ est toujours une vraie martingale.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "En général seulement une martingale locale ; la condition $\\E\\int H^2<\\infty$ garantit la martingale."
+},
+{
+"id": "q4-18",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "$\\Cov\\big(\\int_0^tH\\,dW,\\int_0^tK\\,dW\\big)$ pour $H,K\\in\\Hc$ vaut :",
+"c": [
+"$\\E\\int_0^tH_sK_s\\,ds$",
+"$0$",
+"$\\E\\int H\\,ds\\cdot\\E\\int K\\,ds$",
+"$t$"
+],
+"r": 0,
+"e": "Polarisation de l'isométrie."
+},
+{
+"id": "q4-19",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "Un initié qui choisit $\\xi_i=\\operatorname{signe}(\\Delta_i)$ a un gain de martingale.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Il gagne $\\sum|\\Delta_i|$, d'espérance $>0$."
+},
+{
+"id": "q4-20",
+"ch": 4,
+"s": "4.4–4.5 Intégrale d'Itô",
+"q": "$\\int_0^t1\\,dW_s$ vaut :",
+"c": [
+"$W_t$",
+"$t$",
+"$0$",
+"$tW_t$"
+],
+"r": 0,
+"e": "Processus élémentaire constant égal à 1."
+},
+{
+"id": "q5-01",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "Formule d'Itô : $df(B_t)$ vaut :",
+"c": [
+"$f'(B_t)\\,dB_t+\\frac12f''(B_t)\\,dt$",
+"$f'(B_t)\\,dB_t$",
+"$f'(B_t)\\,dB_t+f''(B_t)\\,dt$",
+"$f'(B_t)\\,dt+\\frac12f''(B_t)\\,dB_t$"
+],
+"r": 0,
+"e": "Taylor à l'ordre 2 et $(dB)^2=dt$."
+},
+{
+"id": "q5-02",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "$d(B_t^3)$ vaut :",
+"c": [
+"$3B_t^2\\,dB_t+3B_t\\,dt$",
+"$3B_t^2\\,dB_t$",
+"$3B_t^2\\,dB_t+6B_t\\,dt$",
+"$3B_t^2\\,dt$"
+],
+"r": 0,
+"e": "$f'=3x^2$, $\\frac12f''=3x$."
+},
+{
+"id": "q5-03",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "$d(e^{B_t})$ vaut :",
+"c": [
+"$e^{B_t}dB_t+\\frac12e^{B_t}dt$",
+"$e^{B_t}dB_t$",
+"$e^{B_t}dt$",
+"$e^{B_t}dB_t-\\frac12e^{B_t}dt$"
+],
+"r": 0,
+"e": "$f'=f''=e^x$."
+},
+{
+"id": "q5-04",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "$\\int_0^tB_s^2\\,dB_s$ vaut :",
+"c": [
+"$\\frac{B_t^3}3-\\int_0^tB_s\\,ds$",
+"$\\frac{B_t^3}3$",
+"$\\frac{B_t^3}3+\\int_0^tB_s\\,ds$",
+"$B_t^3-3t$"
+],
+"r": 0,
+"e": "Itô sur $x^3/3$."
+},
+{
+"id": "q5-05",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "Pour calculer $\\int_0^tg(B_s)\\,dB_s$, on applique Itô à :",
+"c": [
+"Une primitive de $g$",
+"$g$",
+"$g'$",
+"$g^2$"
+],
+"r": 0,
+"e": "Le terme en $dB$ de $G(B_t)$ est alors $g(B_t)\\,dB_t$."
+},
+{
+"id": "q5-06",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "Itô à deux variables : le terme en $dt$ de $dg(t,B_t)$ est :",
+"c": [
+"$\\partial_tg+\\frac12\\partial_{xx}g$",
+"$\\partial_tg$",
+"$\\partial_tg+\\partial_{xx}g$",
+"$\\frac12\\partial_{xx}g$"
+],
+"r": 0,
+"e": "Plus $\\partial_xg\\,dB_t$."
+},
+{
+"id": "q5-07",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "$\\int_0^ts\\,dB_s$ vaut :",
+"c": [
+"$tB_t-\\int_0^tB_s\\,ds$",
+"$tB_t$",
+"$\\frac{t^2}2$",
+"$\\int_0^tB_s\\,ds-tB_t$"
+],
+"r": 0,
+"e": "Itô avec $g(t,x)=tx$ ; $\\partial_{xx}g=0$, pas de correction."
+},
+{
+"id": "q5-08",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "$d(tB_t^2)$ vaut :",
+"c": [
+"$(B_t^2+t)\\,dt+2tB_t\\,dB_t$",
+"$B_t^2\\,dt+2tB_t\\,dB_t$",
+"$2tB_t\\,dB_t$",
+"$(B_t^2+2t)\\,dt+2tB_t\\,dB_t$"
+],
+"r": 0,
+"e": "$\\partial_tg=x^2$, $\\partial_xg=2tx$, $\\frac12\\partial_{xx}g=t$."
+},
+{
+"id": "q5-09",
+"ch": 5,
+"s": "5.1 Formule d'Itô",
+"q": "Si $\\partial_{xx}g=0$, la formule d'Itô n'a pas de terme correctif.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Le terme correctif est $\\frac12\\partial_{xx}g\\,dt$."
+},
+{
+"id": "q5-10",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Solution de $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dW_t$ :",
+"c": [
+"$S_0e^{\\sigma W_t+(\\mu-\\sigma^2/2)t}$",
+"$S_0e^{\\sigma W_t+\\mu t}$",
+"$S_0e^{\\mu t}$",
+"$S_0(1+\\sigma W_t+\\mu t)$"
+],
+"r": 0,
+"e": "Le $-\\frac{\\sigma^2}2$ vient d'Itô."
+},
+{
+"id": "q5-11",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Black–Scholes : $\\E S_t$ vaut :",
+"c": [
+"$S_0e^{\\mu t}$",
+"$S_0e^{(\\mu-\\sigma^2/2)t}$",
+"$S_0$",
+"$S_0e^{\\sigma^2t/2}$"
+],
+"r": 0,
+"e": "Par la FGM : $e^{(\\mu-\\sigma^2/2)t}e^{\\sigma^2t/2}$."
+},
+{
+"id": "q5-12",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Black–Scholes : la médiane de $S_t$ vaut :",
+"c": [
+"$S_0e^{(\\mu-\\sigma^2/2)t}$",
+"$S_0e^{\\mu t}$",
+"$S_0$",
+"$S_0e^{\\sigma t}$"
+],
+"r": 0,
+"e": "Médiane de $W_t$ : 0."
+},
+{
+"id": "q5-13",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "$d\\ln S_t$ (Black–Scholes) vaut :",
+"c": [
+"$(\\mu-\\frac{\\sigma^2}2)dt+\\sigma\\,dW_t$",
+"$\\mu\\,dt+\\sigma\\,dW_t$",
+"$\\frac{dS_t}{S_t}$",
+"$(\\mu+\\frac{\\sigma^2}2)dt+\\sigma\\,dW_t$"
+],
+"r": 0,
+"e": "$\\frac{dS}S-\\frac12\\frac{(dS)^2}{S^2}$."
+},
+{
+"id": "q5-14",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Dans Black–Scholes, $S_t$ peut devenir négatif.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "$S_t$ est log-normale, toujours $>0$."
+},
+{
+"id": "q5-15",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Loi de $\\ln S_t$ :",
+"c": [
+"$\\N\\big(\\ln S_0+(\\mu-\\frac{\\sigma^2}2)t,\\ \\sigma^2t\\big)$",
+"$\\N(\\ln S_0+\\mu t,\\sigma^2t)$",
+"$\\N(\\ln S_0,\\sigma t)$",
+"Log-normale"
+],
+"r": 0,
+"e": "Exposant gaussien."
+},
+{
+"id": "q5-16",
+"ch": 5,
+"s": "5.2 Black–Scholes",
+"q": "Pour $\\mu=0$, le brownien géométrique est :",
+"c": [
+"Une martingale",
+"Une sous-martingale stricte",
+"Une surmartingale stricte",
+"Constant"
+],
+"r": 0,
+"e": "C'est $S_0$ fois la martingale exponentielle."
+},
+{
+"id": "q5-17",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Processus d'Itô $dX=H\\,dW+K\\,dt$ : $K$ s'appelle :",
+"c": [
+"La dérive",
+"La diffusion",
+"La volatilité",
+"La variation quadratique"
+],
+"r": 0,
+"e": "$H$ est la diffusion (ou volatilité)."
+},
+{
+"id": "q5-18",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Un processus d'Itô est une martingale si et seulement si :",
+"c": [
+"Sa dérive est nulle",
+"Sa diffusion est nulle",
+"$X_0=0$",
+"$H$ est déterministe"
+],
+"r": 0,
+"e": "Proposition 5.9, point 3."
+},
+{
+"id": "q5-19",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Processus d'Itô, $X_0=0$. $\\E X_t$ vaut :",
+"c": [
+"$\\E\\int_0^tK_s\\,ds$",
+"$0$",
+"$\\E\\int_0^tH_s\\,ds$",
+"$\\E\\int_0^tH_s^2ds$"
+],
+"r": 0,
+"e": "L'intégrale stochastique est d'espérance nulle."
+},
+{
+"id": "q5-20",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$f(t,B_t)$ martingale implique :",
+"c": [
+"$\\partial_tf+\\frac12\\partial_{xx}f=0$",
+"$\\partial_xf=0$",
+"$\\partial_tf=0$",
+"$\\partial_{xx}f=0$"
+],
+"r": 0,
+"e": "Dérive nulle : équation de la chaleur rétrograde."
+},
+{
+"id": "q5-21",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "La décomposition $dX=H\\,dW+K\\,dt$ d'un processus d'Itô est unique.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 0,
+"e": "Permet d'identifier dérive et diffusion."
+},
+{
+"id": "q5-22",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$\\frac{dX_t}{dt}=H_t\\frac{dW_t}{dt}+K_t$ a un sens.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "La forme différentielle est un raccourci pour la forme intégrale."
+},
+{
+"id": "q5-23",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Table d'Itô : $(dB_t)^2$, $dt\\,dB_t$, $(dt)^2$ valent :",
+"c": [
+"$dt$, $0$, $0$",
+"$0$, $0$, $0$",
+"$dt$, $dt$, $0$",
+"$1$, $0$, $0$"
+],
+"r": 0,
+"e": "Ordres $\\Delta t$, $(\\Delta t)^{3/2}$, $(\\Delta t)^2$."
+},
+{
+"id": "q5-24",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$dX=H\\,dW+K\\,dt$. $(dX_t)^2$ vaut :",
+"c": [
+"$H_t^2\\,dt$",
+"$K_t^2\\,dt$",
+"$(H_t+K_t)^2dt$",
+"$0$"
+],
+"r": 0,
+"e": "Seul $(dW)^2=dt$ survit."
+},
+{
+"id": "q5-25",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$dX_t=\\sigma X_t\\,dW_t$. Le terme en $dt$ de $d(X_t^2)$ est :",
+"c": [
+"$\\sigma^2X_t^2\\,dt$",
+"$0$",
+"$2\\sigma X_t^2\\,dt$",
+"$\\frac12\\sigma^2X_t^2\\,dt$"
+],
+"r": 0,
+"e": "$\\frac12\\cdot2\\cdot(dX)^2=\\sigma^2X^2dt$."
+},
+{
+"id": "q5-26",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Intégration par parties d'Itô, $d(X_tY_t)$ :",
+"c": [
+"$X\\,dY+Y\\,dX+dX\\,dY$",
+"$X\\,dY+Y\\,dX$",
+"$X\\,dY-Y\\,dX$",
+"$dX\\,dY$"
+],
+"r": 0,
+"e": "Le terme croisé $dX\\,dY$ est la correction d'Itô."
+},
+{
+"id": "q5-27",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$d\\big(e^{\\sigma W_t-\\sigma^2t/2}\\big)$ vaut :",
+"c": [
+"$\\sigma e^{\\sigma W_t-\\sigma^2t/2}\\,dW_t$",
+"$0$",
+"$e^{\\sigma W_t-\\sigma^2t/2}\\,dt$",
+"$\\sigma e^{\\sigma W_t-\\sigma^2t/2}\\,dW_t-\\frac{\\sigma^2}2dt$"
+],
+"r": 0,
+"e": "Pas de terme en $dt$ : c'est une martingale."
+},
+{
+"id": "q5-28",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "$dX=(\\alpha-\\beta X)\\,dt+\\sigma X\\,dW$, $\\beta>0$. Quand $t\\to\\infty$, $\\E X_t\\to$ :",
+"c": [
+"$\\frac\\alpha\\beta$",
+"$0$",
+"$\\infty$",
+"$\\E X_0$"
+],
+"r": 0,
+"e": "$m'=\\alpha-\\beta m$, donc $m(t)=\\frac\\alpha\\beta+(m(0)-\\frac\\alpha\\beta)e^{-\\beta t}$."
+},
+{
+"id": "q5-29",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Pour obtenir $\\E X_t$ d'une EDS qu'on ne sait pas résoudre, on :",
+"c": [
+"Prend l'espérance de la forme intégrale et on résout une EDO",
+"Applique Girsanov",
+"Utilise le théorème d'arrêt",
+"Calcule la variation totale"
+],
+"r": 0,
+"e": "L'intégrale stochastique disparaît (intégrande dans $\\Hc$), Fubini, puis EDO."
+},
+{
+"id": "q5-30",
+"ch": 5,
+"s": "5.3–5.4 Processus d'Itô",
+"q": "Ornstein–Uhlenbeck $dX=-\\theta X\\,dt+\\sigma\\,dW$ : $X_t$ vaut :",
+"c": [
+"$X_0e^{-\\theta t}+\\sigma\\int_0^te^{-\\theta(t-s)}dW_s$",
+"$X_0e^{-\\theta t}+\\sigma W_t$",
+"$X_0e^{\\sigma W_t-\\theta t}$",
+"$X_0+\\sigma W_t-\\theta t$"
+],
+"r": 0,
+"e": "Itô sur $e^{\\theta t}X_t$."
+},
+{
+"id": "q6-01",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "Binomial, $r=0$, $u=1{,}2$, $d=0{,}9$. $p'$ vaut :",
+"c": [
+"$\\frac13$",
+"$\\frac12$",
+"$\\frac23$",
+"$0{,}9$"
+],
+"r": 0,
+"e": "$p'=\\frac{1-d}{u-d}=\\frac{0{,}1}{0{,}3}$."
+},
+{
+"id": "q6-02",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "Une probabilité risque-neutre binomiale ($r=0$) existe si et seulement si :",
+"c": [
+"$d<1<u$",
+"$u>d$",
+"$u>1$",
+"$d>0$"
+],
+"r": 0,
+"e": "Sinon il y a arbitrage."
+},
+{
+"id": "q6-03",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "Prix d'une option sur une période ($r=0$) :",
+"c": [
+"$p'C_1^u+(1-p')C_1^d$",
+"$pC_1^u+(1-p)C_1^d$",
+"$\\frac{C_1^u+C_1^d}2$",
+"$\\max(C_1^u,C_1^d)$"
+],
+"r": 0,
+"e": "Espérance sous la probabilité risque-neutre."
+},
+{
+"id": "q6-04",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "La probabilité réelle $p$ de hausse intervient dans le prix binomial.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Seule compte $p'$ : le prix est celui du portefeuille de réplication."
+},
+{
+"id": "q6-05",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "Nombre d'actions du portefeuille de réplication :",
+"c": [
+"$\\frac{C_1^u-C_1^d}{(u-d)S_0}$",
+"$\\frac{C_1^u+C_1^d}{(u+d)S_0}$",
+"$C_1^u-C_1^d$",
+"$p'$"
+],
+"r": 0,
+"e": "Soustraire les deux équations $auS_0+b=C_1^u$, $adS_0+b=C_1^d$."
+},
+{
+"id": "q6-06",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "Avec un taux $r$, la probabilité risque-neutre vaut :",
+"c": [
+"$q=\\frac{1+r-d}{u-d}$",
+"$q=\\frac{1-d}{u-d}$",
+"$q=\\frac{r-d}{u-d}$",
+"$q=\\frac{u-1-r}{u-d}$"
+],
+"r": 0,
+"e": "$\\E_q[S_1]=(1+r)S_0$."
+},
+{
+"id": "q6-07",
+"ch": 6,
+"s": "6.1 Modèle binomial",
+"q": "$S_0=100$, $u=1{,}2$, $d=0{,}9$, $r=0$, call de strike 100. $C_0$ vaut :",
+"c": [
+"$\\frac{20}3\\approx6{,}67$",
+"$10$",
+"$20$",
+"$0$"
+],
+"r": 0,
+"e": "$C_1^u=20$, $C_1^d=0$, $p'=\\frac13$."
+},
+{
+"id": "q6-08",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Sous $\\P$, $B_t-\\lambda t$ ($\\lambda\\neq0$) est :",
+"c": [
+"Un processus d'Itô qui n'est pas un brownien",
+"Un brownien",
+"Une martingale",
+"Un temps d'arrêt"
+],
+"r": 0,
+"e": "Son espérance $-\\lambda t$ n'est pas nulle."
+},
+{
+"id": "q6-09",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "La densité de Girsanov est :",
+"c": [
+"$L_T=e^{\\lambda B_T-\\lambda^2T/2}$",
+"$L_T=e^{\\lambda B_T}$",
+"$L_T=e^{-\\lambda^2T/2}$",
+"$L_T=\\lambda B_T$"
+],
+"r": 0,
+"e": "La martingale exponentielle."
+},
+{
+"id": "q6-10",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "$\\Pt(A)$ est défini par :",
+"c": [
+"$\\E_\\P[L_T\\ind_A]$",
+"$\\P(A)L_T$",
+"$\\E_\\P[L_T]\\P(A)$",
+"$\\P(A\\mid L_T)$"
+],
+"r": 0,
+"e": "Et $\\Et[Y]=\\E_\\P[L_TY]$."
+},
+{
+"id": "q6-11",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Pourquoi $\\Pt(\\Omega)=1$ ?",
+"c": [
+"$\\E L_T=1$ car $L$ est une martingale avec $L_0=1$",
+"$L_T=1$",
+"$L_T>0$",
+"Par Fubini"
+],
+"r": 0,
+"e": "Espérance constante d'une martingale."
+},
+{
+"id": "q6-12",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Pourquoi $\\Pt$ et $\\P$ sont-elles équivalentes ?",
+"c": [
+"$L_T>0$ p.s.",
+"$\\E L_T=1$",
+"$L$ est continue",
+"$\\lambda$ est constant"
+],
+"r": 0,
+"e": "$\\Pt(A)=0\\iff L_T\\ind_A=0$ p.s. $\\iff\\P(A)=0$."
+},
+{
+"id": "q6-13",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Girsanov : sous $\\Pt$, quel processus est un brownien ?",
+"c": [
+"$B_t-\\lambda t$",
+"$B_t+\\lambda t$",
+"$B_t$",
+"$\\lambda B_t$"
+],
+"r": 0,
+"e": "La densité $e^{\\lambda B_T-\\dots}$ crée une dérive $+\\lambda$, qu'on retranche."
+},
+{
+"id": "q6-14",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Sous $\\Pt$, la loi de $B_t$ est :",
+"c": [
+"$\\N(\\lambda t,t)$",
+"$\\N(0,t)$",
+"$\\N(-\\lambda t,t)$",
+"$\\N(\\lambda t,\\lambda^2t)$"
+],
+"r": 0,
+"e": "$B_t=(B_t-\\lambda t)+\\lambda t$ avec $B_t-\\lambda t\\sim\\N(0,t)$ sous $\\Pt$."
+},
+{
+"id": "q6-15",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Un changement de probabilité de Girsanov modifie :",
+"c": [
+"La dérive seulement",
+"La volatilité seulement",
+"Les deux",
+"Aucune des deux"
+],
+"r": 0,
+"e": "Jamais la volatilité."
+},
+{
+"id": "q6-16",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "$Y\\ge0$ $\\F_t$-mesurable, $t\\le T$. $\\Et[Y]$ vaut :",
+"c": [
+"$\\E_\\P[L_tY]$",
+"$\\E_\\P[Y]$",
+"$\\E_\\P[L_0Y]$",
+"$L_t\\E_\\P[Y]$"
+],
+"r": 0,
+"e": "Tour et martingale : $\\E[L_T\\mid\\F_t]=L_t$."
+},
+{
+"id": "q6-17",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "$X_t=W_t+\\theta t$. Quelle densité rend $X$ brownien ?",
+"c": [
+"$e^{-\\theta W_T-\\theta^2T/2}$",
+"$e^{\\theta W_T-\\theta^2T/2}$",
+"$e^{-\\theta W_T}$",
+"$e^{\\theta^2T/2}$"
+],
+"r": 0,
+"e": "$\\lambda=-\\theta$ : $W_t-\\lambda t=W_t+\\theta t$."
+},
+{
+"id": "q6-18",
+"ch": 6,
+"s": "6.2 Girsanov",
+"q": "Pour $\\lambda>0$, $L_T$ donne plus de poids aux trajectoires :",
+"c": [
+"Qui finissent haut",
+"Qui finissent bas",
+"Qui restent près de 0",
+"Toutes pareil"
+],
+"r": 0,
+"e": "$L_T$ croît avec $B_T$."
+},
+{
+"id": "q6-19",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Black–Scholes, $r=0$. Quel $\\lambda$ rend $S$ martingale ?",
+"c": [
+"$-\\mu/\\sigma$",
+"$\\mu/\\sigma$",
+"$\\sigma/\\mu$",
+"$-\\sigma^2/2$"
+],
+"r": 0,
+"e": "Alors $\\Wt_t=W_t+\\frac\\mu\\sigma t$ et $\\sigma W_t+\\mu t=\\sigma\\Wt_t$."
+},
+{
+"id": "q6-20",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Sous la probabilité risque-neutre ($r=0$), $dS_t$ vaut :",
+"c": [
+"$\\sigma S_t\\,d\\Wt_t$",
+"$\\mu S_t\\,dt+\\sigma S_t\\,d\\Wt_t$",
+"$\\mu S_t\\,dt$",
+"$\\frac{\\sigma^2}2S_t\\,dt+\\sigma S_t\\,d\\Wt_t$"
+],
+"r": 0,
+"e": "La dérive $\\mu$ a disparu."
+},
+{
+"id": "q6-21",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Prix d'une option payant $h(S_T)$, $r=0$ :",
+"c": [
+"$\\Et[h(S_T)]$",
+"$\\E_\\P[h(S_T)]$",
+"$h(\\E S_T)$",
+"$h(S_0)$"
+],
+"r": 0,
+"e": "Espérance sous la probabilité risque-neutre."
+},
+{
+"id": "q6-22",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Le rendement réel $\\mu$ intervient dans le prix Black–Scholes.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Seule la volatilité $\\sigma$ compte."
+},
+{
+"id": "q6-23",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Prix avec taux $r$, en $t_1$, pour $h(S_{t_2})$ :",
+"c": [
+"$\\E_Q\\big[e^{-r(t_2-t_1)}h(S_{t_2})\\mid\\F_{t_1}\\big]$",
+"$\\E_\\P[h(S_{t_2})]$",
+"$e^{r(t_2-t_1)}\\E_Q[h(S_{t_2})]$",
+"$h(S_{t_1})$"
+],
+"r": 0,
+"e": "Actualiser, conditionner, et prendre $Q$."
+},
+{
+"id": "q6-24",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "L'EDP de Black–Scholes est :",
+"c": [
+"$\\partial_tV+\\frac12\\sigma^2S^2\\partial_{SS}V+rS\\partial_SV-rV=0$",
+"$\\partial_tV+\\mu S\\partial_SV=0$",
+"$\\partial_tV=\\frac12\\sigma^2\\partial_{SS}V$",
+"$\\partial_tV+rV=0$"
+],
+"r": 0,
+"e": "Avec $V(T,S)=h(S)$ ; $\\mu$ n'apparaît pas."
+},
+{
+"id": "q6-25",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "$X_t=W_t+\\theta t$, $S_t=S_0e^{X_t}$. Sous $Q$ où $X$ est brownien, la dérive de $S$ est :",
+"c": [
+"$\\frac12S_t$",
+"$0$",
+"$\\theta S_t$",
+"$(\\theta+\\frac12)S_t$"
+],
+"r": 0,
+"e": "Terme d'Itô : supprimer la dérive de $\\ln S$ ne rend pas $S$ martingale."
+},
+{
+"id": "q6-26",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Supprimer la dérive de $\\ln S$ suffit à rendre $S$ martingale.",
+"c": [
+"Vrai",
+"Faux"
+],
+"r": 1,
+"e": "Il faut que $\\ln S$ ait la dérive $-\\frac{\\sigma^2}2$ (Jensen)."
+},
+{
+"id": "q6-27",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Pourquoi le prix est-il une espérance sous $Q$ ?",
+"c": [
+"C'est le coût de la réplication, et la valeur actualisée du portefeuille est une $Q$-martingale",
+"Parce que $Q$ est la vraie probabilité",
+"Par la loi des grands nombres",
+"Parce que $\\mu=0$ en réalité"
+],
+"r": 0,
+"e": "Martingale ⇒ valeur initiale = espérance de la valeur finale."
+},
+{
+"id": "q6-28",
+"ch": 6,
+"s": "6.3 Évaluation",
+"q": "Avec $h(x)=(x-K)^+$, $\\Et[h(S_T)]$ donne :",
+"c": [
+"La formule de Black–Scholes du call",
+"Le prix d'un put",
+"$S_0-K$",
+"$0$"
+],
+"r": 0,
+"e": "C'est le calcul classique."
+}
+]

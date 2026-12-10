@@ -151,11 +151,13 @@ main{min-height:70vh}
 .fil>div>i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:12px;background:var(--bluesoft);color:var(--blue);font:600 17px Lexend;font-style:normal}
 .fil>div>b{display:block;font:600 17px Lexend}
 .fil>div>span{font-size:15px;color:var(--mute);line-height:1.5;display:block;margin-top:4px}
-.faces{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;max-width:1120px;margin:0 auto}
-.face{flex:0 0 220px;scroll-snap-align:start}
-.faces.auto{scroll-snap-type:none;scrollbar-width:none}
-.faces.auto::-webkit-scrollbar{display:none}
-.face img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.faces{overflow:hidden;max-width:1120px;margin:0 auto;padding:8px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ftrack{display:flex;gap:20px;width:max-content;animation:defile 38s linear infinite;will-change:transform}
+.faces:hover .ftrack,.faces.paused .ftrack{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(calc(-50% - 10px))}}
+.face{flex:0 0 220px}
+.face img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.face:hover img{transform:translateY(-6px) scale(1.04);box-shadow:0 18px 40px rgba(20,22,40,.22)}
 .face em{display:block;font-style:normal;color:var(--blue);font-weight:700;font-size:14px;margin-top:12px}
 .face b{display:block;font:600 17px Lexend}
 .face p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.55}
@@ -355,7 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  .sol summary{padding-left:16px}
  .proof{padding:4px 14px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ftrack{animation:defile 38s linear infinite!important}.faces:hover .ftrack,.faces.paused .ftrack{animation-play-state:paused!important}.face img{transition:transform .35s,box-shadow .35s!important}}
 </style>
 </head>
 <body>
@@ -527,28 +529,15 @@ function home(m){
  <div class="chaps">${[1,2,3,4,5,6].map(k=>{const d=chapDone(k);return`<a class="chap" href="#cours-${k}"><img src="img/${CH[k].img}.jpg" alt="" loading="lazy"><div class="tx"><span class="num">Chapitre ${k}</span><h3>${CH[k].t}</h3><p>${CH[k].d}</p><div class="bar"><i style="width:${d*25}%"></i></div><span class="barl">${d} étape${d>1?"s":""} sur 4 · ${BY["exos-"+k]?.nb||0} exercices</span></div></a>`}).join("")}</div></section>
  <section class="band"><div class="sec-h"><h2>Le fil rouge</h2><p>Chaque chapitre sert au suivant : on part de l'information pour arriver au prix d'une option.</p></div>
  <div class="fil">${[["Information","la meilleure prévision, $\\E[X\\mid\\G]$"],["Martingales","le jeu équitable"],["Brownien","le hasard continu"],["Intégrale","les gains d'une stratégie, $\\int H\\,dW$"],["Itô","dériver une fonction du brownien"],["Girsanov","le monde risque-neutre et le prix"]].map((x,i)=>`<div><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></section>
- <section class="band softband"><div class="sec-h"><h2>Ceux qui ont apprivoisé le hasard</h2><p>Un siècle et demi, d'un grain de pollen à la formule de Black–Scholes. Survole ou touche une carte pour mettre en pause.</p></div>
- <div class="faces">${[...FACES,...FACES].map((f,i)=>{const dup=i>=FACES.length;return`<div class="face"${dup?' aria-hidden="true"':""}><img src="img/${f[0]}.jpg" alt="${dup?"":esc(f[1])}" loading="lazy"><em>${f[2]}</em><b>${f[1]}</b><p>${f[3]}</p></div>`}).join("")}</div></section>
+ <section class="band softband"><div class="sec-h"><h2>Ceux qui ont apprivoisé le hasard</h2><p>Un siècle et demi, d'un grain de pollen à la formule de Black–Scholes. Survole une carte pour l'arrêter (sur mobile : touche-la).</p></div>
+ <div class="faces"><div class="ftrack">${[...FACES,...FACES].map((f,i)=>{const dup=i>=FACES.length;return`<div class="face"${dup?' aria-hidden="true"':""}><img src="img/${f[0]}.jpg" alt="${dup?"":esc(f[1])}" loading="lazy"><em>${f[2]}</em><b>${f[1]}</b><p>${f[3]}</p></div>`}).join("")}</div></div></section>
  <section class="band"><div class="twocol"><div><h2>Tester sa mémoire en cinq minutes</h2><p>${CARDS.length} cartes qui suivent tout le cours, section par section : la question au recto, la réponse au verso. Celles que tu ne sais pas reviennent jusqu'à ce que tu les saches.</p><a class="btn sun" href="#flashcards">Lancer les flashcards</a></div><figure style="margin:0"><img src="img/perrin_plot.jpg" alt="Trajectoires de particules relevées au microscope par Jean Perrin" loading="lazy"><figcaption class="mute" style="font-size:14px;margin-top:10px">Trajectoires de grains relevées au microscope par Jean Perrin, vers 1909.</figcaption></figure></div></section>
  <section class="band softband"><div class="sec-h"><h2>Le quiz : ${QUIZ.length} questions</h2><p>Des QCM et des vrai/faux sur chaque notion du cours, avec la correction expliquée. Choisis un chapitre ou fais tout d'un coup.</p></div>
  <div class="qhome">${[["","Tout le cours"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])].map(([v,l])=>{const P=QUIZ.filter(q=>v===""||String(q.ch)===v),ok=P.filter(q=>QRES[q.id]===1).length;return`<a href="#quiz${v===""?"":"-"+v}"><b>${l}</b><span>${ok} réussies sur ${P.length}</span><div class="bar"><i style="width:${P.length?100*ok/P.length:0}%"></i></div></a>`}).join("")}</div></section>`;
  math(m);brownian($("#bm"));autoFaces(m.querySelector(".faces"));
 }
-/* défilement automatique et en boucle des portraits (la liste est doublée) */
-function autoFaces(el){
- if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- el.classList.add("auto");
- const n=el.children.length/2;
- let pos=el.scrollLeft,hold=0,idle=0,last=performance.now();
- const pause=()=>{hold=1;clearTimeout(idle)},resume=d=>{clearTimeout(idle);idle=setTimeout(()=>{pos=el.scrollLeft;hold=0},d)};
- el.addEventListener("mouseenter",pause);el.addEventListener("mouseleave",()=>resume(400));
- el.addEventListener("touchstart",pause,{passive:true});el.addEventListener("touchend",()=>resume(2500));
- el.addEventListener("focusin",pause);el.addEventListener("focusout",()=>resume(400));
- const step=t=>{if(!el.isConnected)return;const dt=Math.min(64,t-last);last=t;
-  if(!hold&&!document.hidden){const loop=el.children[n].offsetLeft-el.children[0].offsetLeft;pos+=dt*0.045;if(pos>=loop)pos-=loop;el.scrollLeft=pos}
-  requestAnimationFrame(step)};
- requestAnimationFrame(step);
-}
+/* les portraits défilent en CSS ; un tap les met en pause sur écran tactile */
+function autoFaces(el){if(el)el.addEventListener("click",()=>{if(matchMedia("(hover:none)").matches)el.classList.toggle("paused")})}
 function brownian(c){
  if(!c)return;const ctx=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
  const N=200,cols=["#3346d3","#d23b55","#0d8466","#e0a400","#6b4fd3"],NB=28;

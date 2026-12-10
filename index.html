@@ -65,6 +65,29 @@ body.open nav.side{transform:none;box-shadow:0 0 50px rgba(20,22,40,.18)}
 .sub a{font-size:13.5px;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1.5}
 .sub a.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .sub a.done{border-color:var(--ok);color:var(--ok)}
+/* listes déroulantes des sous-sections */
+.nrow{display:flex;align-items:center;gap:2px}
+.nrow>.nl{flex:1;min-width:0}
+.tg{flex:none;width:36px;height:36px;border:0;background:none;border-radius:10px;color:var(--mute);cursor:pointer;display:grid;place-items:center;font:600 20px Lexend;padding:0}
+.tg:hover{background:var(--soft);color:var(--blue)}
+.tg i{font-style:normal;display:block;line-height:1;transition:transform .22s}
+.tg[aria-expanded="true"] i{transform:rotate(90deg);color:var(--blue)}
+.toc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.2,.8,.2,1)}
+.toc.open{grid-template-rows:1fr}
+.toc>div{overflow:hidden;min-height:0}
+.toc .tl{margin:2px 0 10px 52px;border-left:2px solid var(--line);padding:2px 0 2px 8px}
+.toc .tl.in{margin:0 0 6px 8px}
+.toc a{display:block;font-size:14px;line-height:1.35;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--soft)}
+.toc a.on{color:var(--blue);background:var(--bluesoft);font-weight:700}
+.toc a .x{color:var(--mute);font:600 12px Lexend;margin-right:6px}
+.toc a.on .x{color:var(--blue)}
+.toc a.grp{font:600 12.5px Lexend;color:var(--mute);padding-top:10px;text-transform:uppercase;letter-spacing:.03em}
+.toc .nrow.t2>a{flex:1;font:600 14px Lexend;color:var(--ink);padding:7px 8px}
+.toc .nrow.t2>a.cur{color:var(--blue)}
+.toc .nrow.t2 .tg{width:30px;height:30px;font-size:17px}
+.toc .katex{font-size:1em}
+.doc [id]{scroll-margin-top:56px}
 .results a{display:block;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
 .results a:hover{background:var(--soft)}
 .results a b{display:block;font-size:13.5px;color:var(--blue)}
@@ -388,33 +411,71 @@ const store={get(k,d){try{const v=localStorage.getItem("sto-"+k);return v?JSON.p
 let PAGES=[],BY={},CARDS=[],CRED=[],READ=new Set(store.get("read",[])),EXDONE=new Set(store.get("exdone",[])),TASKS=new Set(store.get("tasks",[])),KNOWN=new Set(store.get("known",[])),QUIZ=[],QRES=store.get("quiz",{});
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false,ignoredClasses:["corr"]})};
 const mathAll=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false}],macros:MAC,throwOnError:false})};
-const ORDER=()=>{const o=["accueil","plan","prerequis"];for(let k=1;k<=6;k++)o.push("cours-"+k,"fiche-"+k,"methodes-"+k,"exos-"+k);o.push("formulaire","anciens","examen-2026","flashcards","quiz");return o};
+const ORDER=()=>{const o=["accueil","plan","prerequis"];for(let k=1;k<=6;k++)o.push("cours-"+k,"fiche-"+k,"methodes-"+k,"exos-"+k);o.push("formulaire","anciens","examen-2026","externes","flashcards","quiz");return o};
 const title=id=>{const p=BY[id];if(id==="accueil")return"Accueil";if(id==="plan")return"Le plan en 7 jours";const tm=id.match(/^(flashcards|quiz)(?:-(\d))?$/);if(tm)return(tm[1]==="quiz"?"Quiz":"Flashcards")+(tm[2]!=null?" · "+(tm[2]==="0"?"Prérequis":"Chapitre "+tm[2]):"");if(id==="credits")return"Crédits photos";if(!p)return id;if(p.chap&&TYPES[p.type])return TYPES[p.type]+" · "+p.chap+". "+CH[p.chap].c;return p.titre};
 const chapDone=k=>["cours","fiche","methodes","exos"].filter(t=>READ.has(t+"-"+k)).length;
 
 /* ---------- tiroir ---------- */
 const body=document.body,burger=$("#burger");
-const openNav=o=>{body.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");if(o)setTimeout(()=>$("#side .nl.on, #side .sub a.on")?.scrollIntoView({block:"center"}),280)};
+const openNav=o=>{body.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");if(o)setTimeout(()=>($("#side .toc.open a.on")||$("#side .nl.on, #side .sub a.on"))?.scrollIntoView({block:"center"}),280)};
 burger.addEventListener("click",()=>openNav(!body.classList.contains("open")));
 $("#scrim").addEventListener("click",()=>openNav(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openNav(false)});
-$("#side").addEventListener("click",e=>{if(e.target.closest("a"))openNav(false)});
+$("#side").addEventListener("click",e=>{
+ const t=e.target.closest(".tg");
+ if(t){e.preventDefault();const k=t.dataset.k,o=!OPEN.has(k);o?OPEN.add(k):OPEN.delete(k);t.setAttribute("aria-expanded",o);$("#side").querySelector(`.toc[data-k="${k}"]`)?.classList.toggle("open",o);return}
+ if(e.target.closest("a"))openNav(false)});
+
+/* sous-sections de chaque page : elles servent à la fois au menu et aux ancres de la page */
+let TOC={},OPEN=new Set(),SHOWN=null,SPY=[];
+function anchorsOf(root,p){
+ if(p.type==="cours")return[...root.querySelectorAll("h3")];
+ if(p.type==="formulaire")return[...root.querySelectorAll("h4")];
+ if(p.type==="exos"||p.type==="annales")return[...root.querySelectorAll("h2.part, article.exo")];
+ return[...root.querySelectorAll(".box")].filter(b=>!b.parentElement.closest(".box"));
+}
+function tagAnchors(root,p){return anchorsOf(root,p).map((el,i)=>{if(!el.id)el.id=p.id+"--"+(i+1);return el})}
+function tocOf(root,p){
+ return tagAnchors(root,p).map(el=>{
+  const txt=x=>(x?.textContent||"").replace(/\s+/g," ").trim();
+  if(el.matches("h2.part"))return{id:el.id,grp:1,t:txt(el)};
+  if(el.matches("article.exo"))return{id:el.id,x:txt(el.querySelector(".exl")).replace(/^Exercice\s*/,"").replace(/^Question\s*/,"Q").replace(/^Variante.*/,"Var."),t:txt(el.querySelector("h3"))};
+  if(el.matches(".box"))return{id:el.id,x:txt(el.querySelector(".bh b")),t:txt(el.querySelector(".bh span"))||txt(el.querySelector(".bh b"))};
+  return{id:el.id,t:txt(el)};
+ });
+}
+const ancOn=()=>(location.hash.split("@")[1]||"");
+function tocLinks(pid,inner){
+ const a=ancOn(),c=cur();
+ return`<div class="tl${inner?" in":""}">${(TOC[pid]||[]).map(e=>`<a href="#${pid}@${e.id}" data-a="${e.id}" class="${e.grp?"grp":""}${c===pid&&a===e.id?" on":""}">${e.x&&e.x!==e.t?`<span class="x">${esc(e.x)}</span>`:""}${esc(e.t)}</a>`).join("")}</div>`;
+}
+const tg=(k,lab)=>`<button class="tg" data-k="${k}" aria-expanded="${OPEN.has(k)}" aria-label="${OPEN.has(k)?"Masquer":"Afficher"} les sous-sections de ${esc(lab)}"><i>›</i></button>`;
+const panel=(k,inner)=>`<div class="toc${OPEN.has(k)?" open":""}" data-k="${k}"><div>${inner}</div></div>`;
 
 function drawNav(cur){
  const tot=ORDER().filter(i=>BY[i]).length,lu=[...READ].filter(i=>BY[i]).length;
  $("#sidebar-prog").style.width=(100*lu/Math.max(tot,1))+"%";
  $("#sideprog").textContent=lu+" pages lues sur "+tot+" · "+KNOWN.size+" flashcards sues · "+Object.values(QRES).filter(v=>v===1).length+" questions réussies";
- const L=(id,txt,n)=>`<a class="nl${cur===id||((id==="quiz"||id==="flashcards")&&cur.startsWith(id+"-"))?" on":""}" href="#${id}">${n?`<span class="n">${n}</span>`:""}<span>${txt}</span>${BY[id]?`<span class="chk${READ.has(id)?" done":""}"></span>`:""}</a>`;
+ const L=(id,txt,n)=>{const a=`<a class="nl${cur===id||((id==="quiz"||id==="flashcards")&&cur.startsWith(id+"-"))?" on":""}" href="#${id}">${n?`<span class="n">${n}</span>`:""}<span>${txt}</span>${BY[id]?`<span class="chk${READ.has(id)?" done":""}"></span>`:""}</a>`;
+  return TOC[id]?.length?`<div class="nrow">${a}${tg("p:"+id,txt)}</div>${panel("p:"+id,tocLinks(id))}`:a};
  let h=`<h5>Commencer</h5>${L("accueil","Accueil","◆")}${L("plan","Le plan en 7 jours","7")}${L("flashcards","Flashcards","?")}${L("quiz","Quiz","✓")}${L("prerequis","Prérequis","0")}<h5>Les six chapitres</h5>`;
  for(let k=1;k<=6;k++){const on=cur.endsWith("-"+k)&&TYPES[cur.split("-")[0]];
-  h+=`<a class="nl${on?" on":""}" href="#cours-${k}"><span class="n">${k}</span><span>${CH[k].t}</span><span class="mute" style="margin-left:auto;font-size:12px">${chapDone(k)}/4</span></a><div class="sub">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${cur===t+"-"+k?"on":""}${READ.has(t+"-"+k)?" done":""}">${t==="exos"?"Exos":l}${t==="exos"&&BY["exos-"+k]?" "+BY["exos-"+k].nb:""}</a>`).join("")}</div>`}
- h+=`<h5>Synthèse et annales</h5>${L("formulaire","Formulaire","Σ")}${L("anciens","Anciens examens","A")}${L("examen-2026","Examen 2026","E")}${L("credits","Crédits photos","©")}`;
+  const sub=Object.entries(TYPES).filter(([t])=>TOC[t+"-"+k]?.length).map(([t,l])=>{const id=t+"-"+k;return`<div class="nrow t2"><a href="#${id}" class="${cur===id?"cur":""}">${l}${t==="exos"&&BY[id]?" · "+BY[id].nb:""}</a>${tg("p:"+id,l+" "+k)}</div>${panel("p:"+id,tocLinks(id,1))}`}).join("");
+  h+=`<div class="nrow"><a class="nl${on?" on":""}" href="#cours-${k}"><span class="n">${k}</span><span>${CH[k].t}</span><span class="mute" style="margin-left:auto;font-size:12px">${chapDone(k)}/4</span></a>${tg("ch-"+k,"chapitre "+k)}</div><div class="sub">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${cur===t+"-"+k?"on":""}${READ.has(t+"-"+k)?" done":""}">${t==="exos"?"Exos":l}${t==="exos"&&BY["exos-"+k]?" "+BY["exos-"+k].nb:""}</a>`).join("")}</div>${panel("ch-"+k,`<div class="tl">${sub}</div>`)}`}
+ h+=`<h5>Synthèse et annales</h5>${L("formulaire","Formulaire","Σ")}${L("anciens","Anciens examens","A")}${L("examen-2026","Examen 2026","E")}${L("externes","Exercices externes","L")}${L("credits","Crédits photos","©")}`;
  $("#navlist").innerHTML=h;
+ mathAll($("#navlist"));
 }
+/* surligne dans le menu la sous-section en cours de lecture */
+let spyRaf=0;
+window.addEventListener("scroll",()=>{if(spyRaf||!SPY.length)return;spyRaf=requestAnimationFrame(()=>{spyRaf=0;
+ let id=null;for(const el of SPY){if(el.getBoundingClientRect().top<170)id=el.id;else break}
+ $("#navlist").querySelectorAll(".toc a.on").forEach(a=>{if(a.dataset.a!==id)a.classList.remove("on")});
+ if(id)$("#navlist").querySelector(`.toc a[data-a="${CSS.escape(id)}"]`)?.classList.add("on")})},{passive:true});
 
 /* ---------- recherche ---------- */
 let IDX=[];
-function buildIndex(){const d=document.createElement("div");IDX=PAGES.map(p=>{d.innerHTML=p.html;return{id:p.id,t:title(p.id),x:(p.titre+" "+d.textContent).replace(/\s+/g," ")}})}
+function buildIndex(){const d=document.createElement("div");IDX=PAGES.map(p=>{d.innerHTML=p.html;TOC[p.id]=tocOf(d,p);return{id:p.id,t:title(p.id),x:(p.titre+" "+d.textContent).replace(/\s+/g," ")}})}
 $("#q").addEventListener("input",e=>{
  const q=e.target.value.trim();if(q.length<2){drawNav(cur());return}
  const n=q.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -424,20 +485,26 @@ $("#q").addEventListener("input",e=>{
 });
 
 /* ---------- routeur ---------- */
-const cur=()=>(location.hash||"#accueil").slice(1)||"accueil";
+const cur=()=>(location.hash||"#accueil").slice(1).split("@")[0]||"accueil";
 let raf=0;
 function go(){
  cancelAnimationFrame(raf);
- const id=cur(),m=$("#main");
+ const id=cur(),m=$("#main"),a=ancOn();
  const p=BY[id];
+ const toAnc=()=>{const el=a&&document.getElementById(a);if(!el)return false;el.scrollIntoView({block:"start"});return true};
+ if(a&&id===SHOWN){openGroups(id);drawNav(id);toAnc();return}
  if(id==="accueil")home(m);else if(id==="plan")plan(m);else if(/^(flashcards|quiz)(-\d)?$/.test(id)){const[t,c]=id.split("-");if(c!=null){if(t==="quiz"){QZ.ch=c;store.set("qz-ch",c)}else{FC.ch=c;store.set("fc-ch",c)}}t==="quiz"?quiz(m):cards(m)}else if(id==="credits")credits(m);
  else if(p)page(m,p);else{location.hash="#accueil";return}
  $("#crumb").textContent=id==="accueil"?"":title(id);
  document.title=(id==="accueil"?"":title(id)+" · ")+"Calcul stochastique";
+ SHOWN=id;if(!p)SPY=[];
+ openGroups(id);
  $("#q").value="";drawNav(id);
  if(id!=="accueil"&&id!=="credits")store.set("last",id);
- window.scrollTo(0,0);
+ if(!toAnc())window.scrollTo(0,0);
 }
+/* ouvre dans le menu le groupe de la page affichée */
+function openGroups(id){if(TOC[id]?.length)OPEN.add("p:"+id);const k=id.match(/^(cours|fiche|methodes|exos)-(\d)$/);if(k)OPEN.add("ch-"+k[2])}
 window.addEventListener("hashchange",go);
 
 /* ---------- en-tête commun ---------- */
@@ -538,8 +605,9 @@ function page(m,p){
  const k=p.chap,isCh=k&&TYPES[p.type];
  const img=isCh?CH[k].img:p.type==="annales"?"ch6":p.type==="formulaire"?"ch5":"ch3";
  const leg=isCh?CH[k].leg:p.type==="annales"?CH[6].leg:p.type==="formulaire"?CH[5].leg:CH[3].leg;
- const kick=isCh?`Chapitre ${k} · ${TYPES[p.type]}${p.nb?" · "+p.nb+" exercices":""}`:p.type==="prerequis"?"Avant de commencer":p.type==="formulaire"?"Synthèse":"Annales"+(p.nb?" · "+p.nb+" questions":"");
- const num=isCh?k:p.type==="prerequis"?0:p.type==="formulaire"?"Σ":"A";
+ const ext=p.id==="externes";
+ const kick=isCh?`Chapitre ${k} · ${TYPES[p.type]}${p.nb?" · "+p.nb+" exercices":""}`:p.type==="prerequis"?"Avant de commencer":p.type==="formulaire"?"Synthèse":ext?"Synthèse · "+p.nb+" exercices du livre de Lamberton et Lapeyre":"Annales"+(p.nb?" · "+p.nb+" questions":"");
+ const num=isCh?k:p.type==="prerequis"?0:p.type==="formulaire"?"Σ":ext?"L":"A";
  let h=head(kick,num,isCh?CH[k].t:p.titre,p.intro,img,leg);
  if(isCh)h+=`<nav class="tabs" aria-label="Étapes du chapitre">${Object.entries(TYPES).map(([t,l])=>`<a href="#${t}-${k}" class="${p.type===t?"on":""}">${l}${READ.has(t+"-"+k)?' <span class="d">✓</span>':""}</a>`).join("")}</nav>`;
  h+=`<section class="band" style="padding-top:clamp(32px,4vw,56px)"><div class="read doc">`;
@@ -551,6 +619,7 @@ function page(m,p){
  h+=`<div class="readbtn"><button class="btn ${READ.has(p.id)?"line":"blue"}" id="markread">${READ.has(p.id)?"Lu ✓ · marquer comme non lu":"J'ai fini cette page"}</button></div>`;
  h+=`<div class="pager">${pv?`<a href="#${pv}"><small>Précédent</small><b>${esc(title(pv))}</b></a>`:""}${nx?`<a class="nx" href="#${nx}"><small>Suivant</small><b>${esc(title(nx))}</b></a>`:""}</div></div></section>`;
  m.innerHTML=h;
+ SPY=tagAnchors(m.querySelector(".doc"),p);
  math(m);
  m.querySelectorAll(".exo").forEach(ex=>{
   const b=document.createElement("button");b.className="done-btn"+(EXDONE.has(ex.id)?" on":"");b.textContent=EXDONE.has(ex.id)?"Réussi ✓":"Réussi ?";
@@ -660,7 +729,7 @@ function quiz(m){
 
 /* ---------- crédits ---------- */
 function credits(m){
- m.innerHTML=head("Merci","©","Crédits photos","",null)+`<section class="band" style="padding-top:0"><div class="read"><p>Toutes les images viennent de Wikimedia Commons, sous licence libre ou dans le domaine public.</p><ul class="credits">${CRED.map(c=>`<li><b>${esc(c.legende)}</b> · ${esc(c.auteur)} · ${esc(c.licence)} · <a href="${esc(c.source)}">source</a></li>`).join("")}</ul><p class="mute">Contenu mathématique : d'après le poly « Calcul stochastique pour la finance », ses exercices corrigés et les annales.</p></div></section>`;
+ m.innerHTML=head("Merci","©","Crédits photos","",null)+`<section class="band" style="padding-top:0"><div class="read"><p>Toutes les images viennent de Wikimedia Commons, sous licence libre ou dans le domaine public.</p><ul class="credits">${CRED.map(c=>`<li><b>${esc(c.legende)}</b> · ${esc(c.auteur)} · ${esc(c.licence)} · <a href="${esc(c.source)}">source</a></li>`).join("")}</ul><p class="mute">Contenu mathématique : d'après le poly « Calcul stochastique pour la finance », ses exercices corrigés et les annales. Les exercices externes sont adaptés de D. Lamberton et B. Lapeyre, <em>Introduction au calcul stochastique appliqué à la finance</em>.</p></div></section>`;
 }
 
 /* ---------- chargement ---------- */

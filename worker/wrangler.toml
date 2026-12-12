@@ -1,0 +1,16 @@
+name = "calcul-sto-ia"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Workers AI (allocation gratuite quotidienne)
+[ai]
+binding = "AI"
+
+# Limite par adresse IP : 12 questions par minute
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 12, period = 60 }
+
+[vars]
+ALLOWED_ORIGINS = "https://redasalhi.github.io,http://127.0.0.1:8765,http://localhost:8765"

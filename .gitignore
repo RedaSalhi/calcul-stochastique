@@ -1,3 +1,5 @@
 construire_site.py
 .DS_Store
 .impeccable/
+worker/.wrangler/
+worker/node_modules/

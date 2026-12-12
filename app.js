@@ -99,7 +99,7 @@ const saveEx=()=>store.set("ex",EX),saveSrs=()=>store.set("srs",SRS),saveExam=()
 let DAYS=new Set(store.get("days",[]));
 const touchDay=()=>{const t=today();if(DAYS.has(t))return;DAYS.add(t);store.set("days",[...DAYS].sort((a,b)=>a-b).slice(-120))};
 const streak=()=>{let t=today(),n=0;if(!DAYS.has(t))t--;while(DAYS.has(t)){n++;t--}return n};
-window.STO={math:el=>math(el),store,touchDay};
+window.STO={math:el=>math(el),store,touchDay,pages:()=>PAGES};
 const logQuiz=(id,ok)=>{touchDay();QRES[id]=ok?1:0;store.set("quiz",QRES);QLOG.push([Date.now(),ok?1:0]);if(QLOG.length>2000)QLOG=QLOG.slice(-2000);store.set("qlog",QLOG)};
 
 /* =========================================================== index des exercices */
@@ -449,6 +449,7 @@ function viewPage(m,p){
   $("#openall").addEventListener("click",e=>{const all=$$("article.exo",doc),open=!all.every(a=>a._open);all.forEach(a=>open?a._reveal(true):a._hide());e.currentTarget.textContent=open?"Tout masquer":"Tout dévoiler (relecture)"});
   $("[data-start]",m)?.addEventListener("click",e=>{e.preventDefault();startExam(e.currentTarget.dataset.start)});
  }
+ window.IA?.decorate(doc,p);
  $("#markread")?.addEventListener("click",()=>{if(READ.has(p.id)){READ.delete(p.id);saveRead();go()}else{READ.add(p.id);saveRead();toast("Page marquée comme lue");if(nx)location.hash="#"+nx;else go()}});
 }
 const lenTxt=["","court","moyen","long"];

@@ -490,9 +490,9 @@ function trainer(art){
  let shown=0,stepped=false;
  const drawChip=()=>{const s=exStat(e.id);chip.innerHTML=s?`<span class="chip ${s==="ok"?"ok":s==="mid"?"mid":"ko"}">${mark(s)}${statTxt[s]}</span>`:""};
  const drawBar=()=>{
-  bar.innerHTML=`${shown<e.hints.length?`<button class="btn sm" data-a="hint">${ico("info")}${shown?"Indice suivant":"Un indice"}</button>`:""}${art._open?`<button class="btn sm ghost" data-a="hide">Masquer le corrigé</button>`:`<button class="btn sm ${shown>=e.hints.length?"primary":""}" data-a="reveal">Voir le corrigé</button>`}${exStat(e.id)&&art._open?`<button class="btn sm ghost" data-a="retry">${ico("refresh")}Refaire sans le corrigé</button>`:""}<span class="hint-n">${e.hints.length?`indices ${shown}/${e.hints.length}`:"pas d'indice pour cette question"}</span>`;
+  bar.innerHTML=`${shown<e.hints.length?`<button class="btn sm" data-a="hint">${ico("info")}${shown?"Indice suivant":"Un indice"}</button>`:""}${art._open?`<button class="btn sm ghost" data-a="hide">Masquer le corrigé</button>`:`<button class="btn sm ${shown>=e.hints.length?"primary":""}" data-a="reveal">Voir le corrigé</button>`}${shown?`<button class="btn sm ghost" data-a="togglehints" aria-expanded="${!hints.hidden}">${hints.hidden?`Revoir ${shown>1?"les indices":"l'indice"}`:`Masquer ${shown>1?"les indices":"l'indice"}`}</button>`:""}${exStat(e.id)&&art._open?`<button class="btn sm ghost" data-a="retry">${ico("refresh")}Refaire sans le corrigé</button>`:""}<span class="hint-n">${e.hints.length?`indices ${shown}/${e.hints.length}`:"pas d'indice pour cette question"}</span>`;
  };
- const showHint=()=>{const hn=e.hints[shown];if(!hn)return;const d=document.createElement("div");d.className="hint";d.innerHTML=`<span class="cap">${esc(hn.t)}</span><p>${hn.h}</p>`;hints.appendChild(d);mathAll(d);shown++;drawBar();gate.hidden=true};
+ const showHint=()=>{const hn=e.hints[shown];if(!hn)return;hints.hidden=false;const d=document.createElement("div");d.className="hint";d.innerHTML=`<span class="cap">${esc(hn.t)}</span><p>${hn.h}</p>`;hints.appendChild(d);mathAll(d);shown++;drawBar();gate.hidden=true};
  art._reveal=(direct)=>{
   gate.hidden=true;
   if(!corr.dataset.r){corr.dataset.r=1;mathAll(corr);stepper(sol,corr)}
@@ -505,11 +505,12 @@ function trainer(art){
  const drawGrade=()=>{const s=exStat(e.id);grade.innerHTML=`<span>Ton résultat :</span>${[["ok","Réussi seul"],["mid","En partie"],["ko","À revoir"]].map(([v,l])=>`<button class="btn sm" data-g="${v}" aria-pressed="${s===v}">${mark(v)}${l}</button>`).join("")}`};
  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a;
   if(a==="hint")showHint();
-  else if(a==="reveal"){if(shown===0&&!exStat(e.id)&&e.hints.length){gate.hidden=false;gate.innerHTML=`<p><b>As-tu vraiment cherché ?</b> Un corrigé lu trop tôt donne l'impression de comprendre sans apprendre à trouver. ${e.hints.length>1?"Deux indices sont disponibles.":"Un indice est disponible."}</p><div class="row"><button class="btn sm primary" data-a="hint">Un indice d'abord</button><button class="btn sm" data-a="force">Voir le corrigé quand même</button></div>`;gate.querySelector("[data-a=hint]").focus()}else art._reveal()}
+  else if(a==="reveal"){if(shown===0&&!exStat(e.id)&&e.hints.length){gate.hidden=false;gate.innerHTML=`<p><b>As-tu vraiment cherché ?</b> Un corrigé lu trop tôt donne l'impression de comprendre sans apprendre à trouver. ${e.hints.length>1?"Deux indices sont disponibles.":"Un indice est disponible."}</p><div class="row"><button class="btn sm primary" data-a="hint">Un indice d'abord</button><button class="btn sm" data-a="force">Voir le corrigé quand même</button><button class="btn sm ghost" data-a="cancel">Annuler</button></div>`;gate.querySelector("[data-a=hint]").focus()}else art._reveal()}
   else if(a==="hide")art._hide();
-  else if(a==="retry"){art._hide();hints.innerHTML="";shown=0;corr.querySelectorAll(".st").forEach((el,i)=>el.classList.toggle("hid",i>0));sol._reset?.();drawBar();art.scrollIntoView({block:"start",behavior:"smooth"})}
+  else if(a==="togglehints"){hints.hidden=!hints.hidden;drawBar();bar.querySelector("[data-a=togglehints]")?.focus()}
+  else if(a==="retry"){art._hide();hints.innerHTML="";hints.hidden=false;shown=0;corr.querySelectorAll(".st").forEach((el,i)=>el.classList.toggle("hid",i>0));sol._reset?.();drawBar();art.scrollIntoView({block:"start",behavior:"smooth"})}
  });
- gate.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.a==="hint")showHint();if(b.dataset.a==="force")art._reveal()});
+ gate.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.a==="hint")showHint();if(b.dataset.a==="force")art._reveal();if(b.dataset.a==="cancel"){gate.hidden=true;bar.querySelector("[data-a=reveal]")?.focus()}});
  grade.addEventListener("click",ev=>{const b=ev.target.closest("[data-g]");if(!b)return;const v=b.dataset.g;
   EX[e.id]={...(EX[e.id]||{}),s:v,t:Date.now(),n:(EX[e.id]?.n||0)+1};saveEx();touchDay();drawGrade();drawChip();drawBar();
   art.closest(".doc")?.dispatchEvent(new Event("exgrade"));

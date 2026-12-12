@@ -79,7 +79,8 @@ const I={
  info:'<circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/>',
  sun:'<circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/>',
  chev:'<path d="M7 4l6 6-6 6"/>',
- refresh:'<path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/>'};
+ refresh:'<path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/>',
+ play:'<path d="M7 4.5v11l9-5.5z"/>'};
 const ico=(n,cls="")=>`<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 
 /* =========================================================== état persistant */
@@ -94,7 +95,12 @@ let SRS=store.get("srs",null);
 if(!SRS){SRS={};const t=today();for(const id of store.get("known",[]))SRS[id]={reps:1,ivl:1,ef:2.5,due:t,lapses:0,last:t};store.set("srs",SRS)}
 let EXAM=store.get("exam",{cur:null,hist:[]});
 const saveEx=()=>store.set("ex",EX),saveSrs=()=>store.set("srs",SRS),saveExam=()=>store.set("exam",EXAM),saveRead=()=>store.set("read",[...READ]);
-const logQuiz=(id,ok)=>{QRES[id]=ok?1:0;store.set("quiz",QRES);QLOG.push([Date.now(),ok?1:0]);if(QLOG.length>2000)QLOG=QLOG.slice(-2000);store.set("qlog",QLOG)};
+/* jours d'activité : pour la série « jours d'affilée » */
+let DAYS=new Set(store.get("days",[]));
+const touchDay=()=>{const t=today();if(DAYS.has(t))return;DAYS.add(t);store.set("days",[...DAYS].sort((a,b)=>a-b).slice(-120))};
+const streak=()=>{let t=today(),n=0;if(!DAYS.has(t))t--;while(DAYS.has(t)){n++;t--}return n};
+window.STO={math:el=>math(el),store,touchDay};
+const logQuiz=(id,ok)=>{touchDay();QRES[id]=ok?1:0;store.set("quiz",QRES);QLOG.push([Date.now(),ok?1:0]);if(QLOG.length>2000)QLOG=QLOG.slice(-2000);store.set("qlog",QLOG)};
 
 /* =========================================================== index des exercices */
 function chaptersOf(src){const m=strip(src).match(/chap\.?\s*([\d,\set]+)/);return m?[...new Set(m[1].match(/\d/g).map(Number))].filter(k=>k>=1&&k<=6):[]}
@@ -366,7 +372,7 @@ function viewDash(m){
  const dleft=ed?dayOf(ed)-today():null;
  const dateH=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
  m.innerHTML=`<div class="wrap">
- ${pageHead(`<span class="date-h">${dateH.charAt(0).toUpperCase()+dateH.slice(1)}</span>`,ed?(dleft>0?`Examen dans <b>${plural(dleft,"jour")}</b>. Progression estimée : <b>${overall} %</b>.`:dleft===0?"<b>L'examen, c'est aujourd'hui.</b> Relis le formulaire et les pièges des fiches.":"La date d'examen enregistrée est passée."):`Progression estimée : <b>${overall} %</b>.`,last&&BY[last]?`<a class="btn" href="#${last}">${ico("back")}Reprendre : ${esc(title(last))}</a>`:"")}
+ ${pageHead(`<span class="date-h">${dateH.charAt(0).toUpperCase()+dateH.slice(1)}</span>`,(streak()>=2?`<span class="streak">${streak()} jours d'affilée</span> `:"")+ed?(dleft>0?`Examen dans <b>${plural(dleft,"jour")}</b>. Progression estimée : <b>${overall} %</b>.`:dleft===0?"<b>L'examen, c'est aujourd'hui.</b> Relis le formulaire et les pièges des fiches.":"La date d'examen enregistrée est passée."):`Progression estimée : <b>${overall} %</b>.`,last&&BY[last]?`<a class="btn" href="#${last}">${ico("back")}Reprendre : ${esc(title(last))}</a>`:"")}
  <div class="dash">
   <a class="next span-12" href="${nx.href}"><span class="ico">${ico(nx.ico)}</span><span><span class="why">À faire maintenant · ${esc(nx.why)}</span><b>${esc(nx.t)}</b>${nx.s?`<small>${esc(nx.s)}</small>`:""}</span><span class="min" title="Durée estimée">≈ ${minTxt(nx.min)}</span><span class="arrow">${ico("arrow")}</span></a>
   <div class="releve sheet span-12">
@@ -381,6 +387,7 @@ function viewDash(m){
    ${tr.length>=2?`<div class="grid-paper" style="border:1px solid var(--sheet-line);padding:6px 4px 0">${traceSVG(tr)}</div>`:`<p class="empty">Elle se trace dès ton deuxième jour de quiz. <a href="#quiz">Faire une série</a></p>`}</section>
   </div><div class="span-5 col">  <section class="sheet panel"><div class="sec-t"><h2>Points faibles</h2></div>
    ${weak.length?`<div class="weak">${weak.map(w=>`<a href="${w.href}"><span>${esc(w.t)}</span><span class="s">${esc(w.val)}</span><small>${esc(w.small)}</small></a>`).join("")}</div>`:`<p class="empty">Rien pour l'instant : ils apparaissent après quelques quiz, un exercice « à revoir » ou un examen blanc.</p>`}</section>
+  ${(()=>{const L=window.EXEMPLES?.list||[],kk=Math.min(6,Math.max(1,ci)),e=L.find(x=>x.ch===kk)||L.find(x=>x.ch>kk)||L[L.length-1];if(!e)return"";const pr=store.get("pred",{});return`<a class="sheet panel xp-day" href="#labo@${e.id}"><span class="cap">Exemple animé · chapitre ${e.ch}</span><b>${e.t}</b><small>${e.s}</small><span class="xp-day-go">${e.id in pr?"Revoir":"Deviner, puis regarder"} ${ico("arrow")}</span></a>`})()}
   <section class="sheet panel" id="examdate"><div class="sec-t"><h2>Plan en 7 jours</h2><a href="#plan">ouvrir le plan</a></div>
    <div class="days7">${days.map((d,i)=>`<a href="#plan@day-${i}" class="${i===ci?"cur":""}${d.done===d.n?" done":""}" title="${esc(d.t)}"><b>${d.d==="Veille"?"V":d.d}</b>${mark(d.done===d.n?"ok":d.done?"mid":null)}<span class="tnum">${d.done}/${d.n}</span></a>`).join("")}</div>
    <div class="exdate" style="margin-top:16px"><label class="field" style="flex:1;min-width:160px">Date de l'examen (J7 = la veille)<input type="date" id="exd" value="${ed||""}"></label>${ed?`<button class="btn ghost" id="exd-clear">Effacer</button>`:""}</div></section>
@@ -434,6 +441,7 @@ function viewPage(m,p){
  SPY=tagAnchors(doc,p);
  $("#onpage").innerHTML=(TOC[p.id]||[]).map(e=>`<a href="#${p.id}@${e.id}" data-a="${e.id}" class="${e.grp?"grp":""}">${e.x&&e.x!==e.t&&!e.grp?`<span class="mono">${esc(e.x)}</span> `:""}${esc(e.t)}</a>`).join("");
  math(m);
+ if(p.type==="cours"){demos(doc,k);if(window.FIGURES)onCleanup(window.FIGURES.place(doc,p.id))}
  if(isEx){
   doc.querySelectorAll("article.exo").forEach(trainer);
   const exstat=()=>{const all=$$("article.exo",doc),ok=all.filter(e=>exStat(e.id)==="ok").length,tt=all.filter(e=>exStat(e.id)).length;$("#exstat").textContent=`${ok} réussis · ${tt} tentés sur ${all.length}`};exstat();
@@ -444,6 +452,22 @@ function viewPage(m,p){
  $("#markread")?.addEventListener("click",()=>{if(READ.has(p.id)){READ.delete(p.id);saveRead();go()}else{READ.add(p.id);saveRead();toast("Page marquée comme lue");if(nx)location.hash="#"+nx;else go()}});
 }
 const lenTxt=["","court","moyen","long"];
+/* exemples animés et simulations, posés à la fin de la section du cours qu'ils illustrent */
+const LAB_AT=[{ch:3,sec:"3.2",lab:"bm"},{ch:4,sec:"4.3",lab:"qv"},{ch:4,sec:"4.5",lab:"ito"},{ch:5,sec:"5.2",lab:"gbm"}];
+function demos(doc,k){
+ const hs=$$("h3",doc),at=sec=>{const i=hs.findIndex(h=>h.textContent.trim().startsWith(sec+" "));return i<0?null:{next:hs[i+1]||null,h:hs[i]}};
+ const put=(sec,node)=>{const p=at(sec);if(!p)return;if(p.next)p.next.before(node);else p.h.parentNode.appendChild(node)};
+ (window.EXEMPLES?.list||[]).filter(e=>e.ch===k).forEach(e=>{
+  const d=document.createElement("div");d.className="demo";
+  d.innerHTML=`<button type="button" class="demo-btn" aria-expanded="false"><span class="demo-ic" aria-hidden="true">${ico("play")}</span><span><span class="cap">Exemple animé · §${e.sec}</span><b>${e.t}</b><small>${e.s}</small></span><span class="demo-go">Voir en action</span></button><div class="demo-body" hidden></div>`;
+  put(e.sec,d);math(d);
+  let kill=null;const b=d.querySelector(".demo-btn"),body=d.querySelector(".demo-body");
+  b.addEventListener("click",()=>{const o=body.hidden;body.hidden=!o;b.setAttribute("aria-expanded",o);d.classList.toggle("open",o);b.querySelector(".demo-go").textContent=o?"Refermer":"Voir en action";if(o&&!kill)kill=window.EXEMPLES.mount(body,e.id,{inline:true});else if(!o){kill?.();kill=null;body.innerHTML=""}});
+  onCleanup(()=>kill?.());
+ });
+ LAB_AT.filter(x=>x.ch===k).forEach(x=>{const L=LABS.find(l=>l.id===x.lab);if(!L)return;const d=document.createElement("div");d.className="demo";
+  d.innerHTML=`<a class="demo-btn" href="#labo@${L.id}"><span class="demo-ic" aria-hidden="true">${ico("labo")}</span><span><span class="cap">Simulation · §${x.sec}</span><b>${L.t}</b><small>${L.s}</small></span><span class="demo-go">Ouvrir au labo</span></a>`;put(x.sec,d);math(d)});
+}
 function xrow(e){
  const s=exStat(e.id);
  return`<a class="xrow" href="#${e.page}@${e.id}">${mark(s)}<span class="l">${esc(e.label)}</span><span class="t">${e.title}<small>${e.kind==="cours"?"Chapitre "+e.ch[0]:e.kind==="annale"?(e.page==="examen-2026"?"Examen 2026":"Ancien examen")+" · chap. "+e.ch.join(", "):"Lamberton–Lapeyre · chap. "+e.ch.join(", ")}${e.stars?" · "+"★".repeat(e.stars):""}</small></span><span class="len" title="Longueur du corrigé : ${e.steps} étapes">${[1,2,3].map(i=>`<i class="${i<=e.len?"f":""}"></i>`).join("")} ${lenTxt[e.len]}</span><span class="when">${s?statTxt[s]:"à faire"}</span></a>`;
@@ -486,7 +510,7 @@ function trainer(art){
  });
  gate.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.a==="hint")showHint();if(b.dataset.a==="force")art._reveal()});
  grade.addEventListener("click",ev=>{const b=ev.target.closest("[data-g]");if(!b)return;const v=b.dataset.g;
-  EX[e.id]={...(EX[e.id]||{}),s:v,t:Date.now(),n:(EX[e.id]?.n||0)+1};saveEx();drawGrade();drawChip();drawBar();
+  EX[e.id]={...(EX[e.id]||{}),s:v,t:Date.now(),n:(EX[e.id]?.n||0)+1};saveEx();touchDay();drawGrade();drawChip();drawBar();
   art.closest(".doc")?.dispatchEvent(new Event("exgrade"));
   chip.firstElementChild?.classList.add(v==="ok"?"stamped":"pop");
   toast(v==="ok"?"Noté : réussi":v==="mid"?"Noté : en partie":"Noté : à revoir · il reviendra dans tes points faibles")});
@@ -753,7 +777,7 @@ function viewCards(m,chArg){
   $("#fcpos").textContent=`Carte ${pos+1} sur ${queue.length}`;
   show.flip=flip;
  };
- const rate=r=>{const id=queue[pos];if(!id||!flipped||rate.busy)return;SRS[id]=schedule(id,r);saveSrs();doneN++;
+ const rate=r=>{const id=queue[pos];if(!id||!flipped||rate.busy)return;SRS[id]=schedule(id,r);saveSrs();doneN++;touchDay();
   if(r===0&&FC.mode!=="tout"){queue.splice(pos,1);queue.splice(Math.min(queue.length,pos+4),0,id)}else pos++;
   const card=$("#card");if(card&&!CALM.matches){rate.busy=true;card.classList.add(r===0?"out-back":"out");setTimeout(()=>{rate.busy=false;if(card.isConnected)show()},170)}else show()};
  $("#fcch").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FC.ch=b.dataset.v;store.set("fc-ch",FC.ch);history.replaceState(null,"","#flashcards"+(FC.ch==="all"?"":"-"+FC.ch));$("#crumb").textContent=title(cur());build()});
@@ -769,21 +793,27 @@ function gaussOf(r){let spare=null;return()=>{if(spare!=null){const s=spare;spar
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989422804014327*Math.exp(-x*x/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p};
 const fx=(x,d=3)=>Number.isFinite(x)?x.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}):"–";
 const LABS=[
+ ...(window.EXEMPLES?.list||[]).map(e=>({id:e.id,t:e.t,s:e.s,ch:e.ch,kind:"ex"})),
  {id:"bm",t:"Trajectoires browniennes",s:"Loi de $W_T$, enveloppe $\\pm2\\sqrt t$",ch:3},
  {id:"qv",t:"Variation quadratique",s:"$\\sum(\\Delta W)^2\\to T$ : la règle $(dW)^2=dt$",ch:"3 et 4"},
  {id:"ito",t:"Itô ou Stratonovich",s:"$\\int_0^T W\\,dW$ : point gauche ou milieu",ch:"4 et 5"},
  {id:"gbm",t:"Black–Scholes et Monte-Carlo",s:"Brownien géométrique, prix sous $\\Pt$",ch:"5 et 6"}];
-let LAB={id:"bm",seed:store.get("labseed",20261),p:{}};
+let LAB={id:LABS[0].id,seed:store.get("labseed",20261),p:{}};
 function viewLabo(m){
- m.innerHTML=`<div class="wrap">${pageHead("Laboratoire","Des simulations pour voir ce que disent les théorèmes du cours. Chaque figure est tirée d'une graine affichée : la même graine redonne exactement les mêmes trajectoires.")}
- <div class="labs"><div class="lab-list" role="tablist" aria-label="Simulations">${LABS.map(l=>`<button role="tab" data-l="${l.id}" aria-pressed="${LAB.id===l.id}" aria-selected="${LAB.id===l.id}"><b>${l.t}</b><small>${l.s} · chap. ${l.ch}</small></button>`).join("")}</div>
- <section class="labp sheet" id="lab"></section></div></div>`;
+ const a=ancOn();if(a&&LABS.some(l=>l.id===a))LAB.id=a;
+ const btn=l=>`<button type="button" data-l="${l.id}" aria-pressed="${LAB.id===l.id}"><b>${l.t}</b><small>${l.s} · chap. ${l.ch}</small></button>`;
+ m.innerHTML=`<div class="wrap">${pageHead("Laboratoire","Des exemples animés pour voir ce que disent les énoncés du cours : devine d'abord, puis regarde. Et des simulations à graine fixe, pour expérimenter.")}
+ <div class="labs"><div class="lab-list" aria-label="Exemples et simulations"><span class="cap lab-g">Exemples animés</span>${LABS.filter(l=>l.kind==="ex").map(btn).join("")}<span class="cap lab-g">Simulations</span>${LABS.filter(l=>l.kind!=="ex").map(btn).join("")}</div>
+ <section class="labp sheet" id="lab" aria-live="polite"></section></div></div>`;
  math($(".lab-list",m));
- $(".lab-list",m).addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;LAB.id=b.dataset.l;$$(".lab-list button",m).forEach(x=>{x.setAttribute("aria-pressed",x===b);x.setAttribute("aria-selected",x===b)});drawLab()});
+ $(".lab-list",m).addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;LAB.id=b.dataset.l;history.replaceState(null,"","#labo@"+LAB.id);$$(".lab-list button",m).forEach(x=>x.setAttribute("aria-pressed",x===b));drawLab();if(matchMedia("(max-width:1079px)").matches)$("#lab").scrollIntoView({block:"start",behavior:CALM.matches?"auto":"smooth"})});
+ onCleanup(()=>{LAB.kill?.();LAB.kill=null});
  drawLab();
 }
 function drawLab(){
- const box=$("#lab"),L=LABS.find(l=>l.id===LAB.id);
+ const box=$("#lab"),L=LABS.find(l=>l.id===LAB.id)||LABS[0];
+ LAB.kill?.();LAB.kill=null;
+ if(L.kind==="ex"){LAB.kill=window.EXEMPLES.mount(box,L.id);return}
  const R=(k,label,min,max,step,val,fmt=v=>v)=>{LAB.p[L.id+k]??=val;return`<label class="rng"><span>${label}<output id="o-${k}">${fmt(LAB.p[L.id+k])}</output></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${LAB.p[L.id+k]}"></label>`};
  const seedCtl=`<label class="field" style="width:120px">Graine<input type="number" id="seed" value="${LAB.seed}" min="1" max="999999"></label><button class="btn" id="reseed">${ico("refresh")}Nouveau tirage</button>`;
  const desc={
@@ -887,7 +917,7 @@ function viewPlan(m){
   <div><h3>${d.t}</h3><div class="slots"><div class="slot"><span class="cap">Matin</span>${d.m.map(x=>T(d,x)).join("")}</div><div class="slot"><span class="cap">Après-midi</span>${d.a.map(x=>T(d,x)).join("")}</div><div class="slot"><span class="cap">Soir</span>${d.s.map(x=>T(d,x)).join("")}</div></div>
   ${late?`<p class="lag">${plural(d.n-d.done,"tâche non faite","tâches non faites")} ce jour-là : à rattraper.</p>`:""}${weakHere.length?`<p class="mute" style="font-size:13px;margin:8px 0 0">À reprendre : ${weakHere.map(w=>`<a href="${w.href}">${esc(w.t)}</a>`).join(" · ")}</p>`:""}</div></section>`}).join("")}</div></div>`;
  math(m);
- $$(".task input",m).forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.k,was=c.closest(".day").querySelector(".stamp");c.checked?TASKS.add(k):TASKS.delete(k);store.set("tasks",[...TASKS]);go();
+ $$(".task input",m).forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.k,was=c.closest(".day").querySelector(".stamp");c.checked?(TASKS.add(k),touchDay()):TASKS.delete(k);store.set("tasks",[...TASKS]);go();
   const nc=$$(".task input",m).find(x=>x.dataset.k===k);if(nc?.checked){nc.closest(".task").classList.add("just");const st=nc.closest(".day").querySelector(".stamp");if(st&&!was)st.classList.add("just")}}));
 }
 

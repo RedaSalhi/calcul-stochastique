@@ -1025,3 +1025,8 @@ article.exo header .ia-x{align-self:center}
 }
 @media (prefers-reduced-motion:reduce){.ia-dots i{animation:none;opacity:.6}.ia-flash{animation:none;outline:2px solid var(--acc)}}
 @media print{.ia-fab,.ia-panel,.ia-x{display:none!important}}
+
+.qcard .qback{float:right;display:inline-flex;align-items:center;gap:5px;margin:-4px -6px 0 10px;padding:4px 8px;border:0;border-radius:4px;background:none;color:var(--ink-2);font:600 13px var(--sans);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.qcard .qback svg{width:15px;height:15px}
+.qcard .qback:hover{background:var(--acc-wash);color:var(--acc-ink)}
+.qch button.still{animation:none!important}

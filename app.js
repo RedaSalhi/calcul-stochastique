@@ -682,7 +682,7 @@ function viewQuiz(m,chArg){
  const opts=[["all","Tout"],["0","Prérequis"],...[1,2,3,4,5,6].map(k=>[String(k),k+". "+CH[k].c])];
  const MODES=[["ordre","Dans l'ordre"],["hasard","Au hasard"],["nouvelles","Jamais faites"],["erreurs","Mes erreurs"]];
  const pool=()=>QUIZ.filter(q=>QZ.ch==="all"||String(q.ch)===QZ.ch);
- m.innerHTML=`<div class="wrap qz-wrap">${pageHead("Quiz",`${QUIZ.length} QCM et vrai/faux sur chaque notion du cours, correction expliquée aussitôt. Touches <span class="kbd">1</span>–<span class="kbd">4</span> pour répondre, <span class="kbd">Entrée</span> pour continuer.`)}
+ m.innerHTML=`<div class="wrap qz-wrap">${pageHead("Quiz",`${QUIZ.length} QCM et vrai/faux sur chaque notion du cours, correction expliquée aussitôt. Touches <span class="kbd">1</span>–<span class="kbd">4</span> pour répondre, <span class="kbd">Entrée</span> pour continuer, <span class="kbd">←</span> pour revenir.`)}
  <div class="seg scroller" id="qchips" style="margin-bottom:8px;max-width:100%"></div><div class="seg" id="qmodes"></div>
  <div class="qprog"><div class="track sm" style="flex:1"><i id="qbar" style="width:0"></i></div><span id="qzpos"></span></div><div id="qz"></div>
  <div class="fc-meta"><span id="qstat"></span><button id="qreset">Effacer mes résultats de cette sélection</button></div></div>`;
@@ -694,35 +694,42 @@ function viewQuiz(m,chArg){
   $("#qbar").style.width=(QZ.order.length?100*QZ.done/QZ.order.length:0)+"%";
   const a=P.filter(q=>q.id in QRES).length;$("#qstat").textContent=`Sélection : ${P.filter(q=>QRES[q.id]===1).length} réussies, ${err} ratées, ${neu} jamais faites`;
  };
- const build=()=>{let P=pool();if(QZ.mode==="erreurs")P=P.filter(q=>QRES[q.id]===0);if(QZ.mode==="nouvelles")P=P.filter(q=>!(q.id in QRES));QZ.order=P.map(q=>q.id);if(QZ.mode==="hasard")shuffle(QZ.order);QZ.i=0;QZ.ok=0;QZ.done=0;show()};
+ const build=()=>{let P=pool();if(QZ.mode==="erreurs")P=P.filter(q=>QRES[q.id]===0);if(QZ.mode==="nouvelles")P=P.filter(q=>!(q.id in QRES));QZ.order=P.map(q=>q.id);if(QZ.mode==="hasard")shuffle(QZ.order);QZ.i=0;QZ.ans={};QZ.ok=0;QZ.done=0;show()};
  const show=()=>{
   const box=$("#qz"),id=QZ.order[QZ.i],q=QUIZ.find(x=>x.id===id);
   if(!q){const pc=QZ.done?Math.round(100*QZ.ok/QZ.done):0;
    box.innerHTML=`<div class="qcard sheet qend">${QZ.done?`<span class="cap">Série terminée</span><div class="score-big" style="margin:10px 0"><span data-count="${QZ.ok}">${QZ.ok}</span><small> / ${QZ.done}</small></div><p class="mute">${pc>=80?"Acquis : passe au chapitre suivant ou aux flashcards.":pc>=50?"Bien : revois les erreurs, puis refais la série.":"Relis la fiche du chapitre, puis retente les erreurs."}</p>`:`<span class="cap">Rien à faire ici</span><p class="mute">${QZ.mode==="erreurs"?"Aucune erreur enregistrée dans cette sélection.":QZ.mode==="nouvelles"?"Tu as déjà fait toutes les questions de cette sélection.":"Aucune question dans cette sélection."}</p>`}
-   <div class="cta"><button class="btn primary" id="qagain">Recommencer</button>${pool().some(x=>QRES[x.id]===0)?`<button class="btn" id="qerr">Revoir mes erreurs</button>`:""}</div></div>`;countUp(box);
-   $("#qagain").onclick=()=>{if(QZ.mode!=="hasard")QZ.mode="ordre";build()};$("#qerr")&&($("#qerr").onclick=()=>{QZ.mode="erreurs";build()});draw();return}
-  const vf=q.c.length===2&&q.c[0]==="Vrai",perm=vf?[0,1]:shuffle(q.c.map((_,i)=>i));
-  box.innerHTML=`<div class="qcard sheet"><span class="cap">${q.ch?"Chapitre "+q.ch+" · "+(q.s||CH[q.ch].c):"Prérequis"}${q.id in QRES?(QRES[q.id]?" · déjà réussie":" · ratée la dernière fois"):""}</span>
+   <div class="cta">${QZ.done?`<button class="btn ghost" id="qprev">${ico("back")}Revoir la dernière</button>`:""}<button class="btn primary" id="qagain">Recommencer</button>${pool().some(x=>QRES[x.id]===0)?`<button class="btn" id="qerr">Revoir mes erreurs</button>`:""}</div></div>`;countUp(box);
+   $("#qagain").onclick=()=>{if(QZ.mode!=="hasard")QZ.mode="ordre";build()};$("#qerr")&&($("#qerr").onclick=()=>{QZ.mode="erreurs";build()});$("#qprev")&&($("#qprev").onclick=back);draw();return}
+  const past=QZ.ans?.[QZ.i],vf=q.c.length===2&&q.c[0]==="Vrai",perm=past?past.perm:vf?[0,1]:shuffle(q.c.map((_,i)=>i));
+  box.innerHTML=`<div class="qcard sheet">${QZ.i>0?`<button class="qback" id="qback" aria-label="Question précédente">${ico("back")}Précédente</button>`:""}<span class="cap">${q.ch?"Chapitre "+q.ch+" · "+(q.s||CH[q.ch].c):"Prérequis"}${q.id in QRES?(QRES[q.id]?" · déjà réussie":" · ratée la dernière fois"):""}</span>
    <div class="qq">${q.q}</div><div class="qch${vf?" vf":""}">${perm.map((j,n)=>`<button data-j="${j}"><i>${vf?(j?"F":"V"):"ABCD"[n]}</i><span>${q.c[j]}</span></button>`).join("")}</div>
    <div class="qexp" hidden></div><div class="qnext" hidden><span class="mute"><span class="kbd">Entrée</span> pour continuer</span><button class="btn primary" id="qnx">${QZ.i+1<QZ.order.length?"Question suivante":"Voir mon score"}${ico("arrow")}</button></div></div>`;
   mathAll(box);draw();
-  $$(".qch button",box).forEach(b=>b.addEventListener("click",()=>answer(q,+b.dataset.j)));
+  $("#qback")?.addEventListener("click",back);
+  if(past){paintAns(q,past.j,true);return}
+  $$(".qch button",box).forEach(b=>b.addEventListener("click",()=>answer(q,+b.dataset.j,perm)));
  };
- const answer=(q,j)=>{
+ const back=()=>{if(QZ.i<=0)return;QZ.i--;show();$("#qz").scrollIntoView({block:"nearest"})};
+ const answer=(q,j,perm)=>{
   const box=$("#qz");if(box.querySelector(".qch button:disabled"))return;
-  const good=j===q.r;
-  $$(".qch button",box).forEach(b=>{const k=+b.dataset.j;b.disabled=true;b.classList.add(k===q.r?"ok":k===j?"ko":"dim")});
+  const good=j===q.r;(QZ.ans??={})[QZ.i]={j,perm};
   logQuiz(q.id,good);QZ.done++;if(good)QZ.ok++;QZ.streak=good?(QZ.streak||0)+1:0;
   if(good&&[3,5,10,15,20,30].includes(QZ.streak))toast(`${QZ.streak} bonnes réponses d'affilée`);
+  paintAns(q,j,false);
+ };
+ const paintAns=(q,j,review)=>{
+  const box=$("#qz"),good=j===q.r;
+  $$(".qch button",box).forEach(b=>{const k=+b.dataset.j;b.disabled=true;b.classList.add(k===q.r?"ok":k===j?"ko":"dim");if(review)b.classList.add("still")});
   const ex=$(".qexp",box);ex.hidden=false;ex.className="qexp "+(good?"good":"bad");
   ex.innerHTML=`<b>${good?"Bonne réponse":"Pas tout à fait"}</b>${good?"":"La bonne réponse : <strong>"+q.c[q.r]+"</strong>. "}${q.e}`;mathAll(ex);
-  $(".qnext",box).hidden=false;$("#qnx").onclick=()=>{QZ.i++;show();$("#qz").scrollIntoView({block:"nearest"})};$("#qnx").focus({preventScroll:true});
+  $(".qnext",box).hidden=false;$("#qnx").onclick=()=>{QZ.i++;show();$("#qz").scrollIntoView({block:"nearest"})};if(!review)$("#qnx").focus({preventScroll:true});
   draw();
  };
  $("#qchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;QZ.ch=b.dataset.v;store.set("qz-ch",QZ.ch);history.replaceState(null,"","#quiz"+(QZ.ch==="all"?"":"-"+QZ.ch));$("#crumb").textContent=title(cur());build()});
  $("#qmodes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;QZ.mode=b.dataset.m;build()});
  $("#qreset").addEventListener("click",()=>{if(!confirm("Effacer tes résultats de quiz pour cette sélection ?"))return;pool().forEach(q=>delete QRES[q.id]);store.set("quiz",QRES);build()});
- KEYS=e=>{const bs=$$("#qz .qch button");const n="1234".indexOf(e.key);if(n>=0&&bs[n]&&!bs[n].disabled){bs[n].click();return}if(e.key==="Enter"&&$("#qnx")&&!$("#qz .qnext").hidden){e.preventDefault();$("#qnx").click()}};
+ KEYS=e=>{if(e.key==="ArrowLeft"&&QZ.i>0){back();return}if(e.key==="ArrowRight"&&$("#qnx")&&!$("#qz .qnext").hidden){$("#qnx").click();return}const bs=$$("#qz .qch button");const n="1234".indexOf(e.key);if(n>=0&&bs[n]&&!bs[n].disabled){bs[n].click();return}if(e.key==="Enter"&&$("#qnx")&&!$("#qz .qnext").hidden){e.preventDefault();$("#qnx").click()}};
  build();
 }
 

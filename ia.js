@@ -129,7 +129,7 @@ fab.className="ia-fab";fab.type="button";fab.setAttribute("aria-haspopup","dialo
 fab.innerHTML=`${SVG(IC.bubble)}<span>Demander à l'IA</span>`;
 const panel=document.createElement("section");
 panel.className="ia-panel";panel.id="ia-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Assistant du cours");panel.hidden=true;
-panel.innerHTML=`<header class="ia-head"><div><b>Assistant du cours</b><small>Répond d'après ton poly · peut se tromper, vérifie</small></div>
+panel.innerHTML=`<header class="ia-head"><div><b>Assistant du cours</b></div>
  <button type="button" class="ia-ib" data-a="new" title="Nouvelle conversation" aria-label="Nouvelle conversation">${SVG(IC.fresh)}</button>
  <button type="button" class="ia-ib" data-a="close" title="Fermer (Échap)" aria-label="Fermer l'assistant">${SVG(IC.close)}</button></header>
  <div class="ia-log" role="log" aria-live="polite"></div>
